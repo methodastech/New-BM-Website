@@ -70,7 +70,9 @@ foreach (bm_children(substr($work, $a, $b - $a)) as $card) {
     [$ma, $mb] = bm_inner($card, '/<span class="wk6-media">/');
     $p = ['slug' => $slug[1], 'name' => text_of($card, 'wk6-name'), 'category' => attr($open, 'data-cat'), 'sector' => '',
           'line' => text_of($card, 'wk6-line'), 'tags' => tags_of($card), 'accent' => $ac[1],
-          'cover_html' => substr($card, $ma, $mb - $ma), 'case' => 'custom'];
+          // the rank badge is not part of the cover: bm_branding_card() adds it from the card's place
+          'cover_html' => preg_replace('/<span class="wk6-rank[^"]*"[^>]*><span class="wk6-rank-n">\d+<\/span><\/span>$/', '', substr($card, $ma, $mb - $ma)),
+          'case' => 'custom'];
     $search = attr($open, 'data-name');
     $head = bm_lower($p['name']) . ' ';
     $tail = ' ' . bm_lower($p['line'] . ' ' . implode(' ', $p['tags']));
@@ -81,7 +83,7 @@ foreach (bm_children(substr($work, $a, $b - $a)) as $card) {
         $p['sector'] = preg_match('/<dt>Sector<\/dt><dd>(.*?)<\/dd>/', $page, $s) ? bm_lower(bm_unesc($s[1])) : '';
         $p['search'] = $search;
     }
-    check("branding {$p['slug']}", bm_branding_card($p), $card);
+    check("branding {$p['slug']}", bm_branding_card($p, count($projects)), $card);
     $projects[] = $p;
 }
 

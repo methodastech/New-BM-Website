@@ -294,6 +294,9 @@ html body #pg-logo-gallery .bmx-lcard.lg-off{display:none!important}
 .lg-pager button:disabled{opacity:.35;cursor:default}
 /* Mascot Gallery search (10 Nov): the same space under the bar as on the Logo Gallery */
 html body #pg-mascot-gallery .bmx-body .searchbar{margin-bottom:clamp(32px,3.4vw,48px)!important}
+/* Branding grid (27 Nov package): the studio's ranking, a small number on each card's picture corner (portfolio/lib.php bm_rank) */
+#pg-work .wk6-rank{position:absolute;top:10px;right:10px;z-index:2;display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:4px;background:rgba(17,17,17,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:rgba(255,255,255,.82);pointer-events:none}
+#pg-work .wk6-rank-n{font-family:var(--font-body);font-weight:500;font-size:10px;line-height:1;letter-spacing:.02em;font-variant-numeric:lining-nums tabular-nums}
 '''
 
 
@@ -395,7 +398,7 @@ def into_shell(shell, shell_pid, section, pid, out, title=None, desc=None):
     return s
 
 
-VERSION = '20261110c'
+VERSION = '20261130a'
 
 
 def case_meta(pid, section):

@@ -169,11 +169,20 @@ function bm_tags(array $tags): string
     return '<span class="wk6-tags">' . implode('', array_map(fn($t) => '<span>' . bm_esc($t) . '</span>', $tags)) . '</span>';
 }
 
-function bm_branding_card(array $p): string
+/** The studio's ranking (27 Nov package): the card's place in the grid as a small number on the picture's corner. */
+function bm_rank(int $i): string
+{
+    $n = $i + 1;
+    return '<span class="wk6-rank' . ($n <= 3 ? ' is-top' : '') . '" aria-label="Ranked number ' . $n . ' of our branding work">'
+         . '<span class="wk6-rank-n">' . $n . '</span></span>';
+}
+
+/** One Branding card; $i is its place in the grid (from 0), which sets its rank badge. */
+function bm_branding_card(array $p, int $i = -1): string
 {
     return '<a class="wkcard wk6 rv" href="work/work-' . bm_esc($p['slug']) . '.html" data-cat="' . bm_esc($p['category'])
          . '" data-name="' . bm_esc(bm_branding_search($p)) . '" style="--ac:' . bm_esc($p['accent']) . '">'
-         . '<span class="wk6-media">' . bm_cover($p) . '</span>'
+         . '<span class="wk6-media">' . bm_cover($p) . ($i >= 0 ? bm_rank($i) : '') . '</span>'
          . '<span class="wk6-cap"><span class="wk6-name">' . bm_esc($p['name']) . '</span><span class="wk6-line">' . bm_esc($p['line'])
          . '</span>' . bm_tags($p['tags']) . '</span></a>';
 }
@@ -368,7 +377,7 @@ function bm_render(array $data, array $files, ?array $only = null): array
     $w = $files['work.html'];
     // the grid ends with its "More of the work" tile, kept as designed but for the logo count
     $more = preg_replace('/(<span class="wk6-more-c">)\d+( marks<\/span>)/', '${1}' . count($logos) . '${2}', $br['after_cards'] ?? '');
-    $grid = implode('', array_map('bm_branding_card', $projects)) . $more;
+    $grid = implode('', array_map('bm_branding_card', $projects, array_keys($projects))) . $more;
     $w = bm_replace_inner($w, '/<div class="wkgrid wk6-grid" id="wkgrid">/', $grid);
     $count = ['all' => count($projects)];
     foreach ($projects as $p) {
