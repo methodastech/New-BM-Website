@@ -802,6 +802,9 @@ def main():
     if 'bm-preload' in s.replace("getElementById('bm-preload')", '') or 'bm-topload' in s:
         sys.exit('loader leftovers still in the page')
 
+    # the design's small address and copyright strip above the site footer: removed 1 Dec 2026, the blue footer already says it
+    s = re.sub(r'\n?<div class="cx-footer">.*?</div>\n?', '\n', s, count=1, flags=re.S)
+
     # site head in place of the design's title and inline favicon
     s = cut(s, r'<title>.*?</title>\s*', 'the <title>')
     # the href is an inline SVG, so it holds '>' characters of its own

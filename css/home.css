@@ -561,7 +561,7 @@ footer li a:hover,.footer-col a:hover{padding-left:4px}
 /* the Work dropdown sits on the same rail as Services, without the icon column */
 .bmx-navdd-panel .bmdd-row{grid-template-columns:22px 1fr!important;gap:12px!important;padding:9px 0!important;align-items:center}
 .bmx-navdd-panel .bmdd-row::before{content:"";position:absolute;left:0;top:50%;transform:translateY(-50%);width:3px;height:0;border-radius:2px;background:var(--c,var(--accent));transition:height .35s var(--ease)}
-.bmx-navdd-panel .bmdd-row:hover::before{height:22px}
+
 .bmx-navdd-panel .bmdd-row{position:relative}
 
 /* the BM / INTERNATIONAL tag sits under the wordmark, not beside it */

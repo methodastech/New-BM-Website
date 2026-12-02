@@ -4,6 +4,14 @@
 <!-- Google Tag Manager -->
 <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NJ9RQN4S');</script>
 <!-- End Google Tag Manager -->
+<!-- Microsoft Clarity (heatmaps and session recordings), added 2 Dec 2026 -->
+<script type="text/javascript">
+    (function(c,l,a,r,i,t,y){
+        c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
+        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+    })(window, document, "clarity", "script", "zmnib7cjfx");
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A quality website for just RM79 a month | Brand Method</title>
@@ -28,6 +36,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..400&family=Inter:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="assets/bml.css?v=2026-11-18-bm12">
+<style id="bml-fit-1202">/* 2 Dec 2026: big screens (4K TV, 2560+ monitors) see the page scaled up, as on pricing.html. Up to 1600 px nothing changes; above it the whole page zooms with the width (2.4x at 3840). Rules built on 100vw / 100svh divide the zoom back out. */html{zoom:var(--bm-fit,1)}@media (min-width:1601px){.bml-hero-title{--bml-col:calc((min(100vw / var(--bm-fit,1),var(--bml-max)) - 2*var(--bml-gut) - clamp(30px,4vw,64px))*.478)}.bml-hero-in{min-height:min(calc(100svh / var(--bm-fit,1) - 136px),900px)}.bml-hero--film .bml-hero-in{min-height:min(calc(100svh / var(--bm-fit,1) - 120px),900px)}.bml-hero:not(.bml-hero--film) .bml-hero-media,.bml-prem-art.bml-stage{margin-right:calc(-1*(max(0px,(100vw / var(--bm-fit,1) - var(--bml-max))/2) + var(--bml-gut)))}}</style><script id="bml-fit-1202-js">(function(){var DW=1600,MAX=6;function fit(){var w=window.innerWidth||DW,z=Math.min(MAX,Math.max(1,w/DW));document.documentElement.style.setProperty("--bm-fit",z.toFixed(3));}fit();addEventListener("resize",fit);addEventListener("orientationchange",fit);})();</script>
 </head>
 <body class="bml bml--nohead"><!-- Google Tag Manager (noscript) --><noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-NJ9RQN4S" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript><!-- End Google Tag Manager (noscript) --><a class="bml-skip" href="#main">Skip to content</a>
 
@@ -631,24 +640,94 @@
 <script src="assets/bml.js?v=2026-11-18-bm4" defer></script>
 <link rel="stylesheet" href="assets/chat.css?v=2026-11-17-bm4">
 <script src="assets/chat.js?v=2026-11-17-bm4" defer></script>
+<style id="bml-pop-css">
+/* 2 Dec 2026: the form (#start) opens as a popup instead of sitting in the page */
+.bml-pop{position:fixed;inset:0;z-index:2147483000;display:flex;justify-content:center;align-items:flex-start;overflow-y:auto;overscroll-behavior:contain;padding:32px 16px;background:rgba(11,16,32,.6)}
+.bml-pop[hidden]{display:none}
+.bml-pop-box{position:relative;width:100%;max-width:calc(var(--bml-max,1200px) + 2 * var(--bml-gut,24px));margin:auto 0;background:var(--bml-soft,#eef2fd);box-shadow:0 30px 80px -20px rgba(11,16,32,.5)}
+.bml-pop-box > #start{padding:clamp(40px,5vw,56px) 0 clamp(28px,4vw,48px) !important;background:transparent !important}
+.bml-pop-x{position:absolute;top:12px;right:12px;z-index:5;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid rgba(11,16,32,.12);background:#fff;color:#0b1020;cursor:pointer;font:400 26px/1 Inter,system-ui,sans-serif}
+.bml-pop-x:hover{background:#0b1020;border-color:#0b1020;color:#fff}
+.bml-pop-x:focus-visible{outline:2px solid #2536f5;outline-offset:2px}
+html.bml-pop-open,html.bml-pop-open body{overflow:hidden}
+@media (max-width:600px){.bml-pop{padding:0}.bml-pop-box{min-height:100%;margin:0}.bml-pop-x{top:8px;right:8px}.bml-pop-box > #start{padding-top:64px !important}}
+</style>
 <script id="bml-onepage">
-/* 16 Nov 2026: the form lives on this page (#start). A button that names a package or project type picks it in the form
-   and scrolls there, without reloading; with no script the link (?key=value#start) still works. */
+/* 16 Nov 2026: a button that names a package or project type picks it in the form (#start).
+   2 Dec 2026: the form opens as a popup over the page instead of scrolling down to it. Every link to #start opens it,
+   and so does a visit that arrives with #start (ads, the /start/ shortcut). Close: the x, Esc, a click outside, or Back.
+   With no script the form stays in the page and the link (?key=value#start) still works. */
 (function () {
   var KEY = 'plan', FIELD = 'plan';
-  document.addEventListener('click', function (e) {
+  var d = document, w = window, sec = d.getElementById('start');
+  if (!sec) return;
+
+  var pop = d.createElement('div'), box = d.createElement('div'), x = d.createElement('button');
+  pop.className = 'bml-pop'; pop.hidden = true;
+  pop.setAttribute('role', 'dialog'); pop.setAttribute('aria-modal', 'true');
+  var head = sec.querySelector('h1, h2');
+  if (head) { if (!head.id) head.id = 'bml-pop-title'; pop.setAttribute('aria-labelledby', head.id); }
+  else pop.setAttribute('aria-label', 'Start your website');
+  box.className = 'bml-pop-box';
+  x.type = 'button'; x.className = 'bml-pop-x'; x.setAttribute('aria-label', 'Close'); x.innerHTML = '&times;';
+  box.appendChild(x); box.appendChild(sec); pop.appendChild(box); d.body.appendChild(pop);
+
+  var opener = null, pushed = false;
+  var url = function (hash) { return w.location.pathname + w.location.search + hash; };
+  function open(push) {
+    if (!pop.hidden) return;
+    opener = d.activeElement;
+    pop.hidden = false; pop.scrollTop = 0;
+    d.documentElement.classList.add('bml-pop-open');
+    if (push && w.location.hash !== '#start' && w.history.pushState) { w.history.pushState({ bmlPop: 1 }, '', url('#start')); pushed = true; }
+    var f = head || x; f.setAttribute('tabindex', '-1');
+    setTimeout(function () { f.focus({ preventScroll: true }); }, 30);
+  }
+  function close(byBack) {
+    if (pop.hidden) return;
+    pop.hidden = true;
+    d.documentElement.classList.remove('bml-pop-open');
+    if (!byBack) {
+      if (pushed) { pushed = false; w.history.back(); }
+      else if (w.location.hash === '#start' && w.history.replaceState) w.history.replaceState(w.history.state, '', url(''));
+    } else pushed = false;
+    if (opener && opener.focus) opener.focus({ preventScroll: true });
+  }
+
+  x.addEventListener('click', function () { close(); });
+  // only a click that starts and ends on the dark backdrop closes it (not a text selection dragged out of the form)
+  var downOut = false;
+  pop.addEventListener('mousedown', function (e) { downOut = e.target === pop; });
+  pop.addEventListener('click', function (e) { if (e.target === pop && downOut) close(); downOut = false; });
+  d.addEventListener('keydown', function (e) {
+    if (pop.hidden) return;
+    if (e.key === 'Escape') { close(); return; }
+    if (e.key !== 'Tab') return;
+    // keep the keyboard inside the popup
+    var f = [].filter.call(pop.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])'), function (el) { return !el.disabled && el.offsetParent !== null; });
+    if (!f.length) return;
+    var first = f[0], last = f[f.length - 1];
+    if (e.shiftKey && (d.activeElement === first || !pop.contains(d.activeElement))) { e.preventDefault(); last.focus(); }
+    else if (!e.shiftKey && d.activeElement === last) { e.preventDefault(); first.focus(); }
+  });
+  w.addEventListener('popstate', function () { if (w.location.hash === '#start') open(false); else close(true); });
+
+  d.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href*="#start"]');
-    if (!a) return;
-    var m = (a.getAttribute('href') || '').match(new RegExp('[?&]' + KEY + '=([a-z_]+)'));
-    var box = document.getElementById('start'); if (!box) return;
+    if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var u; try { u = new URL(a.getAttribute('href'), w.location.href); } catch (er) { return; }
+    if (u.hash !== '#start' || u.pathname !== w.location.pathname) return;
     e.preventDefault(); e.stopPropagation();
+    var m = (a.getAttribute('href') || '').match(new RegExp('[?&]' + KEY + '=([a-z_]+)'));
     if (m) {
-      var r = box.querySelector('input[name="' + FIELD + '"][value="' + m[1] + '"]');
+      var r = sec.querySelector('input[name="' + FIELD + '"][value="' + m[1] + '"]');
       if (r && !r.checked) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
     }
-    box.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    if (history.replaceState) history.replaceState(null, '', (m ? '?' + KEY + '=' + m[1] : location.pathname) + '#start');
+    open(true);
   }, true);
+
+  // arriving with #start, or back from a failed checkout (?error=), opens it straight away
+  if (w.location.hash === '#start' || /[?&]error=/.test(w.location.search)) open(false);
 })();
 </script>
 </body>
