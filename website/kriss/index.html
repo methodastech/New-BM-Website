@@ -2,6 +2,22 @@
 <html lang="en">
 
 <head>
+<script id="bm-fit-frame">/* Big screens (3 Dec 2026): wider than 1920, the demo is shown as it looks at 1920 wide, scaled up to fill the window.
+Page zoom can't do it (this site sizes sections to the window, and zoom doubles those), so the page reloads itself in a 1920-wide frame
+and scales the frame. Inside, the site sees a normal 1080p window, with devicePixelRatio raised so canvases and 3D stay sharp. */
+(function(){var BASE=1920,m=/[?&]bmfit=([\d.]+)/.exec(location.search);
+if(window.self!==window.top){if(m){var z0=+m[1];try{var d=Object.getOwnPropertyDescriptor(window,'devicePixelRatio')||Object.getOwnPropertyDescriptor(Window.prototype,'devicePixelRatio');
+if(d&&d.get)Object.defineProperty(window,'devicePixelRatio',{configurable:true,get:function(){return d.get.call(window)*z0}})}catch(e){}}return}
+if((window.innerWidth||0)<=BASE)return;
+try{window.stop()}catch(e){}
+function zf(){return Math.max(1,(window.innerWidth||BASE)/BASE)}
+var z=zf(),src=location.pathname+(location.search?location.search+'&':'?')+'bmfit='+z.toFixed(4)+location.hash;
+var h=document.documentElement;h.innerHTML='<head><meta charset="utf-8"><meta name="robots" content="noindex, nofollow"><title>Kriss.ai</title>'+
+'<style>html,body{margin:0;height:100%;overflow:hidden;background:#cbbfc1}iframe{position:fixed;top:0;left:0;border:0;transform-origin:0 0;display:block}</style></head>'+
+'<body><iframe title="Kriss.ai" allow="autoplay; fullscreen; clipboard-write" allowfullscreen></iframe></body>';
+var f=h.querySelector('iframe');
+function size(){var zz=zf();f.style.width=(innerWidth/zz)+'px';f.style.height=(innerHeight/zz)+'px';f.style.transform='scale('+zz+')'}
+size();f.src=src;f.addEventListener('load',function(){try{f.contentWindow.focus()}catch(e){}});addEventListener('resize',size)})();</script>
 <meta name="robots" content="noindex, nofollow">
 	<meta charset="utf-8" />
 	<link rel="icon" href="./favicon.png" />
