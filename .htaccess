@@ -61,3 +61,7 @@ RedirectMatch 301 ^/outreach/demos(/.*)?$ /portfolio.html
 # the same 2 demos were also under the sales page folder (removed 16 Nov 2026); demos/brand-deck.html there stays
 RedirectMatch 301 ^/nobodywantsawebsite/demos/avisenna-bioscan\.html$ /website/avisenna/
 RedirectMatch 301 ^/nobodywantsawebsite/demos/tenthpin\.html$ /website/tenthpin/
+
+# --- Kriss AI demo (3 Dec 2026): its 3D tour shows each room as /website/kriss/home/<room> in the address bar ---
+# Those are not real files, so a refresh mid-tour would otherwise land on the Brand Method homepage; start the tour again instead.
+RedirectMatch 302 ^/website/kriss/home(/.*)?$ /website/kriss/
