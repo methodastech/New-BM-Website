@@ -1,0 +1,8 @@
+/* Brand Method portfolio demo: the waving ribbon above the copyright row, and inert links */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(plus-jakarta-sans-700.woff2) format('woff2')}
+.bm-ribbon-strip{position:relative;z-index:2;text-align:center;padding:0 0 clamp(8px,2vh,16px)}
+.bm-ribbon{display:flex;justify-content:center;padding:clamp(24px,4vh,44px) 0 .4rem;pointer-events:none}
+.bm-ribbon canvas{width:min(460px,86vw);height:auto}
+.ribbon-fb{font-family:'Plus Jakarta Sans',sans-serif;font-size:12px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#fff;background:linear-gradient(90deg,#1421B8,#2536F5);padding:.5rem 1.4rem;clip-path:polygon(10px 0,calc(100% - 10px) 0,100% 50%,calc(100% - 10px) 100%,10px 100%,0 50%)}
+.ribbon-fb[hidden]{display:none}
+a[data-bm-off]{cursor:default}

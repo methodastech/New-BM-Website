@@ -1,0 +1,1 @@
+import{h as f,E as n,i as o,j as p}from"./runtime.BE5kPJU_.js";import{h as c,b as h}from"./disclose-version.BZ2lVUJv.js";function E(e,i,...s){var t=e,r,a;f(()=>{r!==(r=i())&&(a&&(p(a),a=null),r&&(a=o(()=>r(t,...s))))},n),c&&(t=h)}export{E as s};

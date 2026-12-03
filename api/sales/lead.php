@@ -3,6 +3,8 @@
 //
 //   POST /api/sales/lead.php?kind=premium   the Premium enquiry on /premium-website/ (#start)
 //   POST /api/sales/lead.php?kind=launch    the Standard brief on /quickhook-website/ (#start), sent while card checkout is off
+//   POST /api/sales/lead.php?kind=strategy  the Brand Strategy enquiry on /brand-strategy-package/ (#start), added 2 Dec 2026:
+//                                           the Premium form with its own packages, needs and budgets
 //   The pages post to this file directly: on this server (Cloudways) the .htaccess rewrite rules do not run for plain addresses.
 //
 // Each lead is checked (the rules of backend-reference/premium-leads/serve.py from the sales page pack), then:
@@ -32,6 +34,13 @@ const MEET_SLOTS = ['10:00', '11:30', '14:30', '16:00'];
 const MEET_MODES = ['video', 'phone'];
 const PLANS = ['launch_managed' => 'Launch', 'grow_managed' => 'Grow', 'own_it' => 'Own It'];
 const CURRENCIES = ['MYR', 'USD'];
+// the Brand Strategy enquiry (2 Dec 2026): the same fields as Premium, these choices
+const STRATEGY_TYPES = ['core', 'complete', 'full', 'unsure'];
+const STRATEGY_BUDGETS = ['below_2500', '2500_4500', '4500_10000', '10000_plus', 'need_guidance'];
+const STRATEGY_NEEDS = ['Positioning', 'Target audience', 'Messaging and voice', 'Brand story', 'Vision, mission and values',
+                        'Tagline and slogan', 'Business model and offer', 'Rebrand of an existing brand', 'Not sure yet'];
+const PAGES = ['premium' => 'https://brandmethod.co/premium-website/#start', 'launch' => 'https://brandmethod.co/quickhook-website/#start',
+               'strategy' => 'https://brandmethod.co/brand-strategy-package/#start'];
 
 $DATA = __DIR__ . '/data';
 
@@ -74,8 +83,8 @@ function utm_of($u): array
     return $out;
 }
 
-/** The Premium enquiry: the same checks as check_lead() in the pack's serve.py. */
-function check_premium(array $d): array
+/** The Premium enquiry: the same checks as check_lead() in the pack's serve.py. The Brand Strategy enquiry uses it with its own choices. */
+function check_premium(array $d, array $types = PROJECT_TYPES, array $budgets = BUDGETS, array $needList = NEEDS): array
 {
     $e = [];
     $lead = [
@@ -90,8 +99,8 @@ function check_premium(array $d): array
         'objective' => text($d, 'objective', 1200, $e),
     ];
     if ($lead['email'] !== '' && !isset($e['email']) && !is_email($lead['email'])) $e['email'] = 'not an email address';
-    if ($lead['project_type'] !== '' && !in_array($lead['project_type'], PROJECT_TYPES, true)) $e['project_type'] = 'unknown value';
-    if ($lead['budget'] !== '' && !in_array($lead['budget'], BUDGETS, true)) $e['budget'] = 'unknown value';
+    if ($lead['project_type'] !== '' && !in_array($lead['project_type'], $types, true)) $e['project_type'] = 'unknown value';
+    if ($lead['budget'] !== '' && !in_array($lead['budget'], $budgets, true)) $e['budget'] = 'unknown value';
     if ($lead['timing'] !== '' && !in_array($lead['timing'], TIMINGS, true)) $e['timing'] = 'unknown value';
     if ($lead['whatsapp'] !== '' && strlen(preg_replace('/\D/', '', $lead['whatsapp'])) < 8) $e['whatsapp'] = 'too short';
     if ($lead['website'] !== '' && !preg_match('#^(https?://)?[a-z0-9.\-]+\.[a-z]{2,}(/\S*)?$#i', $lead['website'])) $e['website'] = 'not a web address';
@@ -99,7 +108,7 @@ function check_premium(array $d): array
     if (!$needs) {
         $e['needs'] = 'required';
     } else {
-        foreach ($needs as $n) { if (!in_array($n, NEEDS, true)) { $e['needs'] = 'unknown value'; break; } }
+        foreach ($needs as $n) { if (!in_array($n, $needList, true)) { $e['needs'] = 'unknown value'; break; } }
     }
     $lead['needs'] = $needs;
     // the preferred meeting: a weekday from today to 60 days ahead, 1 of the listed times, 1 of the listed ways
@@ -185,9 +194,9 @@ function post_out(string $url, string $body, array $headers): array
 /** The lead as readable rows: label => text. */
 function rows_of(string $kind, array $l): array
 {
-    if ($kind === 'premium') {
+    if ($kind === 'premium' || $kind === 'strategy') {
         return ['Name' => $l['name'], 'Email' => $l['email'], 'WhatsApp' => $l['whatsapp'], 'Company' => $l['company'],
-                'Website' => $l['website'] ?: '-', 'Project' => $l['project_type'], 'Needs' => implode(', ', $l['needs']),
+                'Website' => $l['website'] ?: '-', ($kind === 'strategy' ? 'Package' : 'Project') => $l['project_type'], 'Needs' => implode(', ', $l['needs']),
                 'Budget' => $l['budget'], 'Timing' => $l['timing'], 'Objective' => $l['objective'],
                 'Meeting' => $l['meeting_date'] . ' ' . $l['meeting_time'] . ' (' . $l['meeting_mode'] . ')',
                 'Marketing emails' => $l['consent_marketing'] ? 'yes' : 'no', 'Route' => $l['route'],
@@ -209,7 +218,7 @@ function rows_of(string $kind, array $l): array
 
 // ---- the request ----
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') answer(405, ['ok' => false, 'error' => 'Method not allowed']);
-$kind = ($_GET['kind'] ?? '') === 'launch' ? 'launch' : (($_GET['kind'] ?? '') === 'premium' ? 'premium' : '');
+$kind = isset($_GET['kind']) && is_string($_GET['kind']) && array_key_exists($_GET['kind'], PAGES) ? $_GET['kind'] : '';
 if ($kind === '') answer(404, ['ok' => false, 'error' => 'not found']);
 if (stripos($_SERVER['CONTENT_TYPE'] ?? '', 'application/json') === false) answer(415, ['ok' => false, 'error' => 'send JSON']);
 $raw = file_get_contents('php://input', false, null, 0, MAX_BODY + 1);
@@ -230,14 +239,17 @@ if (count($hits) >= RATE_MAX) answer(429, ['ok' => false, 'error' => 'Too many e
 $hits[] = $now;
 @file_put_contents($rateFile, implode(',', $hits), LOCK_EX);
 
-[$lead, $errors] = $kind === 'premium' ? check_premium($data) : check_launch($data);
+if ($kind === 'premium') [$lead, $errors] = check_premium($data);
+elseif ($kind === 'strategy') [$lead, $errors] = check_premium($data, STRATEGY_TYPES, STRATEGY_BUDGETS, STRATEGY_NEEDS);
+else [$lead, $errors] = check_launch($data);
 if ($errors) answer(422, ['ok' => false, 'errors' => $errors]);
 
 $lead['id'] = bin2hex(random_bytes(8));
 $lead['kind'] = $kind;
 $lead['received_at'] = (new DateTime('now', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d H:i:s');
-$lead['page'] = $kind === 'premium' ? 'https://brandmethod.co/premium-website/#start' : 'https://brandmethod.co/quickhook-website/#start';
+$lead['page'] = PAGES[$kind];
 if ($kind === 'premium') $lead['route'] = route_of($lead);
+if ($kind === 'strategy') $lead['route'] = 'strategy';
 
 // 1. keep it here first, so nothing is lost if a send fails
 $kept = @file_put_contents($DATA . '/leads.jsonl', json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
@@ -249,10 +261,10 @@ if ($kept === false) {
 // 2. the inbox and the sheet, like the other forms on the site
 if (getenv('BM_LEADS_DRY') !== '1') {
     $rows = rows_of($kind, $lead);
-    $formName = $kind === 'premium' ? 'Premium website enquiry' : 'Standard website brief';
-    $subject = $formName . ': ' . ($kind === 'premium' ? $lead['company'] . ' (' . $lead['name'] . ')' : $lead['brief']['contact']['name'] . ', ' . $lead['plan_name']);
+    $formName = ['premium' => 'Premium website enquiry', 'strategy' => 'Brand strategy enquiry', 'launch' => 'Standard website brief'][$kind];
+    $subject = $formName . ': ' . ($kind === 'launch' ? $lead['brief']['contact']['name'] . ', ' . $lead['plan_name'] : $lead['company'] . ' (' . $lead['name'] . ')');
     $email = array_merge(['_subject' => $subject, '_cc' => FORMSUBMIT_CC, '_template' => 'table', '_captcha' => 'false',
-                          '_replyto' => $kind === 'premium' ? $lead['email'] : $lead['brief']['contact']['email']], $rows, ['Page' => $lead['page'], 'Lead id' => $lead['id']]);
+                          '_replyto' => $kind === 'launch' ? $lead['brief']['contact']['email'] : $lead['email']], $rows, ['Page' => $lead['page'], 'Lead id' => $lead['id']]);
     [$c1, $b1] = post_out(FORMSUBMIT_URL, (string) json_encode($email, JSON_UNESCAPED_UNICODE),
         ['Content-Type: application/json', 'Accept: application/json', 'Referer: ' . $lead['page'], 'Origin: https://brandmethod.co']);
     if ($c1 !== 200 || strpos($b1, '"success":"true"') === false && strpos($b1, '"success":true') === false) error_log('[sales-leads] FormSubmit ' . $c1 . ': ' . substr($b1, 0, 200));
