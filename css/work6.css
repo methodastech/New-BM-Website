@@ -371,6 +371,13 @@ html body .svx-ovhero.has-film .wk6-svh--film>img{object-position:30% 20%}
 #pg-work .wk6-more-c{grid-row:2}
 #pg-work .wk6-more-go{grid-row:1/3;align-self:center}
 }
+/* 7 Dec 2026: on desktop up to 4K, the panel beside the last cards keeps the stacked list. Only a panel with a full row of its own uses columns. */
+@media (min-width:1280px){
+#pg-work .wk6-more:not([style*="1 / -1"]) .wk6-more-l{grid-template-columns:minmax(0,1fr)}
+#pg-work .wk6-more:not([style*="1 / -1"]) .wk6-more-a{grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:none;padding-top:11px}
+#pg-work .wk6-more:not([style*="1 / -1"]) .wk6-more-c{grid-row:auto}
+#pg-work .wk6-more:not([style*="1 / -1"]) .wk6-more-go{grid-row:auto;align-self:auto}
+}
 @media (max-width:767px){
 #pg-work .wk6-line{display:block;-webkit-line-clamp:unset;line-clamp:none;overflow:visible;min-height:0}
 }

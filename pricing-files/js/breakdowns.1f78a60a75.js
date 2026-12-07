@@ -1534,7 +1534,7 @@ Object.assign(breakdowns,{
       </div>
 
       <div class="drawer-section">📦 What's included</div>
-      <div class="ds-item"><div class="di">🖥️</div><div><strong>Up to 10 pages</strong>: full business website with all key sections including case studies, testimonials, and dedicated service pages.</div></div>
+      <div class="ds-item"><div class="di">🖥️</div><div><strong>20+ pages</strong>: full business website with all key sections including case studies, testimonials, and dedicated service pages.</div></div>
       <div class="ds-item"><div class="di">🎯</div><div><strong>Advanced funnels + lead generation</strong>: lead magnets, opt-in forms, email capture, WhatsApp integration.</div></div>
       <div class="ds-item"><div class="di">📧</div><div><strong>Email marketing integration</strong>: connected to Mailchimp, Klaviyo, or your preferred platform.</div></div>
       <div class="ds-item"><div class="di">📊</div><div><strong>Analytics dashboard setup</strong>: Google Analytics + Search Console configured and verified.</div></div>
@@ -1548,7 +1548,7 @@ Object.assign(breakdowns,{
       <div class="drawer-section">📅 Project timeline</div>
       <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Day 1–2: Strategy, Brief & Shoot Planning</div><div class="milestone-desc">Extended brief. Sitemap + funnel strategy. Shoot date scheduled. Copywriting begins.</div></div></div>
       <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">✍️ Day 3–4: Photo/Video Shoot</div><div class="milestone-desc">Half-day shoot executed. Content edited and prepared for website use.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">🎨 Day 5–9: Design & Build</div><div class="milestone-desc">Full 10-page site built on staging with shoot content, approved copy, and brand assets.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">🎨 Day 5–9: Design & Build</div><div class="milestone-desc">Full site built on staging with shoot content, approved copy, and brand assets.</div></div></div>
       <div class="milestone"><div class="milestone-num mn-amber">4</div><div><div class="milestone-title">📊 Day 10–12: Review, Amendments & Integrations</div><div class="milestone-desc">Client review. Email marketing + analytics integrated. Amendments applied.</div></div></div>
       <div class="milestone"><div class="milestone-num mn-green">5</div><div><div class="milestone-title">🧪 Day 13–14: QA, Go Live & Handover</div><div class="milestone-desc">Full QA checklist. Live. Analytics verified. Handover training on managing the site.</div></div></div>
       <div class="drawer-section">🤝 What to expect as a client</div>
@@ -1575,7 +1575,7 @@ Object.assign(breakdowns,{
       </div>
 
       <div class="drawer-section">📦 What's included</div>
-      <div class="ds-item"><div class="di">🖥️</div><div><strong>15+ page custom site</strong>: corporate or full e-commerce build, designed around how your buyers actually decide.</div></div>
+      <div class="ds-item"><div class="di">🖥️</div><div><strong>Custom site, up to 50 pages</strong>: corporate or full e-commerce build, designed around how your buyers actually decide.</div></div>
       <div class="ds-item"><div class="di">🧱</div><div><strong>Custom design system</strong>: a reusable component library so every page stays consistent and future pages are quick to add.</div></div>
       <div class="ds-item"><div class="di">📈</div><div><strong>Conversion-built pages</strong>: case studies, team, news, or product and checkout flows: structured to turn visitors into enquiries or sales.</div></div>
       <div class="ds-item"><div class="di">✍️</div><div><strong>Multi-user CMS</strong>: your team edits and publishes safely, with roles, without breaking the design.</div></div>
