@@ -1277,6 +1277,309 @@ Object.assign(breakdowns,{
     `
   },
 
+  brand_strategy_starter_check: {
+    title: '🔓 Strategy Starter · Check: Full Breakdown',
+    sub: 'RM490 · 5-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM490',
+    cta_style: 'background:#15803D;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM490 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">🔍</div><div><strong>Light brand check</strong>: a 10 point check of your name, your current look and your online presence, with the 3 fixes to make first.</div></div>
+      <div class="ds-item"><div class="di">🧭</div><div><strong>One page strategy</strong>: who you serve, what you offer, why you, and the one line that says it.</div></div>
+      <div class="ds-item"><div class="di">✏️</div><div><strong>1 revision round</strong>: we sharpen the wording once with your feedback.</div></div>
+      <div class="ds-item"><div class="di">📄</div><div><strong>Ready to hand over</strong>: a clean PDF you can give to any designer, or to us for the logo later.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 5 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Day 1: Questionnaire and brand check</div><div class="milestone-desc">You fill in the questionnaire. We run the 10 point check and pick the 3 fixes that matter first.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🧭 Day 2 to 3: One page strategy</div><div class="milestone-desc">Who you serve, what you offer, why you, and your brand line, on one page.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">3</div><div><div class="milestone-title">✏️ Day 4 to 5: Revision and handover</div><div class="milestone-desc">One round on the wording, then the PDF is yours.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">📋</div><div>This is a light start. The strategy is written from your questionnaire, with no workshop, so a full and honest questionnaire is what makes it sharp.</div></div>
+      <div class="expect-item"><div class="ei">🎨</div><div>No logo or design work is in this package. Brand Identity adds the look, and Branding Packages give you both for less.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the strategy once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: competitor research, your voice or key messages. Strategy Starter · Plan adds competitors and your voice.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Strategy · Core builds the full Brand Strategy Document on top of this work.</div></div>
+    `
+  },
+  brand_strategy_starter_plan: {
+    title: '🔓 Strategy Starter · Plan: Full Breakdown',
+    sub: 'RM990 · 7-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM990',
+    cta_style: 'background:#1E2AC0;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM990 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">🔍</div><div><strong>Brand check + 3 competitors</strong>: the 10 point check, plus a side by side look at your closest rivals so your brand stands apart.</div></div>
+      <div class="ds-item"><div class="di">🧭</div><div><strong>Two page strategy</strong>: who you serve, what you offer, why you, and your brand line.</div></div>
+      <div class="ds-item"><div class="di">📍</div><div><strong>Where you stand</strong>: a simple map of you against the 3 rivals, and the gap you can own.</div></div>
+      <div class="ds-item"><div class="di">🗣️</div><div><strong>Your voice in three words</strong>: how your brand should sound, with an example line for each word.</div></div>
+      <div class="ds-item"><div class="di">✏️</div><div><strong>2 revision rounds</strong>: we sharpen the strategy with your feedback.</div></div>
+      <div class="ds-item"><div class="di">📄</div><div><strong>Ready to hand over</strong>: a clean PDF you can give to any designer, or to us for the logo later.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 7 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Day 1 to 2: Questionnaire, brand check and competitors</div><div class="milestone-desc">You fill in the questionnaire. We run the 10 point check and look at 3 competitors.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🧭 Day 3 to 4: Two page strategy and where you stand</div><div class="milestone-desc">Who you serve, what you offer, your brand line, and your place against the 3 rivals.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">🗣️ Day 5: Your voice</div><div class="milestone-desc">Three words for how you sound, each with an example line.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">✏️ Day 6 to 7: 2 revision rounds and handover</div><div class="milestone-desc">We refine with your feedback, then the PDF is yours.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">📋</div><div>The strategy is written from your questionnaire, with no workshop. The more honest the answers, the sharper the result.</div></div>
+      <div class="expect-item"><div class="ei">🎨</div><div>No logo or design work is in this package. Brand Identity adds the look, and Branding Packages give you both for less.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the strategy once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: key messages, a brand story or a pitch. Strategy Starter · Message adds them.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Strategy · Core builds the full Brand Strategy Document on top of this work.</div></div>
+    `
+  },
+  brand_strategy_starter_message: {
+    title: '🔓 Strategy Starter · Message: Full Breakdown',
+    sub: 'RM1,490 · 10-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM1,490',
+    cta_style: 'background:#B45309;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM1,490 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">✅</div><div><strong>Everything in Plan</strong>: the brand check, 3 competitors, the two page strategy, where you stand and your voice.</div></div>
+      <div class="ds-item"><div class="di">💬</div><div><strong>3 key messages</strong>: what to say about your business, ready for your website, your profiles and your pitch.</div></div>
+      <div class="ds-item"><div class="di">📖</div><div><strong>One page brand story</strong>: the problem you solve, how you help, and what success looks like for your customer.</div></div>
+      <div class="ds-item"><div class="di">🎤</div><div><strong>30 second pitch</strong>: one short way to say what you do, for meetings and events.</div></div>
+      <div class="ds-item"><div class="di">✏️</div><div><strong>2 revision rounds</strong>: we sharpen the strategy and the words with your feedback.</div></div>
+      <div class="ds-item"><div class="di">📄</div><div><strong>Ready to hand over</strong>: a clean PDF you can give to any designer, a copywriter, or to us.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 10 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📞 Day 1 to 2: Kickoff call, brand check and competitors</div><div class="milestone-desc">A 30 minute call with a strategist, the questionnaire, the 10 point check and 3 competitors.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🧭 Day 3 to 5: Strategy, where you stand and voice</div><div class="milestone-desc">The two page strategy, your place against the 3 rivals and your voice in three words.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">💬 Day 6 to 7: Messages, story and pitch</div><div class="milestone-desc">The 3 key messages, the one page brand story and the 30 second pitch.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">✏️ Day 8 to 10: 2 revision rounds and handover</div><div class="milestone-desc">We refine with your feedback, then the PDF is yours.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">📞</div><div>One 30 minute call at the start. Bring what you sell, who buys it and what makes you different.</div></div>
+      <div class="expect-item"><div class="ei">🎨</div><div>No logo or design work is in this package. Brand Identity adds the look, and Branding Packages give you both for less.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the strategy and every word once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: the full blocks of Brand Strategy · Core, the Brand Strategy Cards or a workshop.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Strategy · Core builds the full Brand Strategy Document on top of this work.</div></div>
+    `
+  },
+  logo_identity_starter_mark: {
+    title: '🔓 Identity Starter · Mark: Full Breakdown',
+    sub: 'RM590 · 7-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM590',
+    cta_style: 'background:#15803D;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM590 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">🎨</div><div><strong>3 logo concepts</strong>: each drawn from your brief and shown with the reason behind it.</div></div>
+      <div class="ds-item"><div class="di">✏️</div><div><strong>2 amendment rounds</strong>: we refine the concept you choose.</div></div>
+      <div class="ds-item"><div class="di">🖌</div><div><strong>Colours and a typeface</strong>: up to 3 colours with HEX, RGB and CMYK, and 1 typeface that fits.</div></div>
+      <div class="ds-item"><div class="di">📏</div><div><strong>One page logo sheet</strong>: spacing, smallest size, and the do and do not of using your logo.</div></div>
+      <div class="ds-item"><div class="di">📁</div><div><strong>All file formats</strong>: PNG, SVG and PDF, ready for print and screen.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 7 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📋 Day 1: Questionnaire and brief</div><div class="milestone-desc">You fill in the questionnaire: who you are, who you serve and what you like.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 4: 3 logo concepts</div><div class="milestone-desc">Three concepts, each shown with the reason behind it.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 4 to 6: 2 amendment rounds, colours and type</div><div class="milestone-desc">We refine the one you choose and set its colours and typeface.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 7: Logo sheet and files</div><div class="milestone-desc">The one page logo sheet and every file handed over.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">🧭</div><div>No strategy work is in this package: the logo is drawn from your brief. For the thinking first, Strategy Starter begins at RM490, and Brand Starter · Mark gives you both for RM990.</div></div>
+      <div class="expect-item"><div class="ei">✏️</div><div>The amendment rounds refine the concept you choose. They are not a fresh start in a new direction.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the logo and every file once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: an icon version, a social kit or master files. Identity Starter · System adds them.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Foundation builds the full identity system, a 30 page guideline and 18 brand assets on top of this work.</div></div>
+    `
+  },
+  logo_identity_starter_system: {
+    title: '🔓 Identity Starter · System: Full Breakdown',
+    sub: 'RM1,190 · 10-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM1,190',
+    cta_style: 'background:#1E2AC0;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM1,190 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">🎨</div><div><strong>4 logo concepts, 2 rounds</strong>: a main logo plus an icon version for small spaces like profile pictures.</div></div>
+      <div class="ds-item"><div class="di">🖌</div><div><strong>Colours and type</strong>: a palette of up to 5 colours and 2 typefaces, so everything you make matches.</div></div>
+      <div class="ds-item"><div class="di">📏</div><div><strong>One page logo sheet</strong>: spacing, smallest size, and the do and do not of using your logo.</div></div>
+      <div class="ds-item"><div class="di">📱</div><div><strong>Social profile kit</strong>: profile and cover images sized for your main platforms.</div></div>
+      <div class="ds-item"><div class="di">📁</div><div><strong>All formats + master files</strong>: PNG, SVG and PDF plus the editable source files. You own them.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 10 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📋 Day 1: Questionnaire and brief</div><div class="milestone-desc">You fill in the questionnaire: who you are, who you serve and what you like.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 5: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 6 to 8: 2 amendment rounds</div><div class="milestone-desc">We refine the logo, colours and type with your feedback.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 9 to 10: Social kit and files</div><div class="milestone-desc">The logo sheet, the social profile kit and every file, master files included.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">🧭</div><div>No strategy work is in this package: the look is drawn from your brief. Brand Starter · Identity adds the strategy, RM1,900 for both.</div></div>
+      <div class="expect-item"><div class="ei">🎯</div><div>You choose one logo direction to refine. Mixing several concepts is what slows logo work down.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the logo, the palette and every file once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: a brand guide, a business card, an email signature or post templates. Identity Starter · Kit adds them.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Foundation builds the full identity system, a 30 page guideline and 18 brand assets on top of this work.</div></div>
+    `
+  },
+  logo_identity_starter_kit: {
+    title: '🔓 Identity Starter · Kit: Full Breakdown',
+    sub: 'RM1,790 · 14-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM1,790',
+    cta_style: 'background:#B45309;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM1,790 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">✅</div><div><strong>Everything in System</strong>: 4 logo concepts with 2 rounds, the icon, colours, type, the logo sheet and the social kit.</div></div>
+      <div class="ds-item"><div class="di">📄</div><div><strong>8 page starter brand guide</strong>: how to use your logo, colours and type, so anyone can apply them.</div></div>
+      <div class="ds-item"><div class="di">🎫</div><div><strong>Business card + email signature</strong>: designed and ready, print files included.</div></div>
+      <div class="ds-item"><div class="di">📣</div><div><strong>3 social post templates</strong>: posts in your new look that you can fill in and publish yourself.</div></div>
+      <div class="ds-item"><div class="di">📁</div><div><strong>All formats + master files</strong>: PNG, SVG and PDF plus the editable source files. You own them.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 14 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📋 Day 1: Questionnaire and brief</div><div class="milestone-desc">You fill in the questionnaire: who you are, who you serve and what you like.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 5: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 6 to 9: 2 amendment rounds, logo approved</div><div class="milestone-desc">We refine with your feedback. You approve the logo before the guide and the stationery are made.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 10 to 14: Guide, stationery, templates and files</div><div class="milestone-desc">The 8 page starter guide, business card, email signature, 3 post templates, the social kit and every file.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">🧭</div><div>No strategy work is in this package: the guide covers how your brand looks, not what it says. Brand Starter · Launch adds the strategy and key messages, RM2,900 for both.</div></div>
+      <div class="expect-item"><div class="ei">✅</div><div>You approve the logo before the guide and the stationery are made, so nothing is built on a direction you have not signed off.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the logo, the guide and every file once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: a secondary mark or pattern, the 30 page guideline or the 18 assets of Brand Foundation.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Foundation builds the full identity system, a 30 page guideline and 18 brand assets on top of this work.</div></div>
+    `
+  },
+  brand_starter_mark: {
+    title: '🔓 Brand Starter · Mark: Full Breakdown',
+    sub: 'RM990 · 7-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM990',
+    cta_style: 'background:#15803D;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM990 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">🔍</div><div><strong>Light brand check</strong>: a 10 point check of your name, your current look and your online presence, with the 3 fixes to make first.</div></div>
+      <div class="ds-item"><div class="di">🧭</div><div><strong>One page strategy</strong>: who you serve, what you offer, why you, and the one line that says it.</div></div>
+      <div class="ds-item"><div class="di">🎨</div><div><strong>3 logo concepts</strong>: each one drawn from that strategy and shown with the reason behind it.</div></div>
+      <div class="ds-item"><div class="di">✏️</div><div><strong>1 amendment round</strong>: we refine the concept you choose.</div></div>
+      <div class="ds-item"><div class="di">📁</div><div><strong>All file formats</strong>: PNG, SVG and PDF, with your logo colours in HEX, RGB and CMYK.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 7 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Day 1: Questionnaire and brand check</div><div class="milestone-desc">You fill in the questionnaire. We run the 10 point check and pick the 3 fixes that matter first.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🧭 Day 2 to 3: One page strategy</div><div class="milestone-desc">Who you serve, what you offer, why you, and your brand line, on one page.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">🎨 Day 3 to 5: 3 logo concepts</div><div class="milestone-desc">Three concepts drawn from the strategy, each shown with the reason behind it.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 5 to 7: Amendment and files</div><div class="milestone-desc">One round on the concept you choose, then every file handed over.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">📋</div><div>This is a light start. The strategy is written from your questionnaire, with no workshop, so a full and honest questionnaire is what makes it sharp.</div></div>
+      <div class="expect-item"><div class="ei">✏️</div><div>The amendment round refines the concept you choose. It is not a fresh start in a new direction.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the logo and every file once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: a colour palette beyond the logo colours, typefaces, a brand guide or any stationery. Brand Starter · Identity adds colours, type and a social kit.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Foundation builds the full identity system, a 30 page guideline and 18 brand assets on top of this work.</div></div>
+    `
+  },
+  brand_starter_identity: {
+    title: '🔓 Brand Starter · Identity: Full Breakdown',
+    sub: 'RM1,900 · 10-day delivery · Money-back guaranteed',
+    cta: '💳 Pay now: RM1,900',
+    cta_style: 'background:#1E2AC0;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment</div>
+      <div class="payment-online">
+        <div class="payment-online-title">✅ 100% online: one payment</div>
+        <div class="payment-online-desc">Pay RM1,900 online via ToyyibPay (FPX or credit card). Full payment upfront. Work starts as soon as your questionnaire is in.</div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">🔍</div><div><strong>Brand check + 3 competitors</strong>: the 10 point check, plus a side by side look at your closest rivals so your brand stands apart.</div></div>
+      <div class="ds-item"><div class="di">🧭</div><div><strong>Two page strategy</strong>: who you serve, what you offer, your brand line and your voice in three words.</div></div>
+      <div class="ds-item"><div class="di">🎨</div><div><strong>4 logo concepts, 2 rounds</strong>: a main logo plus an icon version for small spaces like profile pictures.</div></div>
+      <div class="ds-item"><div class="di">🖌</div><div><strong>Colours and type</strong>: a palette of up to 5 colours and 2 typefaces, so everything you make matches.</div></div>
+      <div class="ds-item"><div class="di">📱</div><div><strong>Social profile kit</strong>: profile and cover images sized for your main platforms.</div></div>
+      <div class="ds-item"><div class="di">📁</div><div><strong>All formats + master files</strong>: PNG, SVG and PDF plus the editable source files. You own them.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 10 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Day 1 to 2: Questionnaire, brand check and competitors</div><div class="milestone-desc">You fill in the questionnaire. We run the 10 point check and look at 3 competitors.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🧭 Day 3 to 4: Two page strategy</div><div class="milestone-desc">Who you serve, what you offer, your brand line and your voice in three words.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">🎨 Day 4 to 7: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">4</div><div><div class="milestone-title">✏️ Day 7 to 9: 2 amendment rounds</div><div class="milestone-desc">We refine the logo, colours and type with your feedback.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">5</div><div><div class="milestone-title">🚀 Day 9 to 10: Social kit and files</div><div class="milestone-desc">The social profile kit and every file, master files included, handed over.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">📋</div><div>The strategy is written from your questionnaire, with no workshop. The more honest the answers, the sharper the result.</div></div>
+      <div class="expect-item"><div class="ei">🎯</div><div>You choose one logo direction to refine. Mixing several concepts is what slows logo work down.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the logo, the palette and every file once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: a brand guide, key messages, a business card, an email signature or launch posts. Brand Starter · Launch adds them.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Foundation builds the full identity system, a 30 page guideline and 18 brand assets on top of this work.</div></div>
+    `
+  },
+  brand_starter_launch: {
+    title: '🔓 Brand Starter · Launch: Full Breakdown',
+    sub: 'RM2,900 · 14-day delivery · Money-back guaranteed',
+    cta: '💳 Pay 50% deposit: RM1,450',
+    cta_style: 'background:#B45309;color:#fff',
+    content: `
+      <div class="drawer-section">💳 Payment terms</div>
+      <div class="payment-block">
+        <div class="payment-row head"><span>Payment milestone</span><span>Amount</span><span>When</span></div>
+        <div class="payment-row"><div class="payment-label">🟢 To begin</div><div class="payment-pct">50%</div><div class="payment-when">RM1,450, before work starts, to lock your slot</div></div>
+        <div class="payment-row"><div class="payment-label">🔵 Midpoint</div><div class="payment-pct">30%</div><div class="payment-when">RM870, when you approve the logo</div></div>
+        <div class="payment-row"><div class="payment-label">✅ On delivery</div><div class="payment-pct">20%</div><div class="payment-when">RM580, on final delivery and handover</div></div>
+      </div>
+
+      <div class="drawer-section">📦 What's included</div>
+      <div class="ds-item"><div class="di">✅</div><div><strong>Everything in Identity</strong>: the brand check, 3 competitors, the two page strategy, 4 logo concepts with 2 rounds, colours, type and the social kit.</div></div>
+      <div class="ds-item"><div class="di">💬</div><div><strong>3 key messages</strong>: what to say about your business, ready for your website, your profiles and your pitch.</div></div>
+      <div class="ds-item"><div class="di">📄</div><div><strong>8 page starter brand guide</strong>: how to use your logo, colours, type and voice, so anyone can apply them.</div></div>
+      <div class="ds-item"><div class="di">🎫</div><div><strong>Business card + email signature</strong>: designed and ready, print files included.</div></div>
+      <div class="ds-item"><div class="di">📣</div><div><strong>3 launch posts</strong>: social posts that announce your brand in its new look, ready to publish.</div></div>
+      <div class="ds-item"><div class="di">📁</div><div><strong>All formats + master files</strong>: PNG, SVG and PDF plus the editable source files. You own them.</div></div>
+
+      <div class="drawer-section">📅 Project timeline (about 14 days)</div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📞 Day 1 to 2: Kickoff call, brand check and competitors</div><div class="milestone-desc">A 30 minute call with a strategist, the questionnaire, the 10 point check and 3 competitors.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🧭 Day 3 to 5: Strategy and 3 key messages</div><div class="milestone-desc">The two page strategy, then the 3 messages you will use everywhere.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">🎨 Day 5 to 8: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">4</div><div><div class="milestone-title">✏️ Day 8 to 11: 2 amendment rounds, logo approved</div><div class="milestone-desc">We refine with your feedback. Your approval of the logo is the midpoint.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">5</div><div><div class="milestone-title">🚀 Day 11 to 14: Guide, stationery, posts and files</div><div class="milestone-desc">The 8 page starter guide, business card, email signature, 3 launch posts, the social kit and every file.</div></div></div>
+
+      <div class="drawer-section">🤝 What to expect as a client</div>
+      <div class="expect-item"><div class="ei">📞</div><div>One 30 minute call at the start. Bring what you sell, who buys it and what makes you different.</div></div>
+      <div class="expect-item"><div class="ei">✅</div><div>You approve the logo before the guide and the stationery are made, so nothing is built on a direction you have not signed off.</div></div>
+      <div class="expect-item"><div class="ei">📁</div><div>You own the logo, the guide and every file once the work is paid.</div></div>
+      <div class="expect-item"><div class="ei">➕</div><div>Not in this package: a secondary mark or pattern, a full voice guide, the 30 page guideline or the 18 assets of Brand Foundation.</div></div>
+      <div class="expect-item"><div class="ei">📈</div><div>When you grow, Brand Foundation builds the full identity system, a 30 page guideline and 18 brand assets on top of this work.</div></div>
+    `
+  },
   brand_foundation: {
     title: '🏆 Brand Foundation: Full Breakdown',
     sub: 'RM7,900 · 21-day delivery · Money-back guaranteed',
@@ -1300,11 +1603,11 @@ Object.assign(breakdowns,{
       <div class="ds-item"><div class="di">📢</div><div><strong>8 marketing assets</strong>: social media templates, banner formats, promotional materials ready to use.</div></div>
 
       <div class="drawer-section">📅 Project timeline</div>
-      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Day 1–3: Discovery & Strategy</div><div class="milestone-desc">Deep questionnaire review. Strategy session with brand strategist. Competitor research. Positioning developed.</div><div class="milestone-time">⏱ Clock starts from questionnaire</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 4–10: Identity Design</div><div class="milestone-desc">Logo concepts designed based on approved positioning. Colour system and typography developed.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✅ Day 10–14: Identity Approval</div><div class="milestone-desc">Identity presented. Client approves direction. Amendments applied. Full identity system built.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-amber">4</div><div><div class="milestone-title">📌 Day 14–19: Brand Book & Assets</div><div class="milestone-desc">30-page brand guideline assembled. 10 corporate + 8 marketing assets designed and templated.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-green">5</div><div><div class="milestone-title">🚀 Day 19–21: Final Delivery</div><div class="milestone-desc">Full brand book + all asset files delivered. Handover session to walk you through everything.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Day 1 to 3: Discovery & Strategy</div><div class="milestone-desc">Deep questionnaire review. Strategy session with brand strategist. Competitor research. Positioning developed.</div><div class="milestone-time">⏱ Clock starts from questionnaire</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 4 to 10: Identity Design</div><div class="milestone-desc">Logo concepts designed based on approved positioning. Colour system and typography developed.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✅ Day 10 to 14: Identity Approval</div><div class="milestone-desc">Identity presented. Client approves direction. Amendments applied. Full identity system built.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">4</div><div><div class="milestone-title">📌 Day 14 to 19: Brand Book & Assets</div><div class="milestone-desc">30-page brand guideline assembled. 10 corporate + 8 marketing assets designed and templated.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">5</div><div><div class="milestone-title">🚀 Day 19 to 21: Final Delivery</div><div class="milestone-desc">Full brand book + all asset files delivered. Handover session to walk you through everything.</div></div></div>
 
       <div class="drawer-section">🤝 What to expect as a client</div>
       <div class="expect-item"><div class="ei">📋</div><div>Detailed questionnaire covering your business, market, competitors, audience, and aspirations. This feeds everything: take your time with it.</div></div>
@@ -2368,7 +2671,7 @@ Object.assign(breakdowns,{
 
   brand_bespoke: {
     title: '👑 Bespoke Engagement: Full Breakdown',
-    sub: 'From RM60,000 · custom timeline · full-service',
+    sub: 'RM60,000 · custom timeline · full-service',
     cta: '📞 Book a discovery call',
     cta_style: 'background:var(--navy);color:#fff',
     content: `
@@ -2387,8 +2690,8 @@ Object.assign(breakdowns,{
       <div class="ds-item"><div class="di">🤝</div><div><strong>Dedicated senior team</strong>: lead strategist, senior designer, and copywriter assigned throughout.</div></div>
       <div class="drawer-section">📅 Project timeline</div>
       <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">🔍 Week 1: Discovery & Strategy</div><div class="milestone-desc">Deep brief session, market research, competitor review, and positioning workshop.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">⚙️ Week 2–3: Brand Development</div><div class="milestone-desc">Visual identity exploration, messaging framework, and initial concepts.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">📊 Week 4–5: Refinement</div><div class="milestone-desc">Multiple rounds of refinement across all brand elements.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">⚙️ Week 2 to 3: Brand Development</div><div class="milestone-desc">Visual identity exploration, messaging framework, and initial concepts.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">📊 Week 4 to 5: Refinement</div><div class="milestone-desc">Multiple rounds of refinement across all brand elements.</div></div></div>
       <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Week 6: Final Delivery</div><div class="milestone-desc">Complete brand book, all files, and handover session with the full team.</div></div></div>
       <div class="drawer-section">🤝 What to expect as a client</div>
       <div class="expect-item"><div class="ei">☕</div><div>An initial conversation with the Founder to confirm fit on both sides before any proposal is written.</div></div>

@@ -5,6 +5,8 @@
 //   POST /api/sales/lead.php?kind=launch    the Standard brief on /quickhook-website/ (#start), sent while card checkout is off
 //   POST /api/sales/lead.php?kind=strategy  the Brand Strategy enquiry on /brand-strategy-package/ (#start), added 2 Dec 2026:
 //                                           the Premium form with its own packages, needs and budgets
+//   POST /api/sales/lead.php?kind=identity  the Brand Identity enquiry on /brand-identity-package/ (#start), added 7 Dec 2026:
+//                                           fixed prices, so the page sends 'package_price' instead of asking for a budget
 //   The pages post to this file directly: on this server (Cloudways) the .htaccess rewrite rules do not run for plain addresses.
 //
 // Each lead is checked (the rules of backend-reference/premium-leads/serve.py from the sales page pack), then:
@@ -39,8 +41,12 @@ const STRATEGY_TYPES = ['core', 'complete', 'full', 'unsure'];
 const STRATEGY_BUDGETS = ['below_2500', '2500_4500', '4500_10000', '10000_plus', 'need_guidance'];
 const STRATEGY_NEEDS = ['Positioning', 'Target audience', 'Messaging and voice', 'Brand story', 'Vision, mission and values',
                         'Tagline and slogan', 'Business model and offer', 'Rebrand of an existing brand', 'Not sure yet'];
+// the Brand Identity enquiry (7 Dec 2026)
+const IDENTITY_TYPES = ['mark', 'system', 'kit', 'unsure'];
+const IDENTITY_BUDGETS = ['package_price', 'need_guidance'];
+const IDENTITY_NEEDS = ['A logo', 'Colours and type', 'Social media look', 'Business card and email signature', 'A brand guide', 'A new look for an existing business', 'Not sure yet'];
 const PAGES = ['premium' => 'https://brandmethod.co/premium-website/#start', 'launch' => 'https://brandmethod.co/quickhook-website/#start',
-               'strategy' => 'https://brandmethod.co/brand-strategy-package/#start'];
+               'strategy' => 'https://brandmethod.co/brand-strategy-package/#start', 'identity' => 'https://brandmethod.co/brand-identity-package/#start'];
 
 $DATA = __DIR__ . '/data';
 
@@ -194,9 +200,9 @@ function post_out(string $url, string $body, array $headers): array
 /** The lead as readable rows: label => text. */
 function rows_of(string $kind, array $l): array
 {
-    if ($kind === 'premium' || $kind === 'strategy') {
+    if (in_array($kind, ['premium', 'strategy', 'identity'], true)) {
         return ['Name' => $l['name'], 'Email' => $l['email'], 'WhatsApp' => $l['whatsapp'], 'Company' => $l['company'],
-                'Website' => $l['website'] ?: '-', ($kind === 'strategy' ? 'Package' : 'Project') => $l['project_type'], 'Needs' => implode(', ', $l['needs']),
+                'Website' => $l['website'] ?: '-', ($kind === 'premium' ? 'Project' : 'Package') => $l['project_type'], 'Needs' => implode(', ', $l['needs']),
                 'Budget' => $l['budget'], 'Timing' => $l['timing'], 'Objective' => $l['objective'],
                 'Meeting' => $l['meeting_date'] . ' ' . $l['meeting_time'] . ' (' . $l['meeting_mode'] . ')',
                 'Marketing emails' => $l['consent_marketing'] ? 'yes' : 'no', 'Route' => $l['route'],
@@ -241,6 +247,7 @@ $hits[] = $now;
 
 if ($kind === 'premium') [$lead, $errors] = check_premium($data);
 elseif ($kind === 'strategy') [$lead, $errors] = check_premium($data, STRATEGY_TYPES, STRATEGY_BUDGETS, STRATEGY_NEEDS);
+elseif ($kind === 'identity') [$lead, $errors] = check_premium($data, IDENTITY_TYPES, IDENTITY_BUDGETS, IDENTITY_NEEDS);
 else [$lead, $errors] = check_launch($data);
 if ($errors) answer(422, ['ok' => false, 'errors' => $errors]);
 
@@ -249,7 +256,7 @@ $lead['kind'] = $kind;
 $lead['received_at'] = (new DateTime('now', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d H:i:s');
 $lead['page'] = PAGES[$kind];
 if ($kind === 'premium') $lead['route'] = route_of($lead);
-if ($kind === 'strategy') $lead['route'] = 'strategy';
+if ($kind === 'strategy' || $kind === 'identity') $lead['route'] = $kind;
 
 // 1. keep it here first, so nothing is lost if a send fails
 $kept = @file_put_contents($DATA . '/leads.jsonl', json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
@@ -261,7 +268,7 @@ if ($kept === false) {
 // 2. the inbox and the sheet, like the other forms on the site
 if (getenv('BM_LEADS_DRY') !== '1') {
     $rows = rows_of($kind, $lead);
-    $formName = ['premium' => 'Premium website enquiry', 'strategy' => 'Brand strategy enquiry', 'launch' => 'Standard website brief'][$kind];
+    $formName = ['premium' => 'Premium website enquiry', 'strategy' => 'Brand strategy enquiry', 'identity' => 'Brand identity enquiry', 'launch' => 'Standard website brief'][$kind];
     $subject = $formName . ': ' . ($kind === 'launch' ? $lead['brief']['contact']['name'] . ', ' . $lead['plan_name'] : $lead['company'] . ' (' . $lead['name'] . ')');
     $email = array_merge(['_subject' => $subject, '_cc' => FORMSUBMIT_CC, '_template' => 'table', '_captcha' => 'false',
                           '_replyto' => $kind === 'launch' ? $lead['brief']['contact']['email'] : $lead['email']], $rows, ['Page' => $lead['page'], 'Lead id' => $lead['id']]);
