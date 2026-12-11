@@ -59,7 +59,7 @@
   .bml-compare .bml-ticks--stack tbody:last-of-type tr:not(.bml-ticks-g) td{min-height:46px;padding:10px 4px;box-shadow:none;overflow-wrap:normal}
 }
 </style>
-<style id="bml-book-1207">/* 7 Dec 2026: the hero is an interactive 3D book (assets/book/). The picture shows first, and stays if a device has no WebGL. */
+<style id="bml-book-1207">/* 9 Dec 2026: the hero is three real brand identity books that open and turn their pages (assets/book/). The picture shows first, and stays if a device has no WebGL. */
 
 .hx{--full:calc(100svh / var(--bm-fit,1));position:relative;display:flex;min-height:max(var(--full),600px);overflow:hidden;flex-direction:column;background:#fff;color:var(--bml-ink)}
 .hx-art{position:absolute;inset:0;margin:0}
@@ -75,20 +75,28 @@
 .hx-day{background:#c3cbe2}
 .hx-day .bml-lede{color:#2a2f45}
 .hx-day .bml-chips2 li{background:rgba(255,255,255,.78)}
-@media (min-width:900px) and (max-width:1279px){.hx-in>*{max-width:44vw}}
+@media (min-width:900px) and (max-width:1279px){.hx-in>*{max-width:44vw}.hx .hx-in>*:not(h1){max-width:min(25em,37vw)}}
 /* the copy never blocks the book */
 .hx .bml-hero-top,.hx-in{pointer-events:none}
 .hx .bml-hero-top>*,.hx-in>*{pointer-events:auto;width:fit-content}
-.hx-play{position:absolute;z-index:3;right:clamp(16px,3vw,44px);bottom:26px;display:none;align-items:center;gap:16px;font:500 15px/1.3 var(--bml-body);color:#23283d}
+.hx-play{position:absolute;z-index:3;right:0;bottom:26px;width:56.6%;display:none;align-items:center;justify-content:center;gap:10px}
 .live .hx-play{display:flex}
-.hx-play button{min-height:44px;padding:0 20px;border:0;border-radius:0;background:#fff;color:var(--bml-accent);font:600 15px/1.2 var(--bml-body);cursor:pointer}
-.hx-play button:hover{background:var(--bml-accent);color:#fff}
+.hx-play button{white-space:nowrap;min-height:44px;padding:0 18px;border:0;border-radius:0;background:rgba(255,255,255,.62);color:#23283d;font:600 15px/1.2 var(--bml-body);cursor:pointer;transition:background .2s,color .2s}
+.hx-play button:hover{background:#fff}
+.hx-play button[aria-pressed=true]{background:var(--c,var(--bml-accent));color:#fff}
+.hx-tabs{display:flex;gap:2px}
+.hx-pause{width:44px;padding:0!important;display:grid;place-items:center}
+.hx-pause svg{display:block;width:16px;height:16px;fill:currentColor}
+.hx-pause .go,.hx-pause.is-off .stop{display:none}
+.hx-pause.is-off .go{display:block}
 @media (max-width:899px){
- .hx-art{position:relative;inset:auto;order:3;height:380px;flex:1 1 auto}
+ .hx-art{position:relative;inset:auto;order:3;height:350px;-webkit-mask-image:linear-gradient(transparent,#000 56px);mask-image:linear-gradient(transparent,#000 56px);flex:1 1 auto}
  .hx .hx-in{flex:none;justify-content:flex-start;gap:18px;padding-top:22px;padding-bottom:14px}
  .hx-title{font-size:min(2.9rem,10.6vw)}
  .hx-in>.bml-actions{width:100%}
- .hx-play{left:20px;right:20px;bottom:16px;justify-content:space-between}
+ .hx-play{left:20px;right:20px;width:auto;bottom:14px;justify-content:space-between}
+ .hx-play button{padding:0 14px}
+ .hx-next{display:none!important}
 }
 </style>
 </head>
@@ -96,7 +104,7 @@
 
 <main id="main">
 <section class="hx hx-day" id="hero">
-  <div class="hx-art"><picture><source media="(max-width:899px)" srcset="assets/book/book-hero-phone.webp?v=1207b"><img src="assets/book/book-hero.webp?v=1207a" alt="" width="1920" height="1080" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div>
+  <div class="hx-art"><picture><source media="(max-width:899px)" srcset="assets/book/book-hero-phone.webp?v=1209c"><img src="assets/book/book-hero.webp?v=1209c" alt="" width="1920" height="1080" fetchpriority="high"></picture><canvas aria-hidden="true"></canvas></div>
   <div class="bml-wrap bml-hero-top"><a class="bml-brand" href="./" aria-label="Brand Method"><img src="assets/bm-logo-blue.png" alt="Brand Method" width="460" height="134"></a></div>
   <div class="bml-wrap hx-in">
     <h1 class="hx-title" aria-label="Brands built to be chosen.">Brands built <em class="bml-em" data-typed="[&quot;to be chosen.&quot;,&quot;to be understood.&quot;,&quot;to stand apart.&quot;,&quot;to be remembered.&quot;,&quot;to be trusted.&quot;,&quot;to grow on purpose.&quot;]">to be chosen.</em></h1>
@@ -106,7 +114,7 @@
       </div>
       <ul class="bml-chips2"><li><svg class="bml-li" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span>100% money-back guarantee</span></li><li><svg class="bml-li" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h12v9H6z"/><path d="M9 11V8a3 3 0 015.8-1"/></svg><span>Yours to keep</span></li></ul>
   </div>
-  <div class="hx-play"><span>Drag to turn it. Tap to open.</span><button type="button">Open the book</button></div>
+  <div class="hx-play"><div class="hx-tabs" role="group" aria-label="Choose a brand identity book"><button type="button" aria-pressed="true" style="--c:#1a27dd">Brand Method</button><button type="button" aria-pressed="false" style="--c:#d0141b">IAQ</button><button type="button" aria-pressed="false" style="--c:#b84a08">OWND</button></div><button type="button" class="hx-next">Next page</button><button type="button" class="hx-pause" aria-label="Pause the books"><svg class="stop" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 2h3.4v12H3zM9.600 2H13v12H9.600z"/></svg><svg class="go" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l9 6-9 6z"/></svg></button></div>
 </section>
 
 <section class="bml-sec" id="solutions">
@@ -423,36 +431,43 @@ html.bml-pop-open,html.bml-pop-open body{overflow:hidden}
 </script>
 <script id="bml-book-1207-js">
 (function(){
-var hero=document.getElementById('hero'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var hero=document.getElementById('hero'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,DIR='assets/book/pages/',V='?v=1209c';
+var SET=[['bm','#1a27dd'],['iaq','#d8151c'],['ownd','#ee6c1d']];
 function start(){
- var cv=hero.querySelector('canvas'),btn=hero.querySelector('.hx-play button'),r;
+ var cv=hero.querySelector('canvas'),tabs=[].slice.call(hero.querySelectorAll('.hx-tabs button')),nx=hero.querySelector('.hx-next'),ps=hero.querySelector('.hx-pause'),r,b,S,dirty=true,on=true,last=0,down=null,cap=2,slow=0,small=matchMedia('(max-width:899px)').matches?'-s':'';
  try{r=new THREE.WebGLRenderer({canvas:cv,antialias:true,powerPreference:'high-performance'})}catch(e){return} /* no WebGL: the still picture stays */
  r.shadowMap.enabled=true;r.shadowMap.type=THREE.VSMShadowMap;
- var b=BMBook(THREE,{canvas:function(a,h){var k=document.createElement('canvas');k.width=a;k.height=h;return k},aniso:Math.min(8,r.capabilities.getMaxAnisotropy())}),S=b.state,dirty=true,on=true,last=0,down=null;
- b.scene.environment=new THREE.PMREMGenerator(r).fromScene(b.envScene,.03).texture;
- function size(){var q=cv.parentNode.getBoundingClientRect();if(!q.width)return;r.setPixelRatio(Math.min(devicePixelRatio||1,2,3200/q.width));r.setSize(q.width,q.height,false);b.resize(q.width,q.height,matchMedia('(min-width:900px)').matches);dirty=true}
- size();addEventListener('resize',size);
- /* a small hint that the book opens: the cover lifts once */
- if(!still){setTimeout(function(){if(!S.step)S.hovT=1},1200);setTimeout(function(){S.hovT=0},2300)}
- function label(){btn.textContent=['Open the book','Next page','Next page','Close the book'][S.step]}
+ var an=Math.min(8,r.capabilities.getMaxAnisotropy()),tl=new THREE.TextureLoader();
+ function img(n,ok){tl.load(DIR+n+'.webp'+V,function(t){t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=an;r.initTexture(t);ok(t)})}
+ var defs=SET.map(function(d){return{color:d[1],cover:null,pages:Array(10).fill(null)}}),left=3;
+ function pages(k,next){var n=10;defs[k].pages.forEach(function(_,i){img(SET[k][0]+'-'+i+small,function(t){defs[k].pages[i]=t;if(!--n&&next)next()})})}
+ SET.forEach(function(d,i){img(d[0]+'-cover',function(t){defs[i].cover=t;if(!--left)build()})});
+ function build(){
+  b=BMBooks(THREE,{canvas:function(a,h){var k=document.createElement('canvas');k.width=a;k.height=h;return k},aniso:an,books:defs});S=b.state;S.play=!still;
+  b.scene.environment=new THREE.PMREMGenerator(r).fromScene(b.envScene,.03).texture;
+  pages(0,function(){pages(1,function(){pages(2)})}); /* the open book first, the others while it plays */
+  size();addEventListener('resize',size);wire();loop(performance.now());
+ }
+ function size(){var q=cv.parentNode.getBoundingClientRect();if(!q.width)return;r.setPixelRatio(Math.min(devicePixelRatio||1,cap,3200/q.width));r.setSize(q.width,q.height,false);b.resize(q.width,q.height,matchMedia('(min-width:900px)').matches);dirty=true}
  function at(e){var q=cv.getBoundingClientRect();return b.hit((e.clientX-q.left)/q.width*2-1,1-(e.clientY-q.top)/q.height*2)}
- function tap(x){b.tap(x);label();dirty=true}
- btn.addEventListener('click',function(){tap('book')});
- cv.addEventListener('pointerdown',function(e){var x=at(e);if(x){down={x:e.clientX,m:0,on:x};if(e.pointerType==='mouse'){try{cv.setPointerCapture(e.pointerId)}catch(_){}}}});
- cv.addEventListener('pointermove',function(e){if(down){var dx=e.clientX-down.x;down.x=e.clientX;down.m+=Math.abs(dx);if(down.on==='book'&&down.m>5)b.drag(dx/cv.getBoundingClientRect().width*(S.wide?11:6));cv.style.cursor='grabbing'}else if(e.pointerType==='mouse'){var x=at(e);cv.style.cursor=x?'pointer':'';S.hovT=x==='book'&&!S.step?1:0}});
- cv.addEventListener('pointerup',function(){if(down&&down.m<=5)tap(down.on);down=null;cv.style.cursor=''});
- cv.addEventListener('pointercancel',function(){down=null});
- cv.addEventListener('pointerleave',function(){S.hovT=0});
- if(!still&&matchMedia('(hover:hover)').matches)hero.addEventListener('pointermove',function(e){var q=hero.getBoundingClientRect();S.tx=(e.clientX-q.left)/q.width*2-1;S.ty=(e.clientY-q.top)/q.height*2-1});
- if('IntersectionObserver' in window)new IntersectionObserver(function(x){on=x[0].isIntersecting}).observe(hero);
- (function loop(t){requestAnimationFrame(loop);var dt=Math.min(.05,(t-last)/1000||0);last=t;if(!on)return;if(b.step(dt)||dirty){dirty=false;r.render(b.scene,b.camera);hero.classList.add('live')}})(performance.now());
+ function act(h){if(h.book!==S.cur)b.pick(h.book);else if(h.side<0&&b.books[S.cur].open===1)b.prev();else b.next()}
+ var shown=-1,lab='';function label(){var k=S.next>=0?S.next:S.cur,t=b.books[k].want?'Next page':'Open the book';if(k!==shown){shown=k;tabs.forEach(function(x,i){x.setAttribute('aria-pressed',i===k)})}if(t!==lab&&!S.play){lab=nx.textContent=t}else if(S.play&&lab!=='Next page'){lab=nx.textContent='Next page'}}
+ function pause(v){S.play=!v;ps.classList.toggle('is-off',v);ps.setAttribute('aria-label',v?'Play the books':'Pause the books')}
+ function wire(){
+  pause(still);
+  tabs.forEach(function(x,i){x.addEventListener('click',function(){b.pick(i)})});nx.addEventListener('click',b.next);ps.addEventListener('click',function(){pause(S.play)});
+  cv.addEventListener('pointerdown',function(e){var h=at(e);if(h)down={x:e.clientX,y:e.clientY,h:h}});
+  cv.addEventListener('pointermove',function(e){if(e.pointerType==='mouse'&&!down)cv.style.cursor=at(e)?'pointer':''});
+  addEventListener('pointerup',function(e){if(!down)return;var dx=e.clientX-down.x,dy=e.clientY-down.y,h=down.h;down=null;if(Math.abs(dx)>30&&Math.abs(dx)>Math.abs(dy)){if(dx<0)b.next();else b.prev()}else if(Math.abs(dx)+Math.abs(dy)<10)act(h)});
+  addEventListener('pointercancel',function(){down=null});
+  if(!still&&matchMedia('(hover:hover)').matches)hero.addEventListener('pointermove',function(e){var q=hero.getBoundingClientRect();S.tx=(e.clientX-q.left)/q.width*2-1;S.ty=(e.clientY-q.top)/q.height*2-1});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(x){on=x[0].isIntersecting}).observe(hero);
+ }
+ function loop(t){requestAnimationFrame(loop);var dt=Math.min(.05,(t-last)/1000||0),raw=t-last;last=t;if(!on)return;if(b.step(dt)||dirty){dirty=false;/* a slow device gets fewer pixels, then one shadow less */if(raw<200)slow=Math.max(0,slow+(raw>27?1:-1));if(slow>30&&cap>1){slow=0;cap=cap>1.3?1.3:1;if(cap===1)b.light();size()}r.render(b.scene,b.camera);hero.classList.add('live')}label()}
 }
-/* the book is printed with our fonts, so wait for them (3 seconds at most) */
-function fonts(){var f=document.fonts,go=0;function once(){if(!go){go=1;start()}}
-if(f&&f.load){Promise.all([f.load('300 100px Fraunces','Brand'),f.load('italic 300 100px Fraunces','Voice'),f.load('600 30px Inter','02')]).then(once,once);setTimeout(once,3000)}else once()}
 function get(u,next){var t=document.createElement('script');t.src=u;t.onload=next;document.body.appendChild(t)}
 /* the 3D code loads after the page itself, so it never slows the first view */
-function load(){get('assets/book/three-r160.min.js',function(){get('assets/book/book3d.js?v=1207b',fonts)})}
+function load(){get('assets/book/three-r160.min.js',function(){get('assets/book/books3d.js'+V,start)})}
 if(document.readyState==='complete')load();else addEventListener('load',load);
 })();
 </script>
