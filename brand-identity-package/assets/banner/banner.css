@@ -1,0 +1,211 @@
+/* Brand identity banner (key identity): one real mark opens into its logo sheet while a seal counts day 1 to 7.
+   Every rule is scoped under .bmb-identity. The base rules ARE the first frame (t = 0), so nothing flashes before
+   banner.js runs. Only transform and opacity ever animate. Sizes are px (no vw, no vh), so the page zoom above
+   1600 px scales the scene with everything else. */
+
+.bmb-identity{position:relative;overflow:hidden;background:#070b24}
+.bmb-identity .bmb-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(54% 74% at 77% 47%,rgba(37,54,245,.46) 0,rgba(37,54,245,.17) 44%,rgba(7,11,36,0) 74%)}
+.bmb-identity .bml-hero-in{position:relative;z-index:1}
+
+/* copy */
+.bmb-identity .bml-hero-title .bml-em{display:block;white-space:nowrap}
+.bmb-identity .bml-actions{align-items:center;gap:10px 22px}
+.bmb-identity .bml-actions .bml-btn{flex:0 0 auto}
+.bmb-identity .bml-actions>a.bmb-alt{display:inline-flex;align-items:center;min-height:44px;color:#fff;font:600 16px/1.2 var(--bml-body,Inter,system-ui,sans-serif);text-decoration:underline;text-decoration-color:rgba(255,255,255,.46);text-decoration-thickness:1.5px;text-underline-offset:5px}
+.bmb-identity .bml-actions>a.bmb-alt:hover{text-decoration-color:#fff}
+.bmb-identity .bml-actions>a.bmb-alt:focus-visible{outline:2px solid #a3adff;outline-offset:4px;border-radius:4px}
+.bmb-identity .bmb-price s{opacity:.72;text-decoration-thickness:1.5px}
+.bmb-identity .bmb-price b{font-weight:700}
+
+/* the scene: board, credit under it, then the seal row */
+.bmb-identity .bmb-scene{
+  --bw:580px;--bh:352px;--r1:171px;--g:10px;--b:186px;--c:170px;--seal:120px;--persp:1100px;--ry:-14deg;--rx:5deg;
+  width:var(--bw);max-width:100%;display:grid;grid-template-columns:auto auto minmax(0,1fr) auto;
+  grid-template-areas:"board board board board" "seal cap credit pp";column-gap:14px;align-items:center;
+  font-family:var(--bml-body,Inter,system-ui,sans-serif);color:#fff;text-align:left}
+.bmb-identity .bmb-view{grid-area:board;perspective:var(--persp);margin-bottom:20px}
+.bmb-identity .bmb-tilt{transform:rotateY(var(--ry)) rotateX(var(--rx));transform-style:preserve-3d}
+.bmb-identity .bmb-board{position:relative;height:var(--bh);transform-style:preserve-3d}
+
+/* the logo card (2 faces, it flips to the next client) and the 2 neutral concept cards behind it */
+.bmb-identity .bmb-logo,.bmb-identity .bmb-ccd{position:absolute;left:0;top:0;right:calc(var(--c) + var(--g));height:var(--r1)}
+.bmb-identity .bmb-logo{transform-style:preserve-3d}
+.bmb-identity .bmb-ccd{border-radius:4px}
+.bmb-identity .bmb-cc1{background:#DDE2F3;transform:translate3d(7px,-7px,-2px) rotate(2deg)}
+.bmb-identity .bmb-cc2{background:#B4BDDD;transform:translate3d(14px,-13px,-4px) rotate(4deg)}
+.bmb-identity .bmb-face{position:absolute;inset:0;background:#fff;border-radius:4px;-webkit-backface-visibility:hidden;backface-visibility:hidden;box-shadow:0 24px 46px -24px rgba(0,0,0,.62)}
+.bmb-identity .bmb-fb{transform:rotateY(180deg)}
+.bmb-identity .bmb-face img{position:absolute;left:13%;top:18%;width:74%;height:64%;max-width:none;object-fit:contain}
+.bmb-identity .bmb-cm{position:absolute;width:9px;height:9px;border:0 solid #C5CBDD}
+.bmb-identity .bmb-cm:nth-of-type(1){left:9px;top:9px;border-left-width:1px;border-top-width:1px}
+.bmb-identity .bmb-cm:nth-of-type(2){right:9px;top:9px;border-right-width:1px;border-top-width:1px}
+.bmb-identity .bmb-cm:nth-of-type(3){left:9px;bottom:9px;border-left-width:1px;border-bottom-width:1px}
+.bmb-identity .bmb-cm:nth-of-type(4){right:9px;bottom:9px;border-right-width:1px;border-bottom-width:1px}
+
+/* the 3 panels: each hinges on an edge (outer = the hinge, inner = the card) */
+.bmb-identity .bmb-pan{position:absolute;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bmb-identity .bmb-pf{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:#fff;opacity:0;box-shadow:0 24px 46px -24px rgba(0,0,0,.62)}
+.bmb-identity .bmb-col{right:0;top:0;bottom:0;width:var(--c);transform-origin:0 50%;transform:rotateY(-90deg)}
+.bmb-identity .bmb-type{left:0;right:calc(var(--c) + var(--b) + 2*var(--g));top:calc(var(--r1) + var(--g));bottom:0;transform-origin:50% 0;transform:rotateX(-90deg)}
+.bmb-identity .bmb-files{right:calc(var(--c) + var(--g));width:var(--b);top:calc(var(--r1) + var(--g));bottom:0;transform-origin:0 50%;transform:rotateY(-90deg)}
+
+/* colours: 3 bands, name and code */
+.bmb-identity .bmb-col .bmb-pf{display:flex;flex-direction:column}
+.bmb-identity .bmb-band{position:relative;flex:1 1 0;min-height:0}
+.bmb-identity .bmb-band>i{position:absolute;inset:0}
+.bmb-identity .bmb-lab{position:absolute;inset:0;opacity:0;transform:translateY(6px)}
+.bmb-identity .bmb-lab>span{position:absolute;left:12px;right:6px;bottom:11px;display:grid;gap:3px}
+.bmb-identity .bmb-lab b{font:600 16px/1.2 var(--bml-body,Inter,system-ui,sans-serif);white-space:nowrap}
+.bmb-identity .bmb-lab small{font:500 14px/1.2 var(--bml-body,Inter,system-ui,sans-serif);letter-spacing:.03em;opacity:.88}
+.bmb-identity .bmb-lt{color:#fff}
+.bmb-identity .bmb-dk{color:#1B1714}
+
+/* typeface: the client's own specimen on its own ground */
+.bmb-identity .bmb-type .bmb-k{position:absolute;inset:0}
+.bmb-identity .bmb-type img{position:absolute;left:14px;top:14px;width:calc(100% - 28px);height:calc(100% - 60px);max-width:none;object-fit:contain;object-position:0 50%}
+.bmb-identity .bmb-type span{position:absolute;left:14px;bottom:13px;font:600 14px/1.2 var(--bml-body,Inter,system-ui,sans-serif)}
+
+/* files */
+.bmb-identity .bmb-files ul{list-style:none;margin:0;padding:0 16px;height:100%;display:flex;flex-direction:column;justify-content:center;gap:13px;color:#0B1030}
+.bmb-identity .bmb-files li{display:flex;align-items:center;gap:10px;margin:0;padding:0;font:600 15px/1.2 var(--bml-body,Inter,system-ui,sans-serif);letter-spacing:.05em;opacity:0;transform:translateX(-6px)}
+.bmb-identity .bmb-files li::before,.bmb-identity .bmb-files li::after{content:none}
+.bmb-identity .bmb-files svg{flex:0 0 auto;width:20px;height:20px;color:#2536F5}
+
+/* which client shows where: the logo card's 2 faces (a, b) and the panels with the credit (p) */
+.bmb-identity .bmb-k{visibility:hidden}
+.bmb-identity .bmb-scene[data-a="0"] .bmb-fa .bmb-k0,
+.bmb-identity .bmb-scene[data-a="2"] .bmb-fa .bmb-k2,
+.bmb-identity .bmb-scene[data-b="1"] .bmb-fb .bmb-k1,
+.bmb-identity .bmb-scene[data-b="0"] .bmb-fb .bmb-k0,
+.bmb-identity .bmb-scene[data-p="0"] .bmb-pf .bmb-k0,
+.bmb-identity .bmb-scene[data-p="1"] .bmb-pf .bmb-k1,
+.bmb-identity .bmb-scene[data-p="2"] .bmb-pf .bmb-k2,
+.bmb-identity .bmb-scene[data-p="0"] .bmb-credit .bmb-k0,
+.bmb-identity .bmb-scene[data-p="1"] .bmb-credit .bmb-k1,
+.bmb-identity .bmb-scene[data-p="2"] .bmb-credit .bmb-k2{visibility:visible}
+
+/* whose work it is: at the far end from the seal */
+.bmb-identity .bmb-credit{grid-area:credit;display:grid;justify-items:end;margin:0;max-width:none;text-align:right;font:500 15px/1.4 var(--bml-body,Inter,system-ui,sans-serif);color:rgba(255,255,255,.72)}
+.bmb-identity .bmb-credit>span{grid-area:1/1}
+
+/* the seal: the one blue. 7 segments, 1 a day */
+.bmb-identity .bmb-seal{grid-area:seal;position:relative;width:var(--seal);height:var(--seal);margin-left:16px}
+.bmb-identity .bmb-rip{position:absolute;inset:0;border-radius:50%;border:2px solid #7C88FF;opacity:0}
+.bmb-identity .bmb-disc{position:absolute;inset:0;border-radius:50%;background:#2536F5;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-bottom:3%;box-shadow:0 16px 36px -12px rgba(37,54,245,.75)}
+.bmb-identity .bmb-ring,.bmb-identity .bmb-sg{position:absolute;inset:0;width:100%;height:100%}
+.bmb-identity .bmb-ring{opacity:.26}
+.bmb-identity .bmb-sg{opacity:0}
+.bmb-identity .bmb-ring+.bmb-sg{opacity:1}
+.bmb-identity .bmb-day{position:relative;font:600 16px/1 var(--bml-body,Inter,system-ui,sans-serif);letter-spacing:.02em}
+.bmb-identity .bmb-num{position:relative;display:block;height:1em;margin-top:2px;overflow:hidden;font:400 calc(var(--seal)*.4)/1 var(--bml-display,Fraunces,Georgia,serif);font-variant-numeric:lining-nums}
+.bmb-identity .bmb-strip{display:block}
+.bmb-identity .bmb-strip b{display:block;height:1em;line-height:1;font-weight:400;text-align:center}
+.bmb-identity .bmb-cap{grid-area:cap;margin:0;max-width:none;font:600 16px/1.25 var(--bml-body,Inter,system-ui,sans-serif);color:#fff;white-space:nowrap}
+
+/* pause, play, replay: a real button, outside the picture */
+.bmb-identity .bmb-pp{grid-area:pp;justify-self:end;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:4px;background:transparent;color:rgba(255,255,255,.82);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.bmb-identity .bmb-pp:hover{background:rgba(255,255,255,.12);color:#fff}
+.bmb-identity .bmb-pp:focus-visible{outline:2px solid #a3adff;outline-offset:2px}
+.bmb-identity .bmb-pp svg{display:none}
+.bmb-identity .bmb-pp[data-st="pause"] .bmb-i-pause,
+.bmb-identity .bmb-pp[data-st="play"] .bmb-i-play,
+.bmb-identity .bmb-pp[data-st="replay"] .bmb-i-replay{display:block}
+
+/* desktop: the scene is the second column, its right edge on the content edge. The lede is kept narrow so
+   nothing that moves comes within 130 px of the copy. */
+@media (min-width:980px){
+  .bmb-identity .bmb-scene{grid-column:2;grid-row:1 / span 2;justify-self:end;align-self:center}
+  .bmb-identity .bml-lede{max-width:480px}
+}
+@media (max-width:1439px){
+  .bmb-identity .bmb-scene{--bw:540px;--bh:328px;--r1:158px;--g:12px;--b:172px;--c:160px}
+  .bmb-identity .bmb-lab b{font-size:15px}
+}
+@media (min-width:1100px) and (max-width:1279px){
+  .bmb-identity .bml-lede{max-width:440px}
+  .bmb-identity .bmb-scene{--bw:470px;--bh:286px;--r1:139px;--g:8px;--b:150px;--c:148px;--seal:104px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"board board board" "credit credit credit" "seal cap pp"}
+  .bmb-identity .bmb-view{margin-bottom:0}
+  .bmb-identity .bmb-credit{margin:12px 0 14px}
+  .bmb-identity .bmb-seal{margin-left:18px}
+  .bmb-identity .bmb-lab>span{left:11px;bottom:10px}
+  .bmb-identity .bmb-day{font-size:15px}
+  .bmb-identity .bmb-files ul{padding:0 14px;gap:12px}
+}
+@media (min-width:1100px) and (max-width:1179px){
+  .bmb-identity .bmb-scene{--bw:410px;--bh:250px;--r1:121px;--b:120px;--c:136px}
+  .bmb-identity .bmb-lab b{font-size:14px}
+  .bmb-identity .bmb-lab>span{left:10px;bottom:9px}
+  .bmb-identity .bmb-files ul{padding:0 13px;gap:11px}
+}
+@media (min-width:980px) and (max-width:1099px){
+  .bmb-identity .bml-lede{max-width:400px}
+  .bmb-identity .bmb-seal{margin-left:0}
+  .bmb-identity .bmb-scene{--bw:350px;--bh:228px;--r1:110px;--g:8px;--b:74px;--c:136px;--seal:76px;column-gap:12px;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"board board board" "credit credit credit" "seal cap pp"}
+  .bmb-identity .bmb-view{margin-bottom:0}
+  .bmb-identity .bmb-credit{margin:10px 0 12px}
+  .bmb-identity .bmb-lab b{font-size:14px}
+  .bmb-identity .bmb-lab>span{left:10px;bottom:8px;gap:2px}
+  .bmb-identity .bmb-day{font-size:14px}
+  .bmb-identity .bmb-num{margin-top:1px}
+  .bmb-identity .bmb-files ul{padding:0 9px;gap:9px}
+  .bmb-identity .bmb-files li{gap:6px;font-size:14px;letter-spacing:.03em}
+  .bmb-identity .bmb-files svg{width:16px;height:16px}
+  .bmb-identity .bmb-type img{left:10px;top:10px;width:calc(100% - 20px);height:calc(100% - 48px)}
+  .bmb-identity .bmb-type span{left:10px;bottom:10px}
+}
+
+/* tablet and phone: the scene sits above the title, in flow */
+@media (max-width:979px){
+  .bmb-identity .bmb-scene{order:-1;margin-top:6px}
+}
+@media (max-width:599px){
+  .bmb-identity .bml-hero-in{padding-top:24px}
+  .bmb-identity .bmb-scene{--bw:100%;--bh:176px;--r1:84px;--g:8px;--b:74px;--c:136px;--seal:74px;--persp:900px;--ry:-8deg;--rx:3deg;column-gap:12px;margin-top:0;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"board board board" "credit credit credit" "seal cap pp"}
+  .bmb-identity .bmb-view{margin-bottom:0}
+  .bmb-identity .bmb-seal{margin-left:0}
+  .bmb-identity .bmb-lab b{font-size:14px}
+  .bmb-identity .bmb-lab>span{left:10px;bottom:7px;gap:1px}
+  .bmb-identity .bmb-day{font-size:14px}
+  .bmb-identity .bmb-num{margin-top:1px}
+  .bmb-identity .bmb-files ul{padding:0 9px;gap:5px}
+  .bmb-identity .bmb-files li{gap:6px;font-size:14px;letter-spacing:.03em}
+  .bmb-identity .bmb-files svg{width:16px;height:16px}
+  .bmb-identity .bmb-type img{left:9px;top:9px;width:calc(100% - 18px);height:calc(100% - 42px)}
+  .bmb-identity .bmb-type span{left:9px;bottom:8px}
+  .bmb-identity .bmb-cm{width:7px;height:7px}
+  .bmb-identity .bmb-cm:nth-of-type(1),.bmb-identity .bmb-cm:nth-of-type(3){left:7px}
+  .bmb-identity .bmb-cm:nth-of-type(2),.bmb-identity .bmb-cm:nth-of-type(4){right:7px}
+  .bmb-identity .bmb-cm:nth-of-type(1),.bmb-identity .bmb-cm:nth-of-type(2){top:7px}
+  .bmb-identity .bmb-cm:nth-of-type(3),.bmb-identity .bmb-cm:nth-of-type(4){bottom:7px}
+  .bmb-identity .bmb-credit{margin:9px 0 10px;font-size:15px}
+  .bmb-identity .bmb-cap{font-size:16px}
+}
+
+/* the finished frame, complete and still: reduced motion, or a browser without the Web Animations API */
+@media (prefers-reduced-motion:reduce){
+  .bmb-identity .bmb-pan{transform:none}
+  .bmb-identity .bmb-pf{opacity:1}
+  .bmb-identity .bmb-ccd{opacity:0}
+  .bmb-identity .bmb-lab,.bmb-identity .bmb-files li{opacity:1;transform:none}
+  .bmb-identity .bmb-sg{opacity:1}
+  .bmb-identity .bmb-strip{transform:translateY(-85.7143%)}
+  .bmb-identity .bmb-pp{visibility:hidden}
+}
+.bmb-identity.bmb-still .bmb-pan{transform:none}
+.bmb-identity.bmb-still .bmb-pf{opacity:1}
+.bmb-identity.bmb-still .bmb-ccd{opacity:0}
+.bmb-identity.bmb-still .bmb-lab,.bmb-identity.bmb-still .bmb-files li{opacity:1;transform:none}
+.bmb-identity.bmb-still .bmb-sg{opacity:1}
+.bmb-identity.bmb-still .bmb-strip{transform:translateY(-85.7143%)}
+.bmb-identity.bmb-still .bmb-pp{visibility:hidden}
+
+/* 12 Dec, owner: "people dont really want the animation for 7 day", "what about other values": no day counter;
+   its place holds the value: what the Mark package gives, the struck standard price, the founding rate, 50% off */
+.bmb-identity .bmb-seal{display:none!important}
+.bmb-identity .bmb-tkt{grid-column:seal-start/cap-end;justify-self:start;grid-row:seal-start/seal-end;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;max-width:none;white-space:normal;margin:0;padding:14px 18px;border-radius:6px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.bmb-identity .bmb-tkt-n{flex-basis:100%;font:600 15px/1.35 var(--bml-body,Inter,system-ui,sans-serif);color:rgba(255,255,255,.82)}
+.bmb-identity .bmb-tkt-was s{font:500 16px/1 var(--bml-body,Inter,system-ui,sans-serif);color:rgba(255,255,255,.55)}
+.bmb-identity .bmb-tkt-now{font:400 34px/1 var(--bml-display,Fraunces,Georgia,serif);color:#fff;font-variant-numeric:lining-nums}
+.bmb-identity .bmb-tkt-off{align-self:center;font:600 14px/1 var(--bml-body,Inter,system-ui,sans-serif);color:#2536F5;background:#fff;padding:6px 9px;border-radius:3px}
+@media (max-width:599px){.bmb-identity .bmb-tkt{padding:12px 14px}.bmb-identity .bmb-tkt-now{font-size:28px}}
+@media (min-width:1280px){.bmb-identity .bmb-scene{grid-template-areas:"board board board board" "credit credit credit credit" "seal cap cap pp"!important}.bmb-identity .bmb-credit{margin:12px 0 14px}}

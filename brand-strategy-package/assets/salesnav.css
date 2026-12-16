@@ -1,0 +1,55 @@
+/* The sales nav (10 Dec 2026, Bazil: "have the navigation bar for every page of sales page").
+   One bar on the 5 sales pages and every page under them: the logo, the 5 packages, and Get started.
+   Get started is the pages' own button green (#15803d), so the page keeps 1 action colour.
+   Master copy: tools/sales-nav/salesnav.css. Each sales folder carries its own copy in assets/ (the builders copy it). */
+.bsn{position:sticky;top:0;z-index:60;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:#0b0d1a;-webkit-font-smoothing:antialiased}
+.bsn::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(255,255,255,.84);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);transition:background-color .35s ease,box-shadow .35s ease}
+.bsn.is-scrolled:not(.is-dark)::before{box-shadow:0 12px 30px -20px rgba(11,13,26,.32)}
+.bsn-in{box-sizing:border-box;max-width:1320px;margin:0 auto;padding:0 clamp(20px,4.2vw,60px);height:56px;display:flex;align-items:center;gap:28px}
+.bsn-logo{display:flex;align-items:center;flex:none;text-decoration:none}
+.bsn-logo img{display:block;height:26px;width:auto}
+.bsn-lw{display:none!important}
+.bsn-links{display:flex;align-items:center;gap:26px;margin:0 auto}
+.bsn-links a,.bsn-panel a{text-decoration:none;white-space:nowrap;transition:color .2s ease}
+.bsn-links a{font-size:14px;font-weight:500;line-height:1;color:rgba(11,13,26,.6);padding:8px 0}
+.bsn-links a:hover{color:#0b0d1a}
+.bsn-links a[aria-current]{color:#0b0d1a;font-weight:600}
+.bsn-end{display:flex;align-items:center;gap:8px;flex:none}
+.bsn-cta{display:inline-flex;align-items:center;height:36px;padding:0 16px;background:#15803d;color:#fff;font-size:14px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:opacity .3s ease,transform .3s ease,background-color .2s ease}
+.bsn-cta:hover{background:#166534}
+html.bsn-js .bsn:not(.cta-on) .bsn-cta{opacity:0;visibility:hidden;transform:translateY(-4px)}
+.bsn-menu,.bsn-panel{display:none}
+/* over a dark film banner */
+.bsn.is-dark:not(.is-open){color:#fff}
+.bsn.is-dark:not(.is-open)::before{background:rgba(7,11,36,.42)}
+.bsn.is-dark:not(.is-open) .bsn-lb{display:none!important}
+.bsn.is-dark:not(.is-open) .bsn-lw{display:block!important}
+.bsn.is-dark:not(.is-open) .bsn-links a{color:rgba(255,255,255,.72)}
+.bsn.is-dark:not(.is-open) .bsn-links a:hover,.bsn.is-dark:not(.is-open) .bsn-links a[aria-current]{color:#fff}
+/* a page that opens on a film banner: the bar floats over the film, so the film runs to the top of the window */
+body:has(.bml-hero--film) .bsn{margin-bottom:-56px}
+body:has(.bml-hero--film) .bml-hero--film{padding-top:56px}
+/* the film banner's coloured phrase keeps its own line, so the typing never makes it jump between lines */
+.bml-hero--film .bml-hero-title .bml-em{display:block}
+/* the page under it: anchors and sticky panels clear the bar */
+html:has(.bsn){scroll-padding-top:72px}
+.bml:has(.bsn){--bml-head-h:56px}
+@media (max-width:1023px){
+  .bsn-in{height:52px;gap:12px}
+  .bml:has(.bsn){--bml-head-h:52px}
+  body:has(.bml-hero--film) .bsn{margin-bottom:-52px}
+  body:has(.bml-hero--film) .bml-hero--film{padding-top:52px}
+  .bsn-links{display:none}
+  .bsn-end{margin-left:auto}
+  .bsn-cta{height:34px;padding:0 14px}
+  .bsn-menu{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:44px;height:44px;margin-right:-10px;padding:0;background:none;border:0;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .bsn-menu span{display:block;width:20px;height:2px;background:currentColor;transition:transform .3s ease}
+  .bsn.is-open .bsn-menu span:first-child{transform:translateY(4px) rotate(45deg)}
+  .bsn.is-open .bsn-menu span:last-child{transform:translateY(-4px) rotate(-45deg)}
+  .bsn-panel{display:block;position:absolute;left:0;right:0;top:100%;box-sizing:border-box;padding:6px clamp(20px,4.2vw,60px) 18px;background:#fff;box-shadow:0 28px 40px -26px rgba(11,13,26,.4);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+  .bsn.is-open .bsn-panel{opacity:1;visibility:visible;transform:none}
+  .bsn.is-open::before{background:#fff}
+  .bsn-panel a{display:flex;align-items:center;min-height:48px;font-size:17px;font-weight:500;color:#0b0d1a}
+  .bsn-panel a[aria-current]{color:#1a26de;font-weight:600}
+}
+@media (prefers-reduced-motion:reduce){.bsn *,.bsn::before{transition:none!important}}

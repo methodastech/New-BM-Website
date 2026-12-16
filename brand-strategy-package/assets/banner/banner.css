@@ -1,0 +1,248 @@
+/* Brand strategy banner: "The Day 10 seal" (key strategy), round 1211f, pass 2.
+   Every rule is scoped under .bmb-strategy.
+   The proof object is a fan of 4 real pages of Brand Method's own Brand Strategy OS, 1 per Brand Strategy Core block.
+   The default state below is the finished frame: what a visitor with no script, or with reduced motion, sees.
+   .bmb-pre is frame 1 (set by the inline script before first paint, so nothing jumps when banner.js starts).
+   banner.js then writes transform and opacity only (and the stacking order of a page, once, while it is fully faded).
+   Layouts: 1024 px and up, the scene is the second column of the page's own hero grid: the fan, the Day 10 seal on its
+   corner, the price ticket under the seal, the promise under the front page. 820 to 1023 px, the compact scene sits
+   beside the words. Under 820 px the compact scene sits above the words. Type sizes never change with the scene's size. */
+
+.bmb-strategy{background:#070B24;color:#fff}
+.bmb-strategy .bmb-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;
+  background:radial-gradient(60% 80% at 78% 44%,rgba(64,80,255,.13),rgba(7,11,36,0) 70%)}
+.bmb-strategy .bmb-stars{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* the words layer spans the whole banner: clicks fall through it, and land on its own children */
+.bmb-strategy .bml-hero-in{pointer-events:none}
+.bmb-strategy .bml-hero-in>*{pointer-events:auto}
+
+/* the title: 2 lines, each kept whole, so the blue phrase can never split */
+.bmb-strategy .bmb-tl{display:block;white-space:nowrap}
+
+/* ---------- the scene ---------- */
+.bmb-strategy .bmb-scene{container-type:inline-size;position:relative;
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.3;color:#fff}
+.bmb-strategy .bmb-scene p,.bmb-strategy .bmb-scene figure{margin:0}
+
+/* the seal: a ring of 10 days */
+.bmb-strategy .bmb-seal{position:relative;z-index:6}
+.bmb-strategy .bmb-ring{position:relative;width:var(--D);height:var(--D)}
+.bmb-strategy .bmb-glow{position:absolute;inset:-58%;border-radius:50%;pointer-events:none;will-change:opacity;
+  background:radial-gradient(closest-side,rgba(37,54,245,.42),rgba(37,54,245,.12) 55%,rgba(37,54,245,0) 100%)}
+.bmb-strategy .bmb-ringsvg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.bmb-strategy .bmb-ripple{opacity:0}
+.bmb-strategy .bmb-halo{position:absolute;inset:3%;border-radius:50%;pointer-events:none;will-change:opacity;opacity:.7725;
+  box-shadow:0 0 34px 6px rgba(92,108,255,.55),inset 0 0 26px 2px rgba(92,108,255,.35)}
+.bmb-strategy .bmb-glint{position:absolute;inset:0;opacity:0;pointer-events:none;will-change:transform,opacity}
+.bmb-strategy .bmb-glint i{position:absolute;left:50%;top:3%;width:3.8%;height:3.8%;margin:-1.9% 0 0 -1.9%;border-radius:50%;
+  background:#fff;box-shadow:0 0 8px 2px rgba(255,255,255,.7)}
+.bmb-strategy .bmb-ring-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-bottom:6px}
+.bmb-strategy .bmb-day{font-size:15px;line-height:17px;font-weight:500;color:rgba(255,255,255,.76)}
+.bmb-strategy .bmb-nums{position:relative;display:block;width:100%;height:calc(var(--D)*.36);
+  font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:300;font-size:calc(var(--D)*.4);line-height:calc(var(--D)*.36);
+  letter-spacing:-.03em;color:#fff}
+.bmb-strategy .bmb-nums b{position:absolute;inset:0;font-weight:300;opacity:0}
+.bmb-strategy .bmb-nums b:last-child{opacity:1}
+.bmb-strategy .bmb-handed{font-size:14px;line-height:17px;font-weight:600;color:#B9C0FF;margin-top:1px}
+
+/* the promise, in the portal's own condition */
+.bmb-strategy .bmb-guar{font-size:15px;line-height:22px;font-weight:500;color:rgba(255,255,255,.92);text-wrap:balance}
+.bmb-strategy .bmb-guar span{display:inline}
+
+/* the fan: 4 real pages of Brand Method's own Brand Strategy OS, 1 per block of Brand Strategy Core */
+.bmb-strategy .bmb-fan{position:relative}
+.bmb-strategy .bmb-page{position:absolute;transform-origin:50% 50%;will-change:transform,opacity}
+.bmb-strategy .bmb-pg{position:absolute;inset:0;display:block;overflow:hidden;border-radius:4px;background:#F7F8FC;
+  box-shadow:0 22px 44px -18px rgba(0,0,0,.7),0 1px 3px rgba(0,0,0,.28)}
+.bmb-strategy .bmb-pg picture{position:absolute;inset:0;display:block}
+.bmb-strategy .bmb-pg img{display:block;width:100%;height:100%;object-fit:cover;object-position:0 0}
+.bmb-strategy .bmb-shade{position:absolute;inset:0;pointer-events:none;background:#0B1030;opacity:0;will-change:opacity}
+/* each page carries its block's name on a tab that straddles its top edge */
+.bmb-strategy .bmb-tab{position:absolute;right:-8px;top:-13px;display:inline-flex;align-items:center;gap:7px;height:26px;padding:0 10px 0 9px;border-radius:4px;
+  background:#0E1440;color:#fff;font-size:14px;line-height:18px;font-weight:600;white-space:nowrap;
+  box-shadow:0 6px 14px -6px rgba(0,0,0,.55),0 0 0 1px rgba(163,173,255,.26);will-change:opacity}
+.bmb-strategy .bmb-tab i{flex:none;width:8px;height:8px;border-radius:50%}
+
+/* the live card (under 1024 px): 1 real line per block, readable */
+.bmb-strategy .bmb-live{position:relative;z-index:2;background:#fff;color:#0F1228;border-radius:4px;padding:12px 16px 13px;
+  box-shadow:0 30px 60px -18px rgba(0,0,0,.72),0 2px 6px rgba(0,0,0,.2)}
+.bmb-strategy .bmb-slides{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;row-gap:7px}
+.bmb-strategy .bmb-sl{display:contents}
+.bmb-strategy .bmb-lab{grid-area:1/1;justify-self:start;display:inline-flex;align-items:center;gap:8px;
+  font-size:14px;line-height:20px;font-weight:600;color:#2A3050;white-space:nowrap;opacity:0}
+.bmb-strategy .bmb-lab i{flex:none;width:8px;height:8px;border-radius:50%;background:#2536F5}
+.bmb-strategy .bmb-line{grid-area:2/1;align-self:start;font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:400;
+  font-size:18px;line-height:1.3;letter-spacing:-.012em;color:#0F1228;text-wrap:balance;opacity:0}
+.bmb-strategy .bmb-sl:first-child .bmb-lab,.bmb-strategy .bmb-sl:first-child .bmb-line{opacity:1}
+
+/* the pause control (WCAG 2.2.2) */
+.bmb-strategy .bmb-pause{position:absolute;z-index:7;display:grid;place-items:center;width:32px;height:32px;padding:0;border-radius:50%;cursor:pointer}
+.bmb-strategy .bmb-pause[hidden]{display:none}
+.bmb-strategy .bmb-pause svg{display:block;width:11px;height:11px}
+.bmb-strategy .bmb-pause .bmb-i-play,.bmb-strategy .bmb-pause.is-paused .bmb-i-pause{display:none}
+.bmb-strategy .bmb-pause.is-paused .bmb-i-play{display:block}
+
+/* the price ticket */
+.bmb-strategy .bmb-ticket{position:relative;z-index:6;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"h h" "s save" "row row";align-items:center;column-gap:10px;
+  padding:11px 14px 12px;border:1px solid rgba(163,173,255,.22);border-radius:4px;
+  background:rgba(14,20,64,.96);color:#fff;box-shadow:0 24px 50px -16px rgba(0,0,0,.7)}
+.bmb-strategy .bmb-tk-h{grid-area:h;font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.005em;white-space:nowrap}
+.bmb-strategy .bmb-save{grid-area:save;font-size:14px;line-height:18px;font-weight:600;padding:4px 8px;border-radius:4px;white-space:nowrap;
+  color:#D3D7FF;background:rgba(163,173,255,.16);will-change:transform,opacity}
+.bmb-strategy .bmb-tk-s{grid-area:s;white-space:nowrap;font-size:14px;line-height:19px;color:rgba(255,255,255,.7)}
+.bmb-strategy .bmb-tk-row{grid-area:row;display:flex;align-items:flex-end;gap:14px;margin-top:6px}
+.bmb-strategy .bmb-tk-col small{display:block;margin-bottom:1px;font-size:14px;line-height:18px;color:rgba(255,255,255,.66);white-space:nowrap}
+.bmb-strategy .bmb-was{position:relative;display:inline-block;font-size:17px;line-height:30px;color:rgba(255,255,255,.62);text-decoration:none;white-space:nowrap}
+.bmb-strategy .bmb-strike{position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;border-radius:1px;background:#B9C0FF;
+  transform-origin:0 50%;transform:rotate(-4deg) scaleX(1);will-change:transform}
+.bmb-strategy .bmb-now{display:block;font-family:Fraunces,Georgia,"Times New Roman",serif;font-weight:400;font-size:32px;line-height:34px;
+  letter-spacing:-.01em;white-space:nowrap;color:#fff}
+/* the ticket follows the page's US$ / RM switch (html[data-cur], set by bml.js); RM until it is set */
+.bmb-strategy .bmb-usd{display:none}
+html[data-cur="USD"] .bmb-strategy .bmb-usd{display:inline}
+html[data-cur="USD"] .bmb-strategy .bmb-myr{display:none}
+
+/* ---------- frame 1, before the script takes over ---------- */
+.bmb-strategy.bmb-pre .bmb-nums b{opacity:0}
+.bmb-strategy.bmb-pre .bmb-nums b:first-child{opacity:1}
+.bmb-strategy.bmb-pre .bmb-seg:not(:first-child),.bmb-strategy.bmb-pre .bmb-full{opacity:0}
+.bmb-strategy.bmb-pre .bmb-halo{opacity:.35}
+.bmb-strategy.bmb-pre .bmb-glow{opacity:.55}
+.bmb-strategy.bmb-pre .bmb-handed,.bmb-strategy.bmb-pre .bmb-guar,.bmb-strategy.bmb-pre .bmb-save{opacity:0}
+.bmb-strategy.bmb-pre .bmb-strike{transform:rotate(-4deg) scaleX(0)}
+
+/* ---------- 1024 px and up: beside the words ---------- */
+@media (min-width:1024px){
+  .bmb-strategy.bml-hero .bml-hero-in{grid-template-areas:"title scene" "body scene"}
+  /* P is the page width. Every offset of the fan is a share of it, so the whole fan grows with the column. */
+  .bmb-strategy .bmb-scene{grid-area:scene;align-self:center;--P:300px;--D:128px;--TW:280px;--TH:125px;--t0:13px;--oh:40px;--su:6px}
+  @supports (width:1cqw){
+    .bmb-strategy .bmb-scene{--P:66cqw;--D:clamp(128px,24cqw,146px);--oh:clamp(8px,calc(157px - 25.2cqw),40px)}
+  }
+  .bmb-strategy .bmb-scene{--ph:calc(var(--P)/1.5);--st:calc(var(--P)*.11667)}
+  /* the smaller the seal, the higher its words sit, so "Handed over" stays clear of the stroke (6 px at 146, 15 px at 128) */
+  .bmb-strategy .bmb-ring-in{padding-bottom:calc(6px + (146px - var(--D))*.5)}
+  /* the fan is the one part in the flow: its box is as tall as the whole scene (the pages, then the seal and the ticket),
+     because a container cannot size itself in its own cqw */
+  .bmb-strategy .bmb-fan{margin-top:var(--t0);width:calc(var(--P) + 3*var(--st));height:calc(var(--ph) - var(--su) + var(--D)/2 + 10px + var(--TH))}
+  /* the pages step up and to the right by 11.667% of their width (17.5% of their height) per place in the fan */
+  .bmb-strategy .bmb-page{left:0;top:calc(3*var(--st));width:var(--P);height:var(--ph)}
+  /* at rest the Voice Triad leads: its 3 named cards read at a glance */
+  .bmb-strategy .bmb-page--voice{z-index:4}
+  .bmb-strategy .bmb-page--desc{z-index:3;transform:translate3d(11.667%,-17.5%,0)}
+  .bmb-strategy .bmb-page--position{z-index:2;transform:translate3d(23.333%,-35%,0)}
+  .bmb-strategy .bmb-page--intro{z-index:1;transform:translate3d(35%,-52.5%,0)}
+  .bmb-strategy .bmb-page--desc .bmb-shade{opacity:.045}
+  .bmb-strategy .bmb-page--position .bmb-shade{opacity:.09}
+  .bmb-strategy .bmb-page--intro .bmb-shade{opacity:.135}
+  /* on a narrow column the tabs hang further off the page, so a tab never sits on its own page's title */
+  .bmb-strategy .bmb-tab{right:calc(-1*var(--oh))}
+  .bmb-strategy .bmb-live{display:none}
+  /* the seal sits on the fan's lower right corner, the ticket under it, the promise under the front page */
+  .bmb-strategy .bmb-seal{position:absolute;right:0;top:calc(var(--t0) + var(--ph) - var(--su) - var(--D)/2)}
+  .bmb-strategy .bmb-ticket{position:absolute;right:0;top:calc(var(--t0) + var(--ph) - var(--su) + var(--D)/2 + 10px);width:var(--TW);padding:10px 14px 10px}
+  .bmb-strategy .bmb-tk-row{margin-top:4px}
+  .bmb-strategy .bmb-tk-col small{margin-bottom:0}
+  .bmb-strategy .bmb-guar{position:absolute;left:0;top:calc(var(--t0) + var(--ph) + 3*var(--st) + 14px);width:calc(100% - var(--TW) - 22px)}
+  @container (min-width:520px){
+    .bmb-strategy .bmb-guar span{display:block}
+  }
+  /* a narrow column (windows of about 1024 to 1150 px): the ticket drops its 2 small labels and stacks the saving,
+     so it is 44 px narrower and the promise keeps its 2 whole lines ("A position you can act on," / "or your fee back.") */
+  @container (max-width:519.98px){
+    .bmb-strategy .bmb-fan{height:calc(var(--ph) - var(--su) + var(--D)/2 + 10px + 132px)}
+    .bmb-strategy .bmb-ticket{width:236px;grid-template-areas:"h h" "s s" "row row" "save save";justify-items:start}
+    .bmb-strategy .bmb-tk-col small{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+    .bmb-strategy .bmb-tk-row{align-items:baseline;gap:0 8px;margin-top:5px}
+    .bmb-strategy .bmb-was{font-size:15px;line-height:22px}
+    .bmb-strategy .bmb-strike{left:-2px;right:-1px}
+    .bmb-strategy .bmb-now{font-size:28px;line-height:32px}
+    .bmb-strategy .bmb-save{margin-top:6px}
+    .bmb-strategy .bmb-guar{width:calc(100% - 258px)}
+    .bmb-strategy .bmb-guar span{display:block}
+  }
+  .bmb-strategy .bmb-pause{left:calc(var(--P)*1.35 + 22px);top:calc(var(--ph)*.36);border:1px solid rgba(255,255,255,.28);background:rgba(14,20,64,.6);color:#fff}
+  @supports (width:1cqw){
+    .bmb-strategy .bmb-pause{left:calc(100cqw - 32px)}
+  }
+  .bmb-strategy .bmb-pause:hover{border-color:#A3ADFF;color:#C3C9FF}
+  .bmb-strategy .bmb-pause:focus-visible{outline:2px solid #A3ADFF;outline-offset:2px}
+
+  /* frame 1: the 4 pages in 1 pile, the front page on top, its tab already showing */
+  .bmb-strategy.bmb-pre .bmb-page--desc{transform:translate3d(.8%,-1.3%,0)}
+  .bmb-strategy.bmb-pre .bmb-page--position{transform:translate3d(1.6%,-2.6%,0)}
+  .bmb-strategy.bmb-pre .bmb-page--intro{transform:translate3d(2.4%,-3.9%,0)}
+  .bmb-strategy.bmb-pre .bmb-page:not(.bmb-page--voice) .bmb-tab,.bmb-strategy.bmb-pre .bmb-shade{opacity:0}
+}
+
+/* ---------- under 1024 px: the compact scene (seal and ticket side by side, the promise, then 2 real pages behind the live card) ---------- */
+@media (max-width:1023px){
+  .bmb-strategy .bmb-scene{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"ring ticket" "guar guar" "fan fan";gap:12px;align-items:center;
+    --D:128px;--bv:28px;--nv:70px}
+  @supports (width:1cqw){
+    .bmb-strategy .bmb-scene{--D:clamp(126px,38cqw,140px);--bv:8cqw;--nv:20cqw}
+  }
+  .bmb-strategy .bmb-seal{grid-area:ring}
+  /* a smaller ring: the numeral row a little shorter and the words a little higher, so "Handed over" stays clear of the stroke */
+  .bmb-strategy .bmb-ring-in{padding-bottom:14px}
+  .bmb-strategy .bmb-nums{height:calc(var(--D)*.34);line-height:calc(var(--D)*.34)}
+  .bmb-strategy .bmb-guar{grid-area:guar;text-align:center}
+  /* bv: how much of the back page shows (its title). nv: how much of the nearer page shows (its title and the heads of its cards). */
+  .bmb-strategy .bmb-fan{grid-area:fan;padding-top:calc(var(--bv) + var(--nv))}
+  .bmb-strategy .bmb-page{display:none}
+  .bmb-strategy .bmb-page--position,.bmb-strategy .bmb-page--voice{display:block}
+  .bmb-strategy .bmb-page--position{z-index:0;left:10px;right:10px;top:0;height:calc(var(--bv) + var(--nv) + 14px)}
+  .bmb-strategy .bmb-page--voice{z-index:1;left:0;right:0;top:var(--bv);height:calc(var(--nv) + 14px)}
+  .bmb-strategy .bmb-pg{box-shadow:0 -6px 18px -8px rgba(0,0,0,.6)}
+  /* a page is never drawn under 283 px wide here, so its own title (40 px on an 808 px page) stays at 14 px or more */
+  .bmb-strategy .bmb-pg img{min-width:283px}
+  .bmb-strategy .bmb-page--position .bmb-shade{opacity:.09}
+  .bmb-strategy .bmb-tab{display:none}
+  .bmb-strategy .bmb-line{font-size:18px;font-size:clamp(17px,4.9cqw,19px)}
+  .bmb-strategy .bmb-pause{top:calc(var(--bv) + var(--nv) + 6px);right:8px;border:1px solid #D5D9E6;background:#fff;color:#1B2140}
+  .bmb-strategy .bmb-pause:hover{border-color:#2536F5;color:#2536F5}
+  .bmb-strategy .bmb-pause:focus-visible{outline:2px solid #2536F5;outline-offset:2px}
+  .bmb-strategy .bmb-ticket{grid-area:ticket;display:flex;flex-direction:column;align-items:flex-start;padding:11px 12px 12px 13px}
+  .bmb-strategy .bmb-tk-h{white-space:normal}
+  .bmb-strategy .bmb-tk-s{margin-top:1px;order:1}
+  .bmb-strategy .bmb-tk-row{flex-wrap:wrap;align-items:baseline;gap:0 6px;margin-top:5px;order:2}
+  .bmb-strategy .bmb-tk-col small{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%)}
+  .bmb-strategy .bmb-was{font-size:15px;line-height:22px}
+  .bmb-strategy .bmb-strike{left:-2px;right:-1px}
+  .bmb-strategy .bmb-now{font-size:24px;line-height:28px}
+  .bmb-strategy .bmb-save{order:3;margin-top:7px}
+  @container (min-width:392px){
+    .bmb-strategy .bmb-tk-row{gap:0 8px}
+    .bmb-strategy .bmb-now{font-size:28px;line-height:32px}
+  }
+  /* frame 1: the 2 pages sit low behind the card, their titles already showing */
+  .bmb-strategy.bmb-pre .bmb-page--position{transform:translate3d(0,22%,0)}
+  .bmb-strategy.bmb-pre .bmb-page--voice{transform:translate3d(0,45%,0)}
+}
+/* 820 to 1023 px: the compact scene beside the words. The title is sized to its own column here
+   (the page sizes it to the window), so its second line always fits. */
+@media (min-width:820px) and (max-width:1023px){
+  .bmb-strategy.bml-hero .bml-hero-in{grid-template-columns:minmax(0,1fr) 400px;grid-template-areas:"title scene" "body scene";
+    column-gap:30px;row-gap:22px;align-items:center}
+  .bmb-strategy .bml-hero-title{grid-area:title;align-self:end;
+    font-size:min(var(--bml-h1),calc((100vw - 2*var(--bml-gut) - 430px)/7.75))}
+  .bmb-strategy .bml-hero-body{grid-area:body;align-self:start}
+  .bmb-strategy .bmb-scene{grid-area:scene;align-self:center}
+}
+/* under 820 px: the scene sits above the words, and the banner is as tall as its content */
+@media (max-width:819px){
+  .bmb-strategy.bml-hero .bml-hero-in{padding-top:14px}
+  .bmb-strategy .bmb-scene{order:-1;width:100%;max-width:520px}
+}
+@media (max-width:760px){
+  .bmb-strategy.bml-hero .bml-hero-in{min-height:0}
+}
+
+@media print{
+  .bmb-strategy .bmb-pause{display:none}
+}
+
+/* 12 Dec, owner: "people dont really want the animation for 7 day", "what about other values": no day counter; the price card next to it carries the value */
+.bmb-strategy .bmb-seal{display:none!important}
+@media (max-width:1023px){.bmb-strategy .bmb-scene{grid-template-areas:"ticket ticket" "guar guar" "fan fan"!important}}

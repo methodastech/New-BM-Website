@@ -63,7 +63,7 @@
    {
     "id": "own_it",
     "name": "Own It",
-    "pages": "Up to 8 pages",
+    "pages": "Up to 5 pages",
     "for": "For owners who want the files.",
     "payment": "once",
     "price": {
@@ -75,7 +75,7 @@
      "MYR": "RM3,800"
     },
     "includes": [
-     "Up to 8 pages",
+     "Up to 5 pages",
      "Code, content and accounts handed over",
      "Pay once. No monthly fee",
      "Host it yourself or with your own host",
@@ -109,7 +109,7 @@
     "values": {
      "Launch": "1",
      "Grow": "Up to 5",
-     "Own It": "Up to 8"
+     "Own It": "Up to 5"
     }
    },
    {
@@ -146,7 +146,7 @@
    {
     "id": "business_premium",
     "name": "Business Website",
-    "pages": "Up to 10 pages",
+    "pages": "8+ pages",
     "payment": "project",
     "price": {
      "USD": "US$1,470 for the project",
@@ -191,8 +191,8 @@
    },
    {
     "id": "corporate_premium",
-    "name": "Corporate Website & Portal",
-    "pages": "30+ pages, a store or a portal, as scoped",
+    "name": "Corporate Website",
+    "pages": "30+ pages, as scoped",
     "payment": "project",
     "price": {
      "USD": "US$4,900 for the project",
@@ -217,7 +217,6 @@
    "Custom design",
    "High quality SEO and AIO optimisation",
    "A CMS to edit your own content",
-   "Unlimited amendments",
    "Free competitor analysis",
    "Free website conversion plan",
    "Lifetime tech support, free"
@@ -226,9 +225,9 @@
    {
     "label": "Pages",
     "values": {
-     "Business Website": "Up to 10",
+     "Business Website": "8+",
      "Growth Website": "15+",
-     "Corporate Website & Portal": "30+"
+     "Corporate Website": "30+"
     }
    },
    {
@@ -236,7 +235,39 @@
     "values": {
      "Business Website": "10 days",
      "Growth Website": "2 weeks",
-     "Corporate Website & Portal": "About 3 weeks"
+     "Corporate Website": "About 3 weeks"
+    }
+   },
+   {
+    "label": "Feedback rounds",
+    "values": {
+     "Business Website": "1 round",
+     "Growth Website": "2 rounds",
+     "Corporate Website": "2 wireframe rounds, sign-off at every stage"
+    }
+   },
+   {
+    "label": "Design approved before the build",
+    "values": {
+     "Business Website": "No",
+     "Growth Website": "Yes",
+     "Corporate Website": "Yes"
+    }
+   },
+   {
+    "label": "Wireframes before design",
+    "values": {
+     "Business Website": "No",
+     "Growth Website": "No",
+     "Corporate Website": "Yes"
+    }
+   },
+   {
+    "label": "Training for your team",
+    "values": {
+     "Business Website": "No",
+     "Growth Website": "Yes",
+     "Corporate Website": "Yes"
     }
    },
    {
@@ -244,7 +275,7 @@
     "values": {
      "Business Website": "Forms and WhatsApp",
      "Growth Website": "Funnels and lead generation",
-     "Corporate Website & Portal": "Conversion built pages"
+     "Corporate Website": "Conversion built pages"
     }
    },
    {
@@ -252,7 +283,7 @@
     "values": {
      "Business Website": "Analytics configured",
      "Growth Website": "Dashboard and email marketing",
-     "Corporate Website & Portal": "CRM and integrations"
+     "Corporate Website": "CRM and integrations"
     }
    },
    {
@@ -260,7 +291,7 @@
     "values": {
      "Business Website": "Full copywriting",
      "Growth Website": "Half day photo and video shoot",
-     "Corporate Website & Portal": "Design system, multi user CMS"
+     "Corporate Website": "Design system, multi user CMS"
     }
    },
    {
@@ -268,11 +299,11 @@
     "values": {
      "Business Website": "Money-back guaranteed",
      "Growth Website": "Money-back guaranteed",
-     "Corporate Website & Portal": "Milestone payments"
+     "Corporate Website": "Milestone payments"
     }
    }
   ],
-  "amendments": "Unlimited amendments"
+  "amendments": "1 feedback round on the Business Website, 2 on the Growth Website, 2 wireframe rounds and sign-off at every stage on the Corporate Website"
  },
  "free": [
   {
@@ -306,7 +337,7 @@
    "text": "You see the full amount before you pay. It is agreed in writing before work starts."
   },
   {
-   "name": "15 Years of Studio Work",
+   "name": "16 Years of Studio Work",
    "text": "The same studio that builds our Premium work builds yours."
   }
  ],
@@ -419,17 +450,17 @@
   {
    "page": "premium",
    "q": "How long does it take?",
-   "a": "A Business Website in 10 days, a Growth Website in 2 weeks, a Corporate Website & Portal in about 3 weeks. Your launch date is fixed in writing before work starts."
+   "a": "A Business Website in 10 days, a Growth Website in 2 weeks, a Corporate Website in about 3 weeks. Your launch date is fixed in writing before work starts."
   },
   {
    "page": "premium",
    "q": "What is the money-back guarantee?",
-   "a": "If we miss the agreed date or the agreed scope, you get a full refund. It covers the Business Website and the Growth Website. The Corporate Website & Portal is paid by milestone."
+   "a": "If we miss the agreed date or the agreed scope, you get a full refund. It covers the Business Website and the Growth Website. The Corporate Website is paid by milestone."
   },
   {
    "page": "premium",
    "q": "What comes free?",
-   "a": "Every Premium package comes with high quality SEO and AIO optimisation free, worth RM5,000 (US$2,000), a CMS, a competitor analysis and a website conversion plan."
+   "a": "Every Premium package comes with high quality SEO and AIO optimisation free, worth RM5,000 (US$1,225), a CMS, a competitor analysis and a website conversion plan."
   },
   {
    "page": "premium",

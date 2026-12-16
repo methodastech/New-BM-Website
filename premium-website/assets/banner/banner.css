@@ -1,0 +1,213 @@
+/* Premium website banner (key web): "Day 1 to live".
+   A real studio build goes from blueprint to live inside a browser while the 10 day plan counts; a price ticket
+   settles from the original price to the 50% price. Every rule is scoped under .bmb-web.
+   The first paint is frame 1 (the Day 1 blueprint); banner.js moves it. Reduced motion paints the finished frame.
+   Only transform, opacity and stroke-dashoffset move. Source: tools/sales-banners/premium-website/ */
+
+.bmb-web{position:relative;overflow:hidden;background:#070B24;color:#fff;
+  --bmb-ink:#0F1228;--bmb-blue:#2536F5;--bmb-lilac:#A3ADFF;--bmb-wire:#8D98FF;--bmb-paper:#0B1030;--bmb-ui:var(--bml-body,Inter,system-ui,-apple-system,"Segoe UI",sans-serif);--bmb-serif:var(--bml-display,Fraunces,Georgia,"Times New Roman",serif)}
+.bmb-web .bml-hero-in{position:relative;z-index:2}
+.bmb-web .bml-hero-title .bml-em{display:block;white-space:nowrap}
+.bmb-web .bml-lede{max-width:none;text-wrap:balance}
+.bmb-web .bml-lede .bmb-br{display:none}
+@media (min-width:1360px){.bmb-web .bml-lede .bmb-br{display:inline}}
+
+/* ---- the scene: the right half on wide screens ---- */
+.bmb-web .bmb-scene{position:absolute;z-index:1;top:var(--bm-navh,72px);bottom:0;left:50%;right:0;container-type:inline-size;pointer-events:none}
+.bmb-web .bmb-glow{position:absolute;inset:-90px 0 0 -14%;
+  background:radial-gradient(46% 62% at 56% 52%,rgba(37,54,245,.36),rgba(37,54,245,0) 70%),radial-gradient(30% 40% at 86% 14%,rgba(124,136,255,.14),rgba(124,136,255,0) 70%)}
+.bmb-web .bmb-stage{position:absolute;left:5.6%;top:50%;width:clamp(372px,76%,560px);transform:translateY(-53%)}
+.bmb-web .bmb-art{position:relative;perspective:1800px}
+.bmb-web .bmb-tilt{transform:rotateY(-11deg) rotateX(4deg);transform-origin:40% 50%;transform-style:preserve-3d;will-change:transform}
+.bmb-web .bmb-float{will-change:transform}
+
+/* the browser */
+.bmb-web .bmb-browser{position:relative;overflow:hidden;border-radius:4px;background:var(--bmb-paper);
+  box-shadow:0 40px 90px -30px rgba(0,0,0,.75),0 0 0 1px rgba(141,152,255,.22),0 0 80px -10px rgba(37,54,245,.35)}
+.bmb-web .bmb-bar{display:flex;align-items:center;gap:8px;height:34px;padding:0 8px 0 11px;background:#EEF0F7}
+.bmb-web .bmb-dots{display:flex;gap:5px;flex:none;margin-right:3px}
+.bmb-web .bmb-dots i{width:9px;height:9px;border-radius:50%;background:#C9CEDC}
+.bmb-web .bmb-tab{position:relative;flex:none;width:186px;height:24px;border-radius:2px;background:#fff}
+.bmb-web .bmb-tab span{position:absolute;left:10px;top:0;font:600 14px/24px var(--bmb-ui);color:var(--bmb-ink);white-space:nowrap}
+.bmb-web .bmb-url{position:relative;flex:1;min-width:0;height:24px;border-radius:2px;background:#fff;overflow:hidden}
+.bmb-web .bmb-url>span{position:absolute;inset:0;display:flex;align-items:center;gap:6px;padding:0 10px;font:500 14px/24px var(--bmb-ui);white-space:nowrap}
+.bmb-web .bmb-url-st{color:#5A6080}
+.bmb-web .bmb-url-lv{color:var(--bmb-blue);font-weight:600;opacity:0}
+.bmb-web .bmb-url-lv svg{width:14px;height:14px;flex:none}
+.bmb-web .bmb-n{display:none}
+
+/* the 10 day line under the bar: 10 segments, 1 fill */
+.bmb-web .bmb-load{position:relative;height:4px;background:#D3D8F0;overflow:hidden}
+.bmb-web .bmb-load i{display:block;height:100%;background:var(--bmb-blue);transform:scaleX(.1);transform-origin:0 50%}
+.bmb-web .bmb-load::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),#EEF0F7 calc(10% - 2px) 10%)}
+
+/* the page: blueprint, then the real build behind the build line */
+.bmb-web .bmb-view{position:relative;aspect-ratio:16/10;overflow:hidden;background:var(--bmb-paper)}
+.bmb-web .bmb-canvas{position:absolute;left:0;top:0;width:100%;aspect-ratio:16/10}
+.bmb-web .bmb-slide{position:absolute;inset:0;opacity:0}
+.bmb-web .bmb-slide.is-on{opacity:1}
+.bmb-web .bmb-paper{position:absolute;inset:0;background:radial-gradient(circle at 1px 1px,rgba(141,152,255,.16) 1px,transparent 1.4px) 0 0/16px 16px,var(--bmb-paper)}
+.bmb-web .bmb-wire{position:absolute;inset:0;width:100%;height:100%}
+.bmb-web .bmb-wire *{vector-effect:non-scaling-stroke}
+.bmb-web .bmb-wire .t{fill:rgba(141,152,255,.34)}
+.bmb-web .bmb-wire .b,.bmb-web .bmb-wire .c{fill:rgba(141,152,255,.06);stroke:var(--bmb-wire);stroke-width:1.25}
+.bmb-web .bmb-wire .f{fill:rgba(141,152,255,.42)}
+.bmb-web .bmb-wire .i{fill:rgba(141,152,255,.05);stroke:var(--bmb-wire);stroke-width:1.25}
+.bmb-web .bmb-wire .x{fill:none;stroke:rgba(141,152,255,.38);stroke-width:1}
+.bmb-web .bmb-reveal{position:absolute;inset:0;overflow:hidden;transform:translateX(-100%);will-change:transform}
+.bmb-web .bmb-reveal img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;object-fit:cover;transform:translateX(100%);transform-origin:50% 0;will-change:transform}
+.bmb-web .bmb-scan{position:absolute;inset:0;opacity:0;transform:translateX(-100%);
+  background:linear-gradient(90deg,rgba(141,152,255,0) calc(100% - 72px),rgba(141,152,255,.24) 100%)}
+.bmb-web .bmb-scan::after{content:"";position:absolute;right:0;top:0;bottom:0;width:2px;background:#C3CAFF;box-shadow:0 0 14px 2px rgba(124,136,255,.9)}
+
+/* Day 9: the review pin */
+.bmb-web .bmb-pin{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;margin:-14px 0 0 -14px;opacity:0;transform:scale(0);transform-origin:14px 14px}
+.bmb-web .bmb-pin-dot{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--bmb-blue);color:#fff;box-shadow:0 6px 16px rgba(37,54,245,.5),0 0 0 2px #fff}
+.bmb-web .bmb-pin-dot svg{width:14px;height:14px}
+.bmb-web .bmb-pin-tag{padding:7px 10px;background:#fff;color:var(--bmb-ink);font:600 14px/1 var(--bmb-ui);white-space:nowrap;box-shadow:0 8px 20px -6px rgba(4,8,40,.45)}
+
+/* the day chip: the number of the title, counting */
+.bmb-web .bmb-day{position:absolute;z-index:2;right:-56px;top:52px;display:flex;align-items:center;gap:12px;padding:8px 18px 8px 8px;background:#fff;color:var(--bmb-ink);
+  box-shadow:0 18px 40px -12px rgba(4,8,40,.6),0 0 0 1px rgba(15,18,40,.06);transform-origin:32% 50%}
+.bmb-web .bmb-ring{display:block;flex:none;width:72px;height:72px}
+.bmb-web .bmb-ring .trk{fill:none;stroke:#E3E6F4;stroke-width:4}
+.bmb-web .bmb-ring .arc{fill:none;stroke:var(--bmb-blue);stroke-width:4;stroke-dasharray:1 1;stroke-dashoffset:.9;transform:rotate(-90deg);transform-origin:32px 32px}
+.bmb-web .bmb-ring .gap path{fill:none;stroke:#fff;stroke-width:2.2}
+.bmb-web .bmb-num{position:absolute;left:8px;top:8px;width:72px;height:72px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.bmb-web .bmb-num i{font:500 14px/1 var(--bmb-ui);font-style:normal;color:#5A6080;margin-bottom:2px}
+.bmb-web .bmb-num>span{position:relative;display:block;width:48px;height:27px}
+.bmb-web .bmb-num b{position:absolute;inset:0;font:400 27px/27px var(--bmb-serif);text-align:center;color:var(--bmb-ink);opacity:0}
+.bmb-web .bmb-stg{position:relative;display:block;width:142px;height:24px}
+.bmb-web .bmb-stg b{position:absolute;left:0;top:0;display:flex;align-items:center;gap:7px;font:600 17px/24px var(--bmb-ui);white-space:nowrap;opacity:0}
+.bmb-web .bmb-num b.is-on,.bmb-web .bmb-stg b.is-on{opacity:1}
+.bmb-web .bmb-ck{width:18px;height:18px;flex:none;color:var(--bmb-blue)}
+.bmb-web .bmb-ck path{stroke-dasharray:1 1;stroke-dashoffset:1}
+
+/* the price ticket: the original price struck, the 50% price settling in. Real text, it follows the page's US$ / RM switch */
+.bmb-web .bmb-ticket{position:absolute;z-index:2;right:-56px;bottom:-46px;margin:0;display:grid;grid-template-columns:auto auto;align-items:end;column-gap:18px;
+  padding:14px 20px 15px;background:#121A4A;color:#fff;box-shadow:0 18px 40px rgba(0,0,0,.45),0 0 0 1px rgba(141,152,255,.16)}
+.bmb-web .bmb-tk-n{grid-column:1/3;font:600 16px/1.25 var(--bmb-ui);white-space:nowrap}
+.bmb-web .bmb-tk-c{grid-column:1/3;margin-bottom:9px;font:500 14px/1.35 var(--bmb-ui);color:var(--bmb-lilac);white-space:nowrap}
+.bmb-web .bmb-tk-was{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding-bottom:5px}
+.bmb-web .bmb-tk-was s{position:relative;font:500 16px/1 var(--bmb-ui);color:rgba(255,255,255,.74);text-decoration:none;white-space:nowrap}
+.bmb-web .bmb-tk-was s i{position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.bmb-web .bmb-tk-off{font:600 14px/1 var(--bmb-ui);color:var(--bmb-lilac);white-space:nowrap}
+.bmb-web .bmb-tk-now{justify-self:end;font:300 40px/1 var(--bmb-serif);letter-spacing:-.5px;white-space:nowrap;opacity:.45;transform:translateY(6px) scale(.96);transform-origin:100% 100%}
+
+/* pause and play (WCAG 2.2.2): the icon alone, a 44 px target */
+.bmb-web .bmb-pause{position:absolute;z-index:4;left:-8px;bottom:-52px;display:grid;place-items:center;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:0;
+  background:none;color:rgba(255,255,255,.62);cursor:pointer;pointer-events:auto;-webkit-appearance:none;appearance:none}
+.bmb-web .bmb-pause:hover{color:#fff}
+.bmb-web .bmb-pause:focus-visible{outline:2px solid var(--bmb-lilac);outline-offset:-4px}
+.bmb-web .bmb-pause svg{display:block;width:14px;height:14px}
+
+/* ---- narrow desktops: a smaller ticket so the page stays in view ---- */
+@media (min-width:980px) and (max-width:1199px){
+  .bmb-web .bmb-stage{left:4%;width:clamp(372px,80%,560px)}
+  .bmb-web .bmb-day{right:-34px;top:48px;gap:0;padding:6px}
+  .bmb-web .bmb-num{left:6px;top:6px}
+  .bmb-web .bmb-stg{display:none}
+  .bmb-web .bmb-ticket{right:-34px;padding:12px 16px 13px;column-gap:14px}
+  .bmb-web .bmb-tk-now{font-size:34px}
+  .bmb-web .bmb-tab{width:178px}
+  .bmb-web .bmb-dots{display:none}
+}
+
+/* ---- tablets and phones: the scene sits above the words, flat, with fewer parts ---- */
+@media (max-width:979px){
+  .bmb-web{display:flex;flex-direction:column}
+  html body .bmb-web.bml-hero--film .bml-hero-in[class]{min-height:0!important;padding-top:18px;padding-bottom:26px;align-content:start}
+  .bmb-web .bmb-scene{position:relative;order:-1;top:auto;bottom:auto;left:auto;right:auto;padding:8px var(--bml-gut,20px) 0}
+  .bmb-web .bmb-glow{inset:-70px 0 -60px 0;background:radial-gradient(70% 60% at 60% 46%,rgba(37,54,245,.34),rgba(37,54,245,0) 72%)}
+  .bmb-web .bmb-stage{position:relative;left:auto;top:auto;width:min(100%,540px);margin:0 0 34px;transform:none}
+  .bmb-web .bmb-art{perspective:none}
+  .bmb-web .bmb-tilt{transform:none}
+  .bmb-web .bmb-bar{height:28px;gap:6px;padding:0 34px 0 4px}
+  .bmb-web .bmb-dots{display:none}
+  .bmb-web .bmb-tab{width:178px;height:20px}
+  .bmb-web .bmb-tab span{left:8px;line-height:20px}
+  .bmb-web .bmb-url{height:20px}
+  .bmb-web .bmb-url>span{padding:0 8px;line-height:20px}
+  .bmb-web .bmb-w{display:none}
+  .bmb-web .bmb-n{display:inline}
+  .bmb-web .bmb-load{height:3px}
+  .bmb-web .bmb-view{aspect-ratio:16/9}
+  .bmb-web .bmb-day{right:8px;top:39px;gap:8px;padding:5px 12px 5px 5px}
+  .bmb-web .bmb-ring{width:56px;height:56px}
+  .bmb-web .bmb-num{left:5px;top:5px;width:56px;height:56px}
+  .bmb-web .bmb-num i{margin-bottom:0}
+  .bmb-web .bmb-num>span{height:20px}
+  .bmb-web .bmb-num b{font-size:20px;line-height:20px}
+  .bmb-web .bmb-stg{width:128px;height:22px}
+  .bmb-web .bmb-stg b{font-size:15px;line-height:22px;gap:5px}
+  .bmb-web .bmb-ck{width:16px;height:16px}
+  .bmb-web .bmb-ticket{right:0;bottom:-34px;grid-template-columns:auto auto;grid-template-areas:"n now" "c was";align-items:center;column-gap:16px;row-gap:3px;padding:9px 12px 10px}
+  .bmb-web .bmb-tk-n{grid-area:n;font-size:14px}
+  .bmb-web .bmb-tk-c{grid-area:c;margin:0}
+  .bmb-web .bmb-tk-was{grid-area:was;flex-direction:row;align-items:center;justify-self:end;gap:8px;padding:0}
+  .bmb-web .bmb-tk-was s{font-size:14px}
+  .bmb-web .bmb-tk-now{grid-area:now;font-size:26px;letter-spacing:-.3px}
+  .bmb-web .bmb-pause{left:auto;right:0;top:0;bottom:auto;width:30px;height:28px;color:rgba(15,18,40,.66)}
+  .bmb-web .bmb-pause::before{content:"";position:absolute;left:-10px;right:-4px;top:-8px;bottom:-8px}
+  .bmb-web .bmb-pause:hover{color:var(--bmb-ink)}
+  .bmb-web .bmb-pause:focus-visible{outline-color:var(--bmb-blue);outline-offset:-2px}
+  .bmb-web .bmb-pause svg{width:12px;height:12px}
+}
+
+/* ---- tablets: the chip and the ticket hang off the browser's right side into the free width
+   (cqw = the scene's width; a browser without container units keeps them on the browser, as on a phone) ---- */
+@media (min-width:600px) and (max-width:979px){
+  .bmb-web .bmb-day{right:calc(8px - clamp(0px,100cqw - 548px,172px))}
+  .bmb-web .bmb-w{display:inline}
+  .bmb-web .bmb-n{display:none}
+  .bmb-web .bmb-ticket{right:calc(0px - clamp(0px,100cqw - 540px,204px))}
+}
+
+/* ---- phones: the day chip is the ring alone, so the build stays in view (the link in the bar says when it is live) ---- */
+@media (max-width:599px){
+  .bmb-web .bmb-day{top:37px;gap:0;padding:4px}
+  .bmb-web .bmb-num{left:4px;top:4px}
+  .bmb-web .bmb-stg{display:none}
+  .bmb-web .bmb-pin-tag{padding:6px 8px}
+}
+
+/* ---- reduced motion: the finished frame, complete and still (banner.js draws the same frame) ---- */
+@media (prefers-reduced-motion:reduce){
+  .bmb-web .bmb-reveal,.bmb-web .bmb-reveal img{transform:none}
+  .bmb-web .bmb-load i{transform:none}
+  .bmb-web .bmb-ring .arc{stroke-dashoffset:0}
+  .bmb-web .bmb-num b.is-on,.bmb-web .bmb-stg b.is-on{opacity:0}
+  .bmb-web .bmb-num b:last-child,.bmb-web .bmb-stg b:last-child{opacity:1}
+  .bmb-web .bmb-ck path{stroke-dashoffset:0}
+  .bmb-web .bmb-url-st{opacity:0}
+  .bmb-web .bmb-url-lv{opacity:1}
+  .bmb-web .bmb-tk-was s i{transform:none}
+  .bmb-web .bmb-tk-now{opacity:1;transform:none}
+  .bmb-web .bmb-pause{display:none}
+}
+
+/* 12 Dec, owner: "people dont really want the animation for 7 day", "what about other values": no day counter; the price card next to it carries the value */
+.bmb-web .bmb-day{display:none!important}
+
+/* ---- 14 Dec 2026: the wall (build.py WALL). The film of real builds is the whole ground of the banner; a navy veil
+   keeps the words readable on the left and lets the builds show on the right. The price ticket is already settled
+   (struck price, 50% price), bottom right; the pause control stops the film (WCAG 2.2.2). ---- */
+.bmb-web[data-wall] .bml-film{position:absolute;inset:0;width:100%;height:100%;z-index:0;overflow:hidden;aspect-ratio:auto}
+.bmb-web[data-wall] .bml-film video{display:block;width:100%;height:100%;object-fit:cover;object-position:60% 40%;background:#070B24}
+.bmb-web[data-wall] .bml-film::after{content:"";display:block;position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,11,36,.97) 0,rgba(7,11,36,.93) 26%,rgba(7,11,36,.6) 50%,rgba(7,11,36,.16) 78%,rgba(7,11,36,.1) 100%),linear-gradient(180deg,rgba(7,11,36,.7) 0,rgba(7,11,36,0) 24%,rgba(7,11,36,0) 78%,rgba(7,11,36,.5) 100%)}
+.bmb-web[data-wall] .bmb-scene{left:0;top:0;z-index:3}
+.bmb-web[data-wall] .bmb-stage{left:auto;top:auto;right:max(24px,calc((100% - var(--bml-max,1240px))/2 + var(--bml-gut,24px)));bottom:40px;width:auto;transform:none;display:flex;align-items:flex-end;gap:6px;flex-direction:row-reverse}
+.bmb-web[data-wall] .bmb-ticket{position:relative;right:auto;bottom:auto;background:rgba(18,26,74,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.bmb-web[data-wall] .bmb-tk-was s i{transform:none}
+.bmb-web[data-wall] .bmb-tk-now{opacity:1;transform:none}
+.bmb-web[data-wall] .bmb-pause{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:44px;height:44px;color:rgba(255,255,255,.78)}
+@media (max-width:979px){
+  .bmb-web[data-wall] .bml-film::after{background:linear-gradient(180deg,rgba(7,11,36,.9) 0,rgba(7,11,36,.84) 62%,rgba(7,11,36,.72) 100%)}
+  .bmb-web[data-wall] .bmb-scene{position:relative;order:2;left:auto;top:auto;padding:0 var(--bml-gut,20px) 28px}
+  .bmb-web[data-wall] .bmb-stage{position:relative;right:auto;bottom:auto;margin:0;width:auto;flex-direction:row;justify-content:flex-start}
+  .bmb-web[data-wall] .bmb-ticket{right:auto;bottom:auto}
+  .bmb-web[data-wall] .bmb-pause{color:rgba(255,255,255,.78)}
+  .bmb-web[data-wall] .bmb-pause::before{display:none}
+}
+@media (prefers-reduced-motion:reduce){.bmb-web[data-wall] .bmb-pause{display:none}}

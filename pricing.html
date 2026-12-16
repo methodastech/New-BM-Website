@@ -8774,7 +8774,7 @@ function bmTrigStart(){
     v.muted=true; v.playsInline=true; v.setAttribute('playsinline',''); v.setAttribute('muted',''); v.preload='none'; v.poster=base+'-poster.jpg?v='+BMV; v.dataset.src=base+'-web.mp4?v='+BMV; v.play=(function(p){ return function(){ bmFilmSrc(v); return p.apply(v,arguments); }; })(v.play);
     screen.appendChild(v); screen.appendChild(big); track.appendChild(fill); track.appendChild(tip); bar.appendChild(pp); bar.appendChild(time); bar.appendChild(track); bar.appendChild(snd); bar.appendChild(spd); bar.appendChild(fs);
     box.appendChild(screen); box.appendChild(bar); box.appendChild(ch);
-    var P={v:v,user:false,chs:[],dur:0,play:function(){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }}; screen._bmv=P; players.push(P);
+    var P={"funding":"funding.html",v:v,user:false,chs:[],dur:0,play:function(){ var pr=v.play(); if(pr&&pr.catch) pr.catch(function(){}); }}; screen._bmv=P; players.push(P);
     var SB=null, sbAsk=false;   /* the subtitle layer, only for a film flagged "subs":"overlay" */
     function ui(){ box.classList.toggle('is-paused',v.paused); box.classList.toggle('is-muted',v.muted);
       pp.innerHTML=svg(v.ended?'re':(v.paused?'play':'pause')); big.innerHTML=v.ended?svg('re','ln'):svg('play');

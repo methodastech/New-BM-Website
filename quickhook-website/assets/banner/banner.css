@@ -1,0 +1,176 @@
+/* Launch banner (key launch), 11 Dec 2026, revision 1. Every rule is scoped under .bmb-launch.
+   One piece: one tint runs edge to edge and top to bottom of the hero, near white behind the copy, deeper behind the scene.
+   The scene: a 3D ring of 8 real studio builds that runs off the right edge. The site at the front and the site on each
+   side of it are finished and in colour. Plans (tint block drawings) are only at the far back. Every 6 s the ring turns
+   2 cards: a plan comes round from the back, is built at the front, and "Built by our studio" lands on it.
+   Sizes follow the hero's own width (container units), so the banner is right inside the super admin shell too.
+   Motion is transform and opacity only, set by banner.js from one clock. With no script, and for reduced motion, the
+   styles below are the finished frame. Source: tools/sales-banners/quickhook-website/ (spec.md, build.py). */
+
+.bmb-launch{
+  --bl-acc:var(--bml-accent,#1a26de);--bl-soft:var(--bml-soft,#eef2fd);--bl-ink:var(--bml-ink,#0b0d1a);--bl-muted:var(--bml-muted,#474b5c);
+  --bl-cw:calc(100vw / var(--bm-fit,1));             /* the hero's width. Without container units: the window (zoomed above 1600 px) */
+  --bl-nav:var(--bm-navh,72px);
+  --bl-bg:linear-gradient(90deg,#fafbff 0%,#f6f8ff 32%,var(--bl-soft) 60%,#e7ecfc 100%);
+  /* the copy column, as the page's wrap lays it out */
+  --bl-l0:calc(max(0px,(var(--bl-cw) - var(--bml-max,1320px)) / 2) + var(--bml-gut,60px));
+  --bl-col:calc((min(var(--bl-cw),var(--bml-max,1320px)) - 2 * var(--bml-gut,60px)) / 2);
+  --bl-pad:clamp(24px,calc(var(--bl-cw) * .04 - 12px),40px);
+  --bl-fs:min(60px,calc((var(--bl-col) - var(--bl-pad)) / 9.3));
+  --bl-emw:calc(var(--bl-fs) * 8.75);                /* the blue phrase is 8.52 em long in RM and 8.72 em in US$: 1 line */
+  --bl-fg:clamp(14px,calc(var(--bl-cw) * .05 - 37px),32px);            /* the gap between the 4 counts */
+  --bl-fwid:calc(clamp(374px,calc(var(--bl-cw) * .365),400px) + 3 * var(--bl-fg));   /* the 4 counts in a row: their labels, measured, and 3 gaps */
+  --ve:calc(var(--bl-l0) + max(var(--bl-emw),var(--bl-fwid)) + 12px);   /* where the copy ends */
+  --vf:clamp(36px,calc(var(--bl-cw) * .06 - 20px),64px);
+  /* the ring */
+  --w:clamp(330px,calc(var(--bl-cw) * .372),480px);  /* one card: the front one is 1.03 times this on screen */
+  --R:calc(var(--w) * 1.25);                         /* 8 cards, 45 degrees apart */
+  --P:calc(var(--w) * 3.4);
+  --bar:26px;--cap:40px;
+  --ch:calc(var(--w) * .625 + var(--bar) + var(--cap));
+  --gr:clamp(84px,calc(var(--bl-cw) * .2 - 153px),230px);   /* how much of the site on the right shows before the hero's edge cuts it */
+  --cx:calc(var(--bl-cw) - var(--gr) - var(--w) * .515);    /* the front card's centre, from the hero's left edge */
+  --cy:250px;                                               /* and under the nav */
+  position:relative;isolation:isolate;overflow:hidden;
+}
+@supports (width:1cqw){
+  .bmb-launch{container-type:inline-size;--bl-cw:100cqw}
+}
+html:not(.bm-film-top) .bmb-launch{--bl-nav:0px}   /* until site-nav.js has set the clear nav (or with scripts off) the section has no nav padding */
+.bml-hero--film.bmb.bmb-launch{background:#f6f8ff;color:var(--bl-ink)}
+
+/* ---------- copy: the page's own title, lede, button and chips, then what Launch includes, counted ---------- */
+.bmb.bmb-launch .bml-hero-in{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"title ." "body ." "facts .";column-gap:0;row-gap:22px;align-content:center;align-items:start;min-height:540px;padding-top:0;padding-bottom:0;pointer-events:none}
+.bmb.bmb-launch .bml-hero-in>*{pointer-events:auto}
+.bmb.bmb-launch .bml-hero-title{grid-area:title;align-self:end;margin:0;padding-right:var(--bl-pad);max-width:none;text-align:left;font-size:var(--bl-fs)}
+.bmb.bmb-launch .bml-hero-title .bml-em{display:block;color:var(--bl-acc);white-space:nowrap}
+.bmb.bmb-launch .bml-hero-body{grid-area:body;align-self:start;display:grid;gap:22px;justify-items:start;padding-right:var(--bl-pad);text-align:left}
+.bmb.bmb-launch .bml-hero-body .bml-lede{color:var(--bl-muted);max-width:var(--bl-emw);font-size:18px;line-height:1.56;margin:0}
+.bmb.bmb-launch .bml-chips2{justify-content:flex-start;margin:0;padding:0;list-style:none}
+.bmb.bmb-launch .bml-chips2 li{background:#fff;color:var(--bl-ink)}
+.bmb.bmb-launch .bml-chips2 .bml-li{color:var(--bl-acc)}
+
+.bmb-launch .bmbl-facts{grid-area:facts;display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px var(--bl-fg);margin:10px 0 0;padding:0;list-style:none;text-align:left}
+.bmb-launch .bmbl-facts li{display:grid;gap:4px;justify-items:start;margin:0;padding:0}
+.bmb-launch .bmbl-facts b{display:inline-flex;align-items:baseline;gap:6px;font:300 36px/1 var(--bml-display);letter-spacing:-.02em;color:var(--bl-ink);white-space:nowrap}
+.bmb-launch .bmbl-facts b i{font:500 14px/1 var(--bml-body);font-style:normal;letter-spacing:0;color:var(--bl-muted)}
+.bmb-launch .bmbl-facts span{font:500 15px/1.25 var(--bml-body);color:var(--bl-muted);white-space:nowrap}
+
+/* ---------- the stage: the whole hero, behind the copy. It carries the tint and the ring ---------- */
+.bmb-launch .bmbl-stage{position:absolute;z-index:1;inset:0;background:var(--bl-bg);overflow:hidden;contain:layout paint}
+.bmb-launch .bmbl-stage::before{content:"";position:absolute;left:var(--cx);top:calc(var(--bl-nav) + var(--cy) + var(--ch) * .5 - 6px);width:calc(var(--w) * 2.7);height:calc(var(--w) * .27);margin-left:calc(var(--w) * -1.35);
+  background:radial-gradient(closest-side,rgba(26,38,222,.12),rgba(26,38,222,.045) 55%,rgba(26,38,222,0) 100%);pointer-events:none}
+/* the ring comes out of the tint beside the copy: the same tint again, over the cards, ending softly where the copy ends */
+.bmb-launch .bmbl-stage::after{content:"";position:absolute;z-index:1;inset:0;background:var(--bl-bg);pointer-events:none;
+  -webkit-mask-image:linear-gradient(90deg,#000 var(--ve),rgba(0,0,0,0) calc(var(--ve) + var(--vf)));mask-image:linear-gradient(90deg,#000 var(--ve),rgba(0,0,0,0) calc(var(--ve) + var(--vf)))}
+.bmb-launch .bmbl-cam{position:absolute;inset:0;perspective:var(--P);perspective-origin:var(--cx) calc(var(--bl-nav) - 96px);pointer-events:none}
+.bmb-launch .bmbl-tilt{position:absolute;left:var(--cx);top:calc(var(--bl-nav) + var(--cy));width:0;height:0;transform-style:preserve-3d}
+.bmb-launch .bmbl-ring{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d;transform:translateZ(calc(var(--R) * -1)) rotateY(0deg);will-change:transform}
+
+/* one card: the front (site) and the back (plan) */
+.bmb-launch .bmbl-card{position:absolute;left:calc(var(--w) / -2);top:calc(var(--ch) / -2);width:var(--w);margin:0;transform-style:preserve-3d;
+  transform:rotateY(calc(var(--j) * -45deg)) translateZ(var(--R))}
+.bmb-launch .bmbl-card.is-front{transform:rotateY(calc(var(--j) * -45deg)) translateZ(calc(var(--R) + 44px))}
+.bmb-launch .bmbl-f,.bmb-launch .bmbl-b{display:block;background:#fff;border-radius:4px;overflow:hidden;-webkit-backface-visibility:hidden;backface-visibility:hidden;
+  box-shadow:0 34px 48px -34px rgba(20,28,90,.3),0 0 0 1px rgba(26,38,222,.05)}
+.bmb-launch .bmbl-b{position:absolute;inset:0;transform:rotateY(180deg);opacity:.62;box-shadow:none}
+.bmb-launch .bmbl-f{position:relative}
+.bmb-launch .bmbl-shade{position:absolute;inset:0;background:#101a6b;opacity:0;pointer-events:none}   /* a card turned from the light is a little darker */
+.bmb-launch .is-building .bmbl-plan,.bmb-launch .is-building .bmbl-plan-in,.bmb-launch .is-building .bmbl-seam{will-change:transform}
+.bmb-launch .bmbl-bar{display:flex;align-items:center;gap:5px;height:var(--bar);padding:0 10px;background:#dfe6fb}
+.bmb-launch .bmbl-bar>i{flex:none;width:6px;height:6px;border-radius:50%;background:#fff}
+.bmb-launch .bmbl-shot{position:relative;display:block;aspect-ratio:16/10;overflow:hidden;background:#fff}
+.bmb-launch .bmbl-shot img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.bmb-launch .bmbl-plan{position:absolute;inset:0;overflow:hidden;transform:translateX(100%);visibility:hidden}
+.bmb-launch .bmbl-plan-in{position:absolute;inset:0;transform:translateX(-100%)}
+.bmb-launch .is-plan .bmbl-plan{transform:none;visibility:visible}
+.bmb-launch .is-plan .bmbl-plan-in{transform:none}
+.bmb-launch .bmbl-plan-art{position:absolute;inset:0;display:block;width:100%;height:100%}
+.bmb-launch .bmbl-seam{position:absolute;top:0;bottom:0;left:0;width:100%;opacity:0;pointer-events:none}
+.bmb-launch .bmbl-seam::before{content:"";position:absolute;top:0;bottom:0;left:-46px;width:48px;background:linear-gradient(90deg,rgba(154,166,255,0),rgba(154,166,255,.5) 70%,#fff)}
+.bmb-launch .bmbl-card figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;height:var(--cap);padding:0 12px;font:400 14px/1.2 var(--bml-body);text-align:left;color:var(--bl-ink)}
+.bmb-launch .bmbl-card figcaption b{font-weight:600;white-space:nowrap}
+.bmb-launch .bmbl-card figcaption span{color:var(--bl-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bmb-launch .is-plan figcaption{visibility:hidden}
+.bmb-launch .bmbl-cap{display:flex;justify-content:space-between;align-items:center;height:var(--cap);padding:0 12px}
+.bmb-launch .bmbl-cap i{display:block;height:10px;border-radius:2px;background:#cfd8f8;width:38%}
+.bmb-launch .bmbl-cap i+i{width:20%;background:#e3e9fc}
+
+/* "Built by our studio": on the card at the front, once its page is in */
+.bmb-launch .bmbl-pill{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font:600 14px/1 var(--bml-body);color:var(--bl-acc);white-space:nowrap;opacity:0;transform-origin:100% 50%}
+.bmb-launch .bmbl-pill svg{flex:none;width:14px;height:14px}
+.bmb-launch .is-front .bmbl-pill{opacity:1}
+
+/* 2 things the title does not say, on one line under the front card */
+.bmb-launch .bmbl-tags{position:absolute;z-index:2;left:calc(var(--cx) - 290px);width:580px;top:calc(var(--bl-nav) + var(--cy) + var(--ch) * .515 + 26px);display:flex;justify-content:center;align-items:center;gap:28px;margin:0;padding:0;list-style:none}
+.bmb-launch .bmbl-tags li{display:inline-flex;align-items:center;gap:7px;margin:0;padding:0;font:600 14px/1.2 var(--bml-body);color:var(--bl-ink);white-space:nowrap}
+.bmb-launch .bmbl-tags svg{flex:none;width:18px;height:18px;color:var(--bl-acc)}
+
+/* pause and play (the ring turns for as long as it is on screen) */
+.bmb-launch .bmbl-pause{position:absolute;z-index:3;right:10px;bottom:14px;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--bl-muted);cursor:pointer;transition:color .2s ease,background-color .2s ease}
+.bmb-launch .bmbl-pause:hover,.bmb-launch .bmbl-pause:focus-visible{background:#fff;color:var(--bl-acc)}
+.bmb-launch .bmbl-pause svg{position:relative}
+.bmb-launch .bmbl-pause .bmbl-i-play{display:none}
+.bmb-launch .bmbl-pause[aria-pressed="true"] .bmbl-i-play{display:block}
+.bmb-launch .bmbl-pause[aria-pressed="true"] .bmbl-i-pause{display:none}
+.bmb-launch:not(.is-live) .bmbl-pause{display:none}
+
+/* a page still on the first build's markup (the counted strip inside the stage) keeps working until its generator runs again */
+.bmb-launch .bmbl-stage>.bmbl-facts{position:absolute;z-index:2;left:var(--bl-l0);bottom:18px;margin:0}
+
+/* ---------- a narrower hero (laptops, and the page inside the super admin shell) ---------- */
+@container (max-width:1279px){
+  .bmb.bmb-launch .bml-hero-in{row-gap:20px}
+  .bmb.bmb-launch .bml-hero-body{gap:20px}
+  .bmb.bmb-launch .bml-hero-body .bml-lede{font-size:17px}
+  .bmb-launch .bmbl-facts b{font-size:32px}
+  .bmb-launch .bmbl-tags{gap:20px}
+}
+@container (max-width:1099px){
+  .bmb-launch .bmbl-facts b{font-size:30px}
+  .bmb-launch .bmbl-facts span{font-size:14px}
+}
+
+/* ---------- phones and tablets: the scene first, the copy under it, centred, on the same tint ---------- */
+@media (max-width:979px){
+  .bmb-launch{--w:min(calc(var(--bl-cw) * .56),300px);--bar:24px;--cap:38px;--cx:calc(var(--bl-cw) / 2);--bl-fs:min(46px,calc((var(--bl-cw) - 2 * var(--bml-gut,20px)) / 9.6))}
+  .bml-hero--film.bmb.bmb-launch{background:linear-gradient(180deg,var(--bl-soft) 0%,var(--bl-soft) 56%,#f6f8ff 100%)}
+  .bmb-launch .bmbl-stage{position:relative;inset:auto;display:flex;flex-direction:column;margin-top:calc(var(--bl-nav) * -1);background:none}
+  .bmb-launch .bmbl-stage::before{top:calc(var(--bl-nav) + 26px + var(--w) * .625 + 50px);height:calc(var(--w) * .2)}
+  .bmb-launch .bmbl-stage::after{background:linear-gradient(90deg,var(--bl-soft),rgba(238,242,253,0) 8%,rgba(238,242,253,0) 92%,var(--bl-soft));-webkit-mask-image:none;mask-image:none}
+  .bmb-launch .bmbl-cam{position:relative;inset:auto;flex:none;height:calc(var(--bl-nav) + var(--w) * .625 + 104px);perspective-origin:50% calc(var(--bl-nav) - 18px)}
+  .bmb-launch .bmbl-tilt{top:calc(var(--bl-nav) + 26px + (var(--w) * .625 + 62px) / 2)}
+  .bmb-launch .bmbl-tags{position:relative;left:auto;width:auto;top:auto;padding:9px 16px 6px}
+  .bmb-launch .bmbl-tags li+li{display:none}
+  .bmb-launch .bmbl-facts{justify-content:center;gap:2px 18px;margin:0 0 22px}
+  .bmb-launch .bmbl-facts li{display:inline-flex;align-items:baseline;gap:6px}
+  .bmb-launch .bmbl-facts b{font-size:24px}
+  .bmb-launch .bmbl-facts span{font-size:15px}
+  .bmb-launch .bmbl-stage>.bmbl-facts{position:relative;left:auto;bottom:auto;margin:0;padding:0 16px 14px}
+  .bmb-launch .bmbl-pause{right:2px;bottom:auto;top:calc(var(--bl-nav) + 2px);color:var(--bl-ink)}
+  .bmb-launch .bmbl-pause::before{content:"";position:absolute;inset:7px;border-radius:4px;background:rgba(255,255,255,.82)}
+  .bmb.bmb-launch .bml-hero-in{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"facts" "title" "body";row-gap:14px;justify-items:center;padding-top:0;padding-bottom:30px;text-align:center}
+  html body .bmb.bmb-launch .bml-hero-in[class]{min-height:0!important}   /* the site sets 540 px from 761 px up: not for the stacked layout */
+  .bmb.bmb-launch .bml-hero-title{padding-right:0;text-align:center}
+  .bmb.bmb-launch .bml-hero-body{padding-right:0;gap:16px;justify-items:center;text-align:center}
+  .bmb.bmb-launch .bml-hero-body .bml-lede{max-width:30em;font-size:16px;line-height:1.5;text-wrap:balance}
+  .bmb.bmb-launch .bml-chips2{justify-content:center}
+}
+@media (max-width:979px){
+  .bmb-launch .bmbl-card figcaption{gap:8px;padding:0 10px}
+}
+@container (max-width:385px){
+  .bmb-launch .bmbl-card figcaption span{display:none}   /* a phone under 386 px: the card says whose site it is, and not what kind, rather than cut a word */
+}
+@media (max-width:359px){
+  .bmb-launch .bmbl-f .bmbl-bar>i{display:none}   /* the 3 window dots give their room to the pill on the smallest phones */
+}
+@media (max-width:520px){
+  .bmb.bmb-launch .bml-actions{width:100%;justify-content:center}
+  .bmb.bmb-launch .bml-actions .bml-btn{flex:0 1 auto;min-width:220px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .bmb-launch .bmbl-pause{display:none}
+  .bmb-launch .bmbl-ring{will-change:auto}
+}

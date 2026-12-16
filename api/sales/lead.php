@@ -7,6 +7,10 @@
 //                                           the Premium form with its own packages, needs and budgets
 //   POST /api/sales/lead.php?kind=identity  the Brand Identity enquiry on /brand-identity-package/ (#start), added 7 Dec 2026:
 //                                           fixed prices, so the page sends 'package_price' instead of asking for a budget
+//   POST /api/sales/lead.php?kind=branding  the Premium Branding enquiry on /premium-branding/ (#start), added 15 Dec 2026
+//   POST /api/sales/lead.php?kind=app       the Mobile App enquiry on /app-package/ (#start), added 15 Dec 2026
+//   POST /api/sales/lead.php?kind=club     the "Start free, get funded now" form on /funding.html (#bmfClub), added 15 Dec 2026
+//   POST /api/sales/lead.php?kind=funding   the weekly funding update sign up (the same fields), for when the page offers it
 //   The pages post to this file directly: on this server (Cloudways) the .htaccess rewrite rules do not run for plain addresses.
 //
 // Each lead is checked (the rules of backend-reference/premium-leads/serve.py from the sales page pack), then:
@@ -46,7 +50,22 @@ const IDENTITY_TYPES = ['mark', 'system', 'kit', 'unsure'];
 const IDENTITY_BUDGETS = ['package_price', 'need_guidance'];
 const IDENTITY_NEEDS = ['A logo', 'Colours and type', 'Social media look', 'Business card and email signature', 'A brand guide', 'A new look for an existing business', 'Not sure yet'];
 const PAGES = ['premium' => 'https://brandmethod.co/premium-website/#start', 'launch' => 'https://brandmethod.co/quickhook-website/#start',
-               'strategy' => 'https://brandmethod.co/brand-strategy-package/#start', 'identity' => 'https://brandmethod.co/brand-identity-package/#start'];
+               'strategy' => 'https://brandmethod.co/brand-strategy-package/#start', 'identity' => 'https://brandmethod.co/brand-identity-package/#start',
+               'branding' => 'https://brandmethod.co/premium-branding/#start', 'app' => 'https://brandmethod.co/app-package/#start',
+               'club' => 'https://brandmethod.co/funding.html#bmfClub', 'funding' => 'https://brandmethod.co/funding.html#bmfClub'];
+// the Premium Branding enquiry (15 Dec 2026)
+const BRANDING_TYPES = ['foundation', 'growth', 'architecture', 'unsure'];
+const BRANDING_BUDGETS = ['below_7900', '7900_16000', '16000_30000', '30000_plus', 'help'];
+const BRANDING_NEEDS = ['Positioning and messaging', 'Logo and identity', 'Brand voice', 'Brand book', 'Corporate and marketing assets',
+                        'Competitor and market analysis', 'Sub-brands or product lines', 'Rebrand of an existing brand', 'Not sure yet'];
+// the Mobile App enquiry (15 Dec 2026)
+const APP_TYPES = ['sprint', 'build', 'custom', 'unsure'];
+const APP_BUDGETS = ['below_5900', '5900_14000', '14000_60000', '60000_plus', 'need_guidance'];
+const APP_NEEDS = ['User accounts and logins', 'Bookings or scheduling', 'Online payments', 'Chat or messaging', 'Push notifications',
+                   'Maps or live tracking', 'Admin dashboard', 'Connect to an existing system', 'Not sure yet'];
+// the Funding page (15 Dec 2026): the kinds of company in its select, from TYPES in assets/funding/funding.js
+const FUNDING_TYPES = ['saas', 'app', 'service', 'retail', 'make', 'export', 'bumi', 'women', 'green', 'edu', 'health', 'creative',
+                       'property', 'logistics', 'micro', 'other'];
 
 $DATA = __DIR__ . '/data';
 
@@ -178,6 +197,27 @@ function check_launch(array $d): array
     return [$lead, $e];
 }
 
+/** The Funding page form: name, company, email, WhatsApp, an optional kind of company, and consent to be contacted. */
+function check_funding(array $d): array
+{
+    $e = [];
+    $lead = [
+        'name' => text($d, 'name', 80, $e),
+        'company' => text($d, 'company', 120, $e),
+        'email' => text($d, 'email', 120, $e),
+        'whatsapp' => text($d, 'whatsapp', 30, $e),
+        'company_type' => text($d, 'company_type', 20, $e, false),
+        'stage' => text($d, 'stage', 30, $e, false),
+    ];
+    if ($lead['email'] !== '' && !isset($e['email']) && !is_email($lead['email'])) $e['email'] = 'not an email address';
+    if ($lead['whatsapp'] !== '' && strlen(preg_replace('/\D/', '', $lead['whatsapp'])) < 8) $e['whatsapp'] = 'too short';
+    if ($lead['company_type'] !== '' && !in_array($lead['company_type'], FUNDING_TYPES, true)) $e['company_type'] = 'unknown value';
+    if (($d['consent_contact'] ?? null) !== true) $e['consent_contact'] = 'required';
+    $lead['consent_contact'] = ($d['consent_contact'] ?? null) === true;
+    $lead['utm'] = utm_of($d['utm'] ?? null);
+    return [$lead, $e];
+}
+
 /** POST to an outside address; returns [http status, body] or [0, error]. */
 function post_out(string $url, string $body, array $headers): array
 {
@@ -200,12 +240,18 @@ function post_out(string $url, string $body, array $headers): array
 /** The lead as readable rows: label => text. */
 function rows_of(string $kind, array $l): array
 {
-    if (in_array($kind, ['premium', 'strategy', 'identity'], true)) {
+    if (in_array($kind, ['premium', 'strategy', 'identity', 'branding', 'app'], true)) {
         return ['Name' => $l['name'], 'Email' => $l['email'], 'WhatsApp' => $l['whatsapp'], 'Company' => $l['company'],
                 'Website' => $l['website'] ?: '-', ($kind === 'premium' ? 'Project' : 'Package') => $l['project_type'], 'Needs' => implode(', ', $l['needs']),
                 'Budget' => $l['budget'], 'Timing' => $l['timing'], 'Objective' => $l['objective'],
                 'Meeting' => $l['meeting_date'] . ' ' . $l['meeting_time'] . ' (' . $l['meeting_mode'] . ')',
                 'Marketing emails' => $l['consent_marketing'] ? 'yes' : 'no', 'Route' => $l['route'],
+                'Campaign' => $l['utm'] ? http_build_query($l['utm'], '', ', ') : '-'];
+    }
+    if ($kind === 'club' || $kind === 'funding') {
+        return ['Name' => $l['name'], 'Email' => $l['email'], 'WhatsApp' => $l['whatsapp'], 'Company' => $l['company'],
+                'Kind of company' => $l['company_type'] ?: '-', 'Stage' => $l['stage'] ?: '-',
+                'Wants' => $kind === 'club' ? 'Help to get funded: message them on WhatsApp to set a short call' : 'The weekly funding update',
                 'Campaign' => $l['utm'] ? http_build_query($l['utm'], '', ', ') : '-'];
     }
     $b = $l['brief']; $c = $b['contact'];
@@ -248,6 +294,9 @@ $hits[] = $now;
 if ($kind === 'premium') [$lead, $errors] = check_premium($data);
 elseif ($kind === 'strategy') [$lead, $errors] = check_premium($data, STRATEGY_TYPES, STRATEGY_BUDGETS, STRATEGY_NEEDS);
 elseif ($kind === 'identity') [$lead, $errors] = check_premium($data, IDENTITY_TYPES, IDENTITY_BUDGETS, IDENTITY_NEEDS);
+elseif ($kind === 'branding') [$lead, $errors] = check_premium($data, BRANDING_TYPES, BRANDING_BUDGETS, BRANDING_NEEDS);
+elseif ($kind === 'app') [$lead, $errors] = check_premium($data, APP_TYPES, APP_BUDGETS, APP_NEEDS);
+elseif ($kind === 'club' || $kind === 'funding') [$lead, $errors] = check_funding($data);
 else [$lead, $errors] = check_launch($data);
 if ($errors) answer(422, ['ok' => false, 'errors' => $errors]);
 
@@ -256,7 +305,8 @@ $lead['kind'] = $kind;
 $lead['received_at'] = (new DateTime('now', new DateTimeZone('Asia/Kuala_Lumpur')))->format('Y-m-d H:i:s');
 $lead['page'] = PAGES[$kind];
 if ($kind === 'premium') $lead['route'] = route_of($lead);
-if ($kind === 'strategy' || $kind === 'identity') $lead['route'] = $kind;
+if (in_array($kind, ['strategy', 'identity', 'branding', 'app'], true)) $lead['route'] = $kind;
+if ($kind === 'club' || $kind === 'funding') $lead['route'] = 'funding';
 
 // 1. keep it here first, so nothing is lost if a send fails
 $kept = @file_put_contents($DATA . '/leads.jsonl', json_encode($lead, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
@@ -268,7 +318,9 @@ if ($kept === false) {
 // 2. the inbox and the sheet, like the other forms on the site
 if (getenv('BM_LEADS_DRY') !== '1') {
     $rows = rows_of($kind, $lead);
-    $formName = ['premium' => 'Premium website enquiry', 'strategy' => 'Brand strategy enquiry', 'identity' => 'Brand identity enquiry', 'launch' => 'Standard website brief'][$kind];
+    $formName = ['premium' => 'Premium website enquiry', 'strategy' => 'Brand strategy enquiry', 'identity' => 'Brand identity enquiry', 'launch' => 'Standard website brief',
+                 'branding' => 'Premium branding enquiry', 'app' => 'Mobile app enquiry',
+                 'club' => 'Funding enquiry', 'funding' => 'Funding update sign up'][$kind];
     $subject = $formName . ': ' . ($kind === 'launch' ? $lead['brief']['contact']['name'] . ', ' . $lead['plan_name'] : $lead['company'] . ' (' . $lead['name'] . ')');
     $email = array_merge(['_subject' => $subject, '_cc' => FORMSUBMIT_CC, '_template' => 'table', '_captcha' => 'false',
                           '_replyto' => $kind === 'launch' ? $lead['brief']['contact']['email'] : $lead['email']], $rows, ['Page' => $lead['page'], 'Lead id' => $lead['id']]);

@@ -1,0 +1,152 @@
+/* Mobile app sales page banner (key: app), round 1211f. Every rule is scoped under .bmb-app.
+   The scene: the owner's 3D ring of real MyHero and NakGas screens, now the proof object of 1 offer.
+   A week dial counts the 3 weeks of App Build, the price ticket strikes the standard rate and settles on the founding rate.
+   banner.js drives it as a function of time. What is written here is the first frame (week 1, standard rate), so the page
+   paints whole before the script runs; the finished frame is at the end of this file for reduced motion and for no script.
+   Sizes: --u is 1 px at 1440 and wider (the page zooms above 1600) and shrinks with the window below that. */
+
+.bml-hero.bmb-app{
+  --u:min(1px,calc(100vw / var(--bm-fit,1) / 1440));
+  --pw:calc(190 * var(--u));--bz:calc(5 * var(--u));--ph:calc(401 * var(--u));--R:calc(var(--pw) * 2.42);
+  --persp:calc(1150 * var(--u));
+  --bmb-blue:var(--bml-accent,#1a26de);--bmb-ink:var(--bml-ink,#0b0d1a);--bmb-mut:var(--bml-muted,#474b5c);
+  position:relative;overflow:hidden;isolation:isolate;background:#fff;color:var(--bmb-ink);text-align:left}
+.bmb-app *,.bmb-app *::before,.bmb-app *::after{box-sizing:border-box}
+
+/* ---------- the words ---------- */
+.bmb-app .bmb-in{position:relative;display:flex;align-items:center;min-height:clamp(440px,calc(540 * var(--u) + 60px),540px)}
+.bmb-app .bmb-copy{position:relative;z-index:2;display:block;width:47%;max-width:580px;padding:20px 0 26px;container-type:inline-size}
+.bmb-app .bmb-copy .bml-hero-title{margin:0;max-width:none;grid-area:auto;align-self:auto;font-family:var(--bml-display);font-weight:300;letter-spacing:-.024em;line-height:1.06;color:var(--bmb-ink);text-wrap:wrap;
+  font-size:clamp(40px,calc(4.7vw / var(--bm-fit,1)),73.6px)}
+@supports (width:1cqw){.bmb-app .bmb-copy .bml-hero-title{font-size:clamp(34px,calc(100cqw / 6.7),73.6px)}}
+.bmb-app .bmb-copy .bml-hero-title .bml-em{display:block;font-style:italic;color:var(--bmb-blue);white-space:nowrap}
+.bmb-app .bmb-copy .bml-lede{margin:22px 0 0;max-width:27em;font-size:clamp(17px,calc(1.4vw / var(--bm-fit,1)),20px);line-height:1.55;color:var(--bmb-mut)}
+.bmb-app .bmb-copy .bml-actions{margin:28px 0 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.bmb-app .bmb-copy .bml-chips2{margin:18px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-start}
+.bmb-app .bmb-copy .bml-chips2 li{display:inline-flex;align-items:center;gap:8px;margin:0;padding:9px 14px 9px 10px;background:var(--bml-soft,#eef2fd);color:var(--bmb-ink);font:600 15px/1.2 var(--bml-body);border-radius:4px}
+.bmb-app .bmb-copy .bml-chips2 .bml-li{flex:none;width:20px;height:20px;color:var(--bmb-blue)}
+.bmb-app .bmb-nb{white-space:nowrap}
+
+/* ---------- the stage ---------- */
+/* --tw: the ticket, --dw: the dial (their words keep their size, so they stop shrinking before the ring does);
+   --cx: the centre of the ring, set so the ticket ends at the right edge of the stage */
+.bmb-app .bmb-stage{--tw:max(208px,calc(248 * var(--u)));--dw:max(104px,calc(148 * var(--u)));--cx:calc(100% - var(--tw) - 84 * var(--u));
+  position:absolute;z-index:1;right:20px;top:50%;width:calc(760 * var(--u));height:calc(540 * var(--u));margin-top:calc(-270 * var(--u))}
+.bmb-app .bmb-glow{position:absolute;left:var(--cx);top:47%;width:calc(720 * var(--u));height:calc(720 * var(--u));margin:calc(-360 * var(--u)) 0 0 calc(-360 * var(--u));border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(37,54,245,.15),rgba(37,54,245,.06) 56%,rgba(37,54,245,0))}
+.bmb-app .bmb-glow::after{content:"";position:absolute;left:50%;top:calc(50% + 196 * var(--u));width:calc(560 * var(--u));height:calc(64 * var(--u));margin-left:calc(-280 * var(--u));border-radius:50%;
+  background:radial-gradient(closest-side,rgba(18,22,80,.2),rgba(18,22,80,.07) 60%,rgba(18,22,80,0))}
+
+/* the ring of real screens */
+.bmb-app .bmb-scene{position:absolute;inset:0;perspective:var(--persp);perspective-origin:var(--cx) 42%;touch-action:pan-y;cursor:grab;-webkit-user-select:none;user-select:none}
+.bmb-app .bmb-scene.is-drag{cursor:grabbing}
+.bmb-app .bmb-tilt{position:absolute;left:var(--cx);top:calc(58 * var(--u));width:var(--pw);height:var(--ph);margin-left:calc(var(--pw) / -2);transform-style:preserve-3d;transform:rotateX(-8deg)}
+.bmb-app .bmb-probe{position:absolute;left:0;top:0;width:var(--R);height:0;visibility:hidden;pointer-events:none}
+.bmb-app .bmb-ring{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc(var(--R) * -1));will-change:transform}
+.bmb-app .bmb-ph{position:absolute;inset:0;margin:0;padding:var(--bz);border-radius:calc((var(--pw) - 2 * var(--bz)) * .165 + var(--bz));
+  background:linear-gradient(160deg,#2c303d,#0f1118 52%,#23262f);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 calc(30 * var(--u)) calc(50 * var(--u)) calc(-26 * var(--u)) rgba(18,22,55,.5);
+  transform:rotateY(calc(var(--i) * var(--step,25.7143deg))) translateZ(var(--R));-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.bmb-app .bmb-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:calc((var(--pw) - 2 * var(--bz)) * .165);background:#eef2fd;pointer-events:none;-webkit-user-drag:none}
+
+/* which app faces the visitor */
+.bmb-app .bmb-cap{position:absolute;z-index:3;left:var(--cx);top:calc(14 * var(--u));transform:translateX(-50%);margin:0;display:grid;justify-items:center;font:400 15px/1.3 var(--bml-body);color:var(--bmb-mut);white-space:nowrap;pointer-events:none}
+.bmb-app .bmb-cap-a{grid-area:1/1;opacity:0}
+.bmb-app .bmb-cap-a.is-on{opacity:1}
+.bmb-app .bmb-cap-a b{font-weight:600;color:var(--bmb-ink);margin-right:5px}
+
+/* the week dial: the 3 weeks of App Build */
+.bmb-app .bmb-dial{position:absolute;z-index:3;left:calc(var(--cx) - 85 * var(--u) - var(--dw));top:calc(298 * var(--u));width:var(--dw);height:var(--dw);border-radius:50%;background:#fff;pointer-events:none;
+  box-shadow:0 calc(18 * var(--u)) calc(44 * var(--u)) rgba(20,30,120,.18),0 2px 6px rgba(20,30,120,.08)}
+.bmb-app .bmb-dial svg{position:absolute;inset:0;width:100%;height:100%}
+.bmb-app .bmb-trk{fill:none;stroke:#e4e8fb;stroke-width:6;stroke-linecap:round}
+.bmb-app .bmb-arc{fill:none;stroke:var(--bmb-blue);stroke-width:6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;opacity:0}
+.bmb-app .bmb-halo{position:absolute;inset:-6px;border-radius:50%;box-shadow:0 0 0 3px rgba(37,54,245,.4),0 0 30px rgba(37,54,245,.34);opacity:0}
+.bmb-app .bmb-dial-n{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--bmb-ink)}
+.bmb-app .bmb-dial-n small{font:600 15px/1 var(--bml-body);color:var(--bmb-mut);margin:0 0 2px}
+.bmb-app .bmb-num{display:grid;height:1em;font:300 max(44px,calc(66 * var(--u)))/1 var(--bml-display);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.bmb-app .bmb-num i{grid-area:1/1;font-style:normal;text-align:center;opacity:0}
+.bmb-app .bmb-num i:first-child{opacity:1}
+
+/* what that week delivers */
+.bmb-app .bmb-pill{position:absolute;z-index:4;left:calc(var(--cx) - 85 * var(--u) - var(--dw) / 2);top:calc(298 * var(--u) + var(--dw) + 12px);margin:0;display:grid;justify-items:center;align-items:center;transform:translateX(-50%);pointer-events:none;
+  padding:9px 15px;background:#fff;border-radius:4px;box-shadow:0 10px 26px rgba(20,30,120,.15),0 1px 3px rgba(20,30,120,.07);font:600 15px/1.2 var(--bml-body);color:var(--bmb-ink);white-space:nowrap}
+.bmb-app .bmb-pill>span{grid-area:1/1;display:inline-flex;align-items:center;gap:8px;opacity:0}
+.bmb-app .bmb-pill>span:first-child{opacity:1}
+.bmb-app .bmb-pill svg{flex:none;width:16px;height:16px;fill:none;stroke:var(--bmb-blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bmb-app .bmb-pill em{display:inline-flex;gap:6px;margin-left:2px}
+.bmb-app .bmb-pill .bmb-st{width:15px;height:15px;fill:var(--bmb-ink);stroke:none}
+
+/* the price ticket */
+.bmb-app .bmb-tix{--t0:.84;position:absolute;z-index:3;left:calc(var(--cx) + 84 * var(--u));top:calc(304 * var(--u));display:grid;gap:5px;width:var(--tw);padding:16px clamp(14px,calc(20 * var(--u)),20px) 17px;pointer-events:none;
+  font-family:var(--bml-body);color:var(--bmb-ink);white-space:nowrap}
+/* the card itself: short while it holds only the standard rate, it opens downward for the founding rate (--t0: its first height) */
+.bmb-app .bmb-tix-bg{position:absolute;inset:0;z-index:-1;border-radius:4px;background:#fff;transform-origin:50% 0;transform:scaleY(var(--t0));
+  box-shadow:0 calc(22 * var(--u)) calc(50 * var(--u)) rgba(20,30,120,.18),0 2px 6px rgba(20,30,120,.07)}
+.bmb-app .bmb-tix-n{font:600 15px/1.2 var(--bml-body)}
+.bmb-app .bmb-tix-s{display:flex;align-items:baseline;gap:7px;font-size:14px;line-height:1.3;color:var(--bmb-mut)}
+.bmb-app .bmb-tix-s small{font-size:14px}
+.bmb-app .bmb-tix-s s{font-size:15px;text-decoration:line-through;text-decoration-color:var(--bmb-blue);text-decoration-thickness:1.5px;opacity:0}
+.bmb-app .bmb-tix-f{position:relative;display:flex;align-items:baseline;gap:8px;margin-top:1px}
+.bmb-app .bmb-tix-f small{font-size:14px;color:var(--bmb-mut);opacity:0}
+.bmb-app .bmb-tix-f strong,.bmb-app .bmb-tix-old{font:300 clamp(30px,calc(38 * var(--u)),38px)/1.05 var(--bml-display);letter-spacing:-.02em;font-variant-numeric:lining-nums}
+.bmb-app .bmb-tix-f strong{opacity:0}
+.bmb-app .bmb-tix-old{--up:22px;position:absolute;left:0;bottom:0;transform-origin:0 100%}
+.bmb-app .bmb-tix-old i{position:absolute;left:-3px;right:-3px;top:52%;height:2px;background:var(--bmb-blue);transform-origin:0 50%;transform:scaleX(0)}
+.bmb-app .bmb-tix-o{font:600 15px/1.2 var(--bml-body);color:var(--bmb-blue);opacity:0}
+
+/* pause, for a scene that keeps turning */
+.bmb-app .bmb-pause{position:absolute;z-index:5;right:0;top:max(calc(456 * var(--u)),calc(304 * var(--u) + 150px));width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;cursor:pointer;
+  background:rgba(255,255,255,.92);color:var(--bmb-ink);box-shadow:0 4px 14px rgba(20,30,120,.14);transition:background-color .2s ease,color .2s ease}
+.bmb-app .bmb-pause:hover{background:var(--bmb-ink);color:#fff}
+.bmb-app .bmb-pause svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.bmb-app .bmb-pause .bmb-i-play{display:none;fill:currentColor;stroke-width:1.4}
+.bmb-app .bmb-pause[aria-pressed="true"] .bmb-i-pause{display:none}
+.bmb-app .bmb-pause[aria-pressed="true"] .bmb-i-play{display:block}
+
+/* ---------- phones and narrow windows: the ring first, the words under it ---------- */
+@media (max-width:899px){
+  .bml-hero.bmb-app{--pw:124px;--bz:4px;--ph:259.98px;--persp:1000px}
+  .bmb-app .bmb-in{display:flex;flex-direction:column;align-items:stretch;min-height:0}
+  .bmb-app .bmb-copy{width:100%;max-width:none;padding:14px 0 30px}
+  .bmb-app .bmb-copy .bml-hero-title{font-size:clamp(34px,calc(100vw / var(--bm-fit,1) / 9.2),56px)}
+  .bmb-app .bmb-copy .bml-lede{margin-top:14px;font-size:17px;max-width:30em}
+  .bmb-app .bmb-copy .bml-actions{margin-top:20px}
+  .bmb-app .bmb-copy .bml-chips2{margin-top:14px}
+  .bmb-app .bmb-copy .bml-chips2 li{gap:7px;padding:9px 11px 9px 9px}
+  .bmb-app .bmb-copy .bml-chips2 .bml-li{width:18px;height:18px}
+  .bmb-app .bmb-stage{--cx:50%;order:-1;position:relative;right:auto;top:auto;width:auto;height:328px;margin:0 calc(-1 * var(--bml-gut,20px))}
+  .bmb-app .bmb-glow{top:42%;width:460px;height:460px;margin:-230px 0 0 -230px}
+  .bmb-app .bmb-glow::after{top:calc(50% + 126px);width:340px;height:40px;margin-left:-170px}
+  .bmb-app .bmb-tilt{top:10px}
+  .bmb-app .bmb-ph{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),0 20px 34px -18px rgba(18,22,55,.5)}
+  .bmb-app .bmb-dial{left:max(8px,calc(50% - 187px));top:148px;width:100px;height:100px;box-shadow:0 12px 30px rgba(20,30,120,.2),0 2px 6px rgba(20,30,120,.08)}
+  .bmb-app .bmb-num{font-size:42px}
+  .bmb-app .bmb-pill{left:max(8px,calc(50% - 187px));top:256px;transform:none;padding:8px 12px;font-size:14px}
+  .bmb-app .bmb-pill em{display:none}
+  .bmb-app .bmb-tix{--t0:.5;left:auto;right:max(6px,calc(50% - 184px));top:92px;width:auto;gap:3px;padding:12px 12px 13px}
+  .bmb-app .bmb-tix-bg{box-shadow:0 14px 34px rgba(20,30,120,.2),0 2px 6px rgba(20,30,120,.07)}
+  .bmb-app .bmb-tix-s{flex-direction:column;gap:0}
+  .bmb-app .bmb-tix-f{flex-direction:column;gap:0;margin-top:3px}
+  .bmb-app .bmb-tix-f strong,.bmb-app .bmb-tix-old{font-size:25px}
+  .bmb-app .bmb-tix-old{--up:0px;bottom:auto;top:-26px;transform-origin:0 50%}
+  .bmb-app .bmb-tix-o{white-space:normal;max-width:7.2em;line-height:1.25}
+  .bmb-app .bmb-cap{left:calc(50% - 20px);top:auto;bottom:9px}
+  .bmb-app .bmb-pause{right:8px;top:auto;bottom:0}
+}
+@media (max-width:359px){
+  .bmb-app .bmb-stage{height:348px}
+  .bmb-app .bmb-cap{left:10px;right:56px;transform:none;justify-items:start;white-space:normal;line-height:1.25}
+}
+
+/* ---------- the finished frame: for reduced motion, and where no script runs ---------- */
+@media (prefers-reduced-motion:reduce),(scripting:none){
+  .bmb-app .bmb-arc{stroke-dashoffset:0;opacity:1}
+  .bmb-app .bmb-tix-bg{transform:none}
+  .bmb-app .bmb-num i:first-child,.bmb-app .bmb-pill>span:first-child,.bmb-app .bmb-tix-old{opacity:0}
+  .bmb-app .bmb-num i:last-child,.bmb-app .bmb-pill>span:last-child,.bmb-app .bmb-tix-s s,.bmb-app .bmb-tix-f small,.bmb-app .bmb-tix-f strong,.bmb-app .bmb-tix-o{opacity:1}
+}
+@media (prefers-reduced-motion:reduce),(scripting:none){
+  .bmb-app .bmb-pause{display:none}
+  .bmb-app .bmb-scene{cursor:default}
+}

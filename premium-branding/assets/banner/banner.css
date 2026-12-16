@@ -1,0 +1,146 @@
+/* Premium branding banner (11 Dec 2026, round 1211f): "Your whole brand, in 21 days."
+   The scene: the real Agensia brand book unfolds page by page while a Day counter runs through the portal's Brand
+   Foundation milestones (day 3, 10, 14, 19, 21); the ring closes at day 21 and the standard price settles to the
+   founding price. Source: tools/sales-banners/premium-branding/. Every rule is scoped under .bmb-branding.
+   Motion is transform and opacity only (banner.js) plus 1 small canvas for the ring. No vw or vh sizes, so the page
+   zoom (--bm-fit) scales it the same on every screen. Text is 14 px or more at every width. Square corners.
+
+   2 still states live here, so the first paint is right before banner.js runs:
+   - the finished frame (default: no script, or reduced motion);
+   - the opening frame (.bmb-js without .bmb-live, motion allowed): the cover alone, Day 1.
+   banner.js then writes every moving value inline. */
+
+.bmb-branding{
+  --pw:368px;--ph:207px;--dx:46px;--dy:42px;--dz:22px;      /* page size and the stair step */
+  --rw:620px;--rh:478px;                                     /* the rig: the box the scene is drawn in */
+  --cx:8px;--cy:172px;                                       /* the cover inside the rig */
+  --ring:112px;--sx:498px;--sy:262px;                        /* the seal */
+  --numf:46px;--nowf:38px;--tabh:26px;
+  --rotx:6deg;--roty:-11deg;
+}
+.bmb-branding .bmb-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+
+/* ---- the copy ---- */
+.bmb-branding .bml-hero-title .bmb-l1{display:block;white-space:nowrap}
+.bmb-branding .bml-hero-title .bml-em{display:block;white-space:nowrap}
+.bmb-branding .bml-actions{align-items:center;column-gap:22px}
+.bmb-branding .bmb-call{color:#fff;font-size:15px;font-weight:600;text-decoration-color:rgba(163,173,255,.75)}
+.bmb-branding .bmb-call:hover{text-decoration-color:#fff}
+
+/* ---- the scene ---- */
+.bmb-branding .bmb-scene{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.bmb-branding .bmb-glow{position:absolute;inset:0;background:radial-gradient(40% 62% at 74% 54%,rgba(64,82,255,.30),rgba(37,54,245,.10) 52%,rgba(7,11,36,0) 78%)}
+.bmb-branding .bmb-stage{position:absolute;left:48.5%;right:max(0px,calc((100% - var(--bml-max,1320px))/2));top:var(--bm-navh,72px);bottom:0}
+.bmb-branding .bmb-rig{position:absolute;left:50%;top:50%;width:var(--rw);height:var(--rh);margin:calc(var(--rh)/-2) 0 0 calc(var(--rw)/-2)}
+.bmb-branding .bmb-rig p{margin:0}
+
+/* the book: 4 real pages behind the cover, each 1 step up and to the right */
+.bmb-branding .bmb-persp{position:absolute;left:var(--cx);top:var(--cy);width:var(--pw);height:var(--ph);perspective:1900px;perspective-origin:60% 20%}
+.bmb-branding .bmb-stack{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rotx)) rotateY(var(--roty));will-change:transform}
+.bmb-branding .bmb-pg{position:absolute;inset:0;margin:0;background:#fff;box-shadow:0 30px 60px -20px rgba(0,0,0,.62),0 2px 6px rgba(0,0,0,.26);backface-visibility:hidden;will-change:transform;
+  transform:translate3d(calc(var(--i)*var(--dx)),calc(var(--i)*var(--dy)*-1),calc(var(--i)*var(--dz)*-1))}
+.bmb-branding .bmb-im{position:absolute;inset:0;overflow:hidden;background:#fff}
+.bmb-branding .bmb-im img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;object-position:0 0}
+.bmb-branding .bmb-im::after{content:"";position:absolute;inset:0;background:#070b24;opacity:calc(var(--i)*.045);pointer-events:none}
+/* the index tab on each page: the day that page is done by */
+.bmb-branding .bmb-tab{position:absolute;right:-10px;top:calc((var(--dy) - var(--tabh))/2);height:var(--tabh);display:flex;align-items:center;gap:7px;padding:0 11px;background:#2536F5;color:#fff;
+  font:500 14px/1 "Inter",system-ui,-apple-system,"Segoe UI",sans-serif;white-space:nowrap;box-shadow:0 6px 14px -6px rgba(0,0,0,.5);transform-origin:100% 50%;will-change:transform,opacity}
+.bmb-branding .bmb-tab b{font-weight:700}
+.bmb-branding .bmb-tab .bmb-ts{display:none}
+
+/* the seal: the day counter in a ring */
+.bmb-branding .bmb-seal{position:absolute;left:var(--sx);top:var(--sy);width:var(--ring);height:var(--ring)}
+.bmb-branding .bmb-ring,.bmb-branding .bmb-arc{position:absolute;inset:0;width:100%;height:100%;display:block}
+.bmb-branding .bmb-ring circle{fill:none;stroke-width:3}
+.bmb-branding .bmb-ring-0{stroke:rgba(255,255,255,.16)}
+.bmb-branding .bmb-ring-1{stroke:#a3adff}
+.bmb-branding .bmb-day{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff}
+.bmb-branding .bmb-day small{font:600 14px/1 "Inter",system-ui,sans-serif;color:rgba(255,255,255,.74);margin-bottom:1px}
+.bmb-branding .bmb-num{display:block;height:1.1em;overflow:hidden;font:300 var(--numf)/1.1 "Fraunces",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em;contain:layout paint;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 24%,#000 80%,transparent 100%)}
+.bmb-branding .bmb-strip{display:block;transform:translate3d(0,-22em,0);will-change:transform}
+.bmb-branding .bmb-strip b{display:block;height:1.1em;font-weight:300;text-align:center}
+.bmb-branding .bmb-ok{position:absolute;right:calc(var(--ring)*.02);top:calc(var(--ring)*.02);width:28px;height:28px;border-radius:50%;background:#2536F5;color:#fff;box-shadow:0 0 0 3px #070b24;display:grid;place-items:center;will-change:transform,opacity}
+.bmb-branding .bmb-ok svg{width:14px;height:14px;display:block}
+
+/* the offer: the standard price struck, the founding price */
+.bmb-branding .bmb-price{position:absolute;right:8px;bottom:0;display:flex;flex-direction:column;align-items:flex-end;text-align:right;color:#fff;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
+.bmb-branding .bmb-tier{font-size:15px;font-weight:600;line-height:1.3}
+.bmb-branding .bmb-amt{display:flex;justify-content:flex-end;align-items:baseline;gap:12px;margin-top:4px!important;white-space:nowrap}
+.bmb-branding .bmb-std{position:relative;display:inline-block;font-size:17px;font-weight:500;line-height:1;text-decoration:none;color:#fff;opacity:.6;will-change:opacity}
+.bmb-branding .bmb-x{position:absolute;left:-3px;right:-3px;top:50%;height:2px;margin-top:-1px;background:#a3adff;transform-origin:0 50%;will-change:transform}
+.bmb-branding .bmb-now{display:inline-block;font:300 var(--nowf)/1 "Fraunces",Georgia,serif;font-variant-numeric:lining-nums;letter-spacing:-.015em;color:#fff;transform-origin:100% 80%;will-change:transform,opacity}
+.bmb-branding .bmb-rate{font-size:14px;font-weight:500;line-height:1.3;color:#a3adff;margin-top:6px!important;will-change:opacity}
+
+.bmb-branding .bmb-credit{position:absolute;left:var(--cx);top:calc(var(--cy) + var(--ph) + 14px);font:500 15px/1.3 "Inter",system-ui,sans-serif;color:rgba(255,255,255,.64);white-space:nowrap}
+
+/* pause and play (WCAG 2.2.2) */
+.bmb-branding .bmb-pause{position:absolute;right:18px;bottom:16px;z-index:2;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.10);color:rgba(255,255,255,.82);display:grid;place-items:center;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .2s ease}
+.bmb-branding .bmb-pause:hover{background:rgba(255,255,255,.2)}
+/* 1211f: a 44 px or larger tap area around the 32 to 36 px button (the look stays) */
+.bmb-branding .bmb-pause::before{content:"";position:absolute;inset:-6px;border-radius:50%}
+.bmb-branding .bmb-pause:focus-visible{outline:2px solid #a3adff;outline-offset:2px}
+.bmb-branding .bmb-pause svg{width:14px;height:14px;display:block}
+.bmb-branding .bmb-pause .bmb-i-play{display:none}
+.bmb-branding[data-bmb-user="paused"] .bmb-pause .bmb-i-pause{display:none}
+.bmb-branding[data-bmb-user="paused"] .bmb-pause .bmb-i-play{display:block}
+.bmb-branding:not(.bmb-live) .bmb-pause{display:none}
+.bmb-branding:not(.bmb-live) .bmb-arc{display:none}
+.bmb-branding.bmb-live .bmb-ring-1{opacity:0}
+
+/* the opening frame, before banner.js takes over: the cover alone, Day 1, the price not yet struck */
+@media (prefers-reduced-motion:no-preference){
+  .bmb-branding.bmb-js:not(.bmb-live) .bmb-pg{transform:translate3d(0,0,calc(var(--i)*-1px))}
+  .bmb-branding.bmb-js:not(.bmb-live) .bmb-tab,.bmb-branding.bmb-js:not(.bmb-live) .bmb-ok,.bmb-branding.bmb-js:not(.bmb-live) .bmb-rate,.bmb-branding.bmb-js:not(.bmb-live) .bmb-ring-1{opacity:0}
+  .bmb-branding.bmb-js:not(.bmb-live) .bmb-strip{transform:translate3d(0,0,0)}
+  .bmb-branding.bmb-js:not(.bmb-live) .bmb-std{opacity:.92}
+  .bmb-branding.bmb-js:not(.bmb-live) .bmb-x{transform:scaleX(0)}
+  .bmb-branding.bmb-js:not(.bmb-live) .bmb-now{opacity:.62;transform:translate3d(0,5px,0) scale(.94)}
+}
+@media (prefers-reduced-motion:reduce){.bmb-branding .bmb-pause{display:none}}
+
+/* ---- under 1400 px the pause button sits under the nav; 600 to 1239 px: the smaller rig ---- */
+@media (max-width:1399px){
+  .bmb-branding .bmb-pause{bottom:auto;right:14px;top:calc(var(--bm-navh,64px) + 10px)}
+}
+@media (max-width:1239px){
+  .bmb-branding{--pw:288px;--ph:162px;--dx:36px;--dy:38px;--dz:18px;--rw:486px;--rh:426px;--cx:6px;--cy:158px;--ring:100px;--sx:378px;--sy:228px;--numf:40px;--nowf:34px}
+  .bmb-branding .bmb-tab .bmb-tl{display:none}
+  .bmb-branding .bmb-tab .bmb-ts{display:inline}
+  .bmb-branding .bmb-tab{right:-8px;padding:0 9px;gap:6px}
+  .bmb-branding .bmb-c2{display:none}
+}
+/* ---- under 980 px the banner stacks: the scene, then the copy ---- */
+@media (max-width:979px){
+  .bmb-branding .bmb-scene{position:relative;inset:auto;height:462px}
+  .bmb-branding .bmb-glow{background:radial-gradient(60% 62% at 52% 46%,rgba(64,82,255,.30),rgba(37,54,245,.08) 55%,rgba(7,11,36,0) 80%)}
+  .bmb-branding .bmb-stage{left:0;right:0;top:0}
+  html body .bmb-branding.bml-hero--film .bml-hero-in[class]{min-height:0!important;padding-top:10px;padding-bottom:40px}
+  .bmb-branding .bmb-pause{right:12px}
+}
+/* ---- phones ---- */
+@media (max-width:599px){
+  .bmb-branding{--pw:184px;--ph:104px;--dx:25px;--dy:26px;--dz:12px;--rw:320px;--rh:296px;--cx:0px;--cy:108px;--ring:72px;--sx:248px;--sy:142px;--numf:28px;--nowf:28px;--tabh:22px}
+  .bmb-branding .bmb-scene{height:308px}
+  .bmb-branding .bmb-tab{right:-6px;padding:0 7px;gap:5px}
+  .bmb-branding .bmb-day small{margin-bottom:0}
+  .bmb-branding .bmb-ok{width:22px;height:22px;right:-4px;top:-4px;box-shadow:0 0 0 2px #070b24}
+  .bmb-branding .bmb-ok svg{width:11px;height:11px}
+  .bmb-branding .bmb-price{right:0;left:0;bottom:26px;display:grid;grid-template-columns:1fr auto;grid-template-areas:"tier amt" "rate amt";align-items:center;justify-items:start;column-gap:10px;text-align:left}
+  .bmb-branding .bmb-tier{grid-area:tier;align-self:end;white-space:nowrap}
+  .bmb-branding .bmb-rate{grid-area:rate;align-self:start;margin-top:1px!important;white-space:nowrap}
+  .bmb-branding .bmb-amt{grid-area:amt;justify-self:end;margin-top:0!important;flex-direction:column;align-items:flex-end;gap:3px}
+  .bmb-branding .bmb-std{font-size:15px}
+  .bmb-branding .bmb-credit{top:auto;bottom:0;left:0}
+  .bmb-branding .bmb-pause{width:32px;height:32px;right:auto;left:12px}
+  html body .bmb-branding.bml-hero--film .bml-hero-in[class]{padding-top:8px;padding-bottom:28px;gap:14px}
+  .bmb-branding .bml-hero-body{gap:16px}
+  .bmb-branding .bml-actions{row-gap:2px}
+}
+/* ---- the smallest phones ---- */
+@media (max-width:359px){
+  .bmb-branding{--pw:164px;--ph:92px;--dx:22px;--dy:25px;--dz:11px;--rw:284px;--rh:280px;--cy:104px;--ring:68px;--sx:216px;--sy:134px;--numf:26px;--nowf:26px}
+  .bmb-branding .bmb-scene{height:292px}
+}
+
+/* 12 Dec, owner: "people dont really want the animation for 7 day", "what about other values": no day counter; the price card next to it carries the value */
+.bmb-branding .bmb-seal{display:none!important}

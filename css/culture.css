@@ -1,0 +1,53 @@
+/* Culture page (culture.html), 15 Dec 2026: the portal's culture rules the site sheets do not carry yet.
+   From the portal's assets/bmx-live.css (hero word sizing) and assets/site/site-1211.css
+   (Life at the studio, hiring step photos and arrows, the WhatsApp button). */
+@media(max-width:760px){ html body .bmx-steps4{grid-template-columns:1fr 1fr!important;gap:10px!important} html body .bmx-steps4 li{padding:16px 14px 18px!important} html body .bmx-steps4 p{font-size:13.5px!important} }
+@media(max-width:760px){ html body .pg>section:first-child:not(#hero):not(.zz1):not(.zz2):not(.zz3){padding-top:92px!important} html body .bmx-cul-word .page-hero-inner{padding-top:0!important} html body .footer-col a{display:inline-block!important} html body .home-services-section .section-sub{margin-top:10px!important} }
+html body .bmx-cul-word .page-hero-inner{max-width:var(--max-w,1440px)!important;margin:0 auto!important; padding-left:clamp(16px,2.4vw,34px)!important;padding-right:clamp(16px,2.4vw,34px)!important}
+html body .bmx-cul-word .bmx-wordh{font-size:clamp(28px,4.3vw,64px)!important;line-height:1.34!important;max-width:none!important}
+html body .bmx-cul-word .bmx-wordh .bmx-wimg{height:1.08em!important;vertical-align:middle!important;margin:0 .14em!important;position:relative;top:-.04em}
+html body .bmx-cul-word .bmx-wordh .bmx-wn{vertical-align:.9em!important}
+@media(max-width:700px){ html body .bmx-cul-word .bmx-wordh{font-size:clamp(25px,7.2vw,32px)!important;line-height:1.36!important} html body .bmx-cul-word .bmx-wordh .bmx-wimg{height:1.06em!important;margin:0 .1em!important} }
+html body .bmx-cul-word .page-hero-inner{padding-top:0!important}
+html body #pg-culture .bmx-wordh,html body #pg-culture .bmx-wordh .bmx-std{font-size:clamp(28px,3.2vw,46px)!important;line-height:1.12!important}
+html body #pg-culture .bmx-cul-word .bmx-wordh,html body #pg-culture .bmx-cul-word .bmx-wordh .bmx-std{font-size:clamp(30px,3.9vw,58px)!important;line-height:1.6!important}
+html body #pg-culture .bmx-cul-word .bmx-wordh .bmx-wimg{height:1.5em!important;aspect-ratio:16/10!important;top:0!important;margin:0 .18em!important}
+html body #pg-culture .bmx-cul-word .bmx-wordh .bmx-wn{vertical-align:1.2em!important}
+@media (max-width:700px){html body #pg-culture .bmx-cul-word .bmx-wordh,html body #pg-culture .bmx-cul-word .bmx-wordh .bmx-std{font-size:clamp(26px,7.4vw,34px)!important;line-height:1.55!important}html body #pg-culture .bmx-cul-word .bmx-wordh .bmx-wimg{height:1.4em!important}}
+html.bm-attop:has(#pg-culture.on) #nav.scrolled .nav-bg{background:#f3f5fb!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+html body #pg-culture .bmx-wordh .bmx-wn + .bmx-ww{display:inline}
+html body #pg-culture .bmx-cul-word .page-hero-inner{padding-left:clamp(20px,4vw,48px)!important;padding-right:clamp(20px,4vw,48px)!important}
+@media (max-width:600px){ html body #pg-culture .bmx-cul-word .page-hero-inner{padding-left:20px!important;padding-right:20px!important} }
+.bmx-life{padding-top:clamp(56px,7vw,104px)}
+.bmx-life .bmx-cul-h2 em{color:var(--accent,#2536F5)}
+.bmx-life-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(180px,17vw,300px);gap:16px;margin-top:32px}
+.bmx-life-t{position:relative;margin:0;overflow:hidden;border-radius:4px;background:#E9ECF4}
+.bmx-life-t img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transform:scale(1.02);animation:bmxLifeDrift 22s ease-in-out infinite alternate}
+.bmx-life-t:nth-child(2n) img{animation-duration:26s;animation-direction:alternate-reverse}
+@keyframes bmxLifeDrift{from{transform:scale(1.02) translate3d(0,0,0)}to{transform:scale(1.09) translate3d(-1.2%,-1%,0)}}
+.bmx-life-t figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 18px 16px;font-family:var(--font-body);font-size:15px;font-weight:600;color:#fff;background:linear-gradient(to top,rgba(8,12,28,.62),rgba(8,12,28,0))}
+.bmx-life-t.t-big{grid-column:span 2;grid-row:span 2}
+.bmx-life-t.t-a{grid-column:span 2}
+.bmx-life-t.t-c{grid-column:span 1}
+.bmx-life-t.t-d,.bmx-life-t.t-e{grid-column:span 2}
+.bmx-life-t.t-b{grid-column:span 1}
+.bmx-life-grid{grid-template-areas:none}
+@media (max-width:900px){.bmx-life-grid{grid-template-columns:1fr 1fr;grid-auto-rows:clamp(150px,34vw,260px)}.bmx-life-t.t-big,.bmx-life-t.t-a{grid-column:span 2}.bmx-life-t.t-big{grid-row:span 2}.bmx-life-t.t-b,.bmx-life-t.t-c,.bmx-life-t.t-d,.bmx-life-t.t-e{grid-column:span 1}}
+@media (prefers-reduced-motion:reduce){.bmx-life-t img{animation:none}}
+.bmx-steps4 li{overflow:hidden}
+.bmx-steps4-ph{display:block;margin:-1px -1px 18px;aspect-ratio:16/10;overflow:hidden;background:#E9ECF4}
+.bmx-steps4 li .bmx-steps4-ph{margin:0 0 18px;border-radius:3px}
+.bmx-steps4-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.bmx-steps4 li{overflow:visible!important}
+.bmx-steps4 li:not(:last-child)::after{opacity:1!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a26de' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/24px no-repeat!important;animation:bmStepGo 2.8s ease-in-out infinite}
+.bmx-steps4 li:nth-child(2)::after{animation-delay:.35s}
+.bmx-steps4 li:nth-child(3)::after{animation-delay:.7s}
+@keyframes bmStepGo{0%,100%{transform:translateY(-50%) translateX(-3px)}50%{transform:translateY(-50%) translateX(3px)}}
+@media (prefers-reduced-motion:reduce){.bmx-steps4 li::after{animation:none!important}}
+a.bmx-wa{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:10px!important;min-height:52px;padding:0 22px!important;border:0!important;border-radius:0;background:#1DA851!important;color:#fff!important;box-shadow:none!important;text-decoration:none!important;transition:background-color .25s ease,transform .25s ease!important}
+a.bmx-wa:hover,a.bmx-wa:focus-visible{background:#178C44!important;color:#fff!important;transform:translateY(-1px)}
+a.bmx-wa::before,a.bmx-wa::after{content:none!important}
+a.bmx-wa svg{flex:none;width:20px;height:20px;color:#fff}
+a.bmx-wa span{color:#fff!important}
+html body .bmx-cul-head{margin-left:auto;margin-right:auto;text-align:center}
+html body .bmx-cul-head .bmx-cul-lead{margin-left:auto;margin-right:auto}
