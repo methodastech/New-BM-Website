@@ -795,7 +795,7 @@ window.bmFilmNear=(function(){ var io=('IntersectionObserver' in window)?new Int
             <span class="panel-tag">🔓 Easiest way in</span>
             <div class="panel-price"><span class="panel-was">RM 1,180</span>RM 590<span class="panel-off">50% off</span></div>
             <div class="panel-meta">              <span class="pmeta-save">💰 Save RM 590 · founding rate</span>
-              <span class="pmeta-item pmeta-delivery">🕒 7-day delivery</span>
+              <span class="pmeta-item pmeta-delivery">🕒 3-day delivery</span>
               <span class="pmeta-item pmeta-payment">💳 Money-back guaranteed</span>
               <span class="pmeta-item pmeta-note">✦ Logo, colours and a typeface</span>
             </div>
@@ -824,7 +824,7 @@ window.bmFilmNear=(function(){ var io=('IntersectionObserver' in window)?new Int
             <span class="panel-tag">🎨 Logo, colours and type</span>
             <div class="panel-price"><span class="panel-was">RM 2,380</span>RM 1,190<span class="panel-off">50% off</span></div>
             <div class="panel-meta">              <span class="pmeta-save">💰 Save RM 1,190 · founding rate</span>
-              <span class="pmeta-item pmeta-delivery">🕒 10-day delivery</span>
+              <span class="pmeta-item pmeta-delivery">🕒 1-week delivery</span>
               <span class="pmeta-item pmeta-payment">💳 Money-back guaranteed</span>
               <span class="pmeta-item pmeta-note">✦ Adds an icon, type and a social kit</span>
             </div>
@@ -853,7 +853,7 @@ window.bmFilmNear=(function(){ var io=('IntersectionObserver' in window)?new Int
             <span class="panel-tag tb-premium">🧰 Ready to use</span>
             <div class="panel-price"><span class="panel-was">RM 3,580</span>RM 1,790<span class="panel-off">50% off</span></div>
             <div class="panel-meta">              <span class="pmeta-save">💰 Save RM 1,790 · founding rate</span>
-              <span class="pmeta-item pmeta-delivery">🕒 14-day delivery</span>
+              <span class="pmeta-item pmeta-delivery">🕒 1.5-week delivery</span>
               <span class="pmeta-item pmeta-payment">💳 Money-back guaranteed</span>
               <span class="pmeta-item pmeta-note">✦ Everything in System</span>
             </div>
@@ -1842,7 +1842,7 @@ window.bmFilmNear=(function(){ var io=('IntersectionObserver' in window)?new Int
         <div class="svc-panel-row">
           <div class="panel-left-col">
             <div class="panel-title">App Build</div>
-            <span class="panel-tag" style="background:var(--bl);color:var(--blue);border:1px solid var(--bb)">⭐ Most popular</span>
+            <span class="panel-tag" style="background:var(--bl);color:var(--blue);border:1px solid var(--bb)">🚀 Full build</span>
             <div class="panel-price-soft"><span class="pcur">RM</span><span class="pcnt">14,000</span><span class="panel-off">50% off</span><span class="panel-was">RM 28,000</span></div>
             <div class="panel-meta">              <span class="pmeta-save">💰 Save RM 14,000</span>
               <span class="pmeta-item pmeta-delivery">🕒 ~3 weeks</span>
@@ -1871,10 +1871,10 @@ window.bmFilmNear=(function(){ var io=('IntersectionObserver' in window)?new Int
         <div class="svc-panel-row">
           <div class="panel-left-col">
             <div class="panel-title">App Custom</div>
-            <span class="panel-tag tb-premium">💎 Premium</span>
+            <span class="panel-tag" style="background:var(--bl);color:var(--blue);border:1px solid var(--bb)">⭐ Most popular</span>
             <div class="panel-price-soft"><span class="pcur">RM</span><span class="pcnt">60,000</span><span class="panel-off">50% off</span><span class="panel-was">RM 120,000</span></div>
             <div class="panel-meta">              <span class="pmeta-save">💰 Save RM 60,000</span>
-              <span class="pmeta-item pmeta-delivery">🕒 6+ weeks</span>
+              <span class="pmeta-item pmeta-delivery">🕒 from 5 weeks</span>
               <span class="pmeta-item pmeta-payment">💳 milestone-based</span>
               <span class="pmeta-item pmeta-note">✦ Native iOS &amp; Android, or Flutter</span>
             </div>
@@ -4280,7 +4280,7 @@ window.bmFilmNear=(function(){ var io=('IntersectionObserver' in window)?new Int
 </div>
 <script>
 // ── BREAKDOWN DRAWER ──
-var breakdowns = {};   /* the texts load from pricing-files/js/breakdowns.449beca4a0.js (bm-speed) */
+var breakdowns = {};   /* the texts load from pricing-files/js/breakdowns.db6191ed3d.js (bm-speed) */
 // ── PACKAGE DOSSIER ENGINE ──
 // Parses each breakdown and renders a rich scrollable popup. Data untouched.
 var _jmTitle = '', _jmCTA = '', _jmPrice = '', _jmSecs = [], _jmActive = -1, _jmAnim = null;
@@ -9272,7 +9272,6 @@ function bmTrigStart(){
   function chips(list, cls){
     var w=document.createElement('div'); w.className='bm-kind'+(cls?' '+cls:'');
     w.setAttribute('aria-label','What is inside: '+list.map(function(k){ return WORD[k]; }).join(' and '));
-    if(cls) w.innerHTML='<span class="bm-kh">What is inside</span>';
     list.forEach(function(k){ var c=document.createElement('span'); c.className='bm-k '+k; c.innerHTML=IC[k]+WORD[k]; w.appendChild(c); });
     return w;
   }
@@ -9319,7 +9318,7 @@ function bmTrigStart(){
   var left=rows.slice();
   function rest(){ var r=left.shift(); if(r) fillIn(r).then(function(){ idle(rest); }); }
 
-  var BD='pricing-files/js/breakdowns.449beca4a0.js', bdP=null, ready=false;
+  var BD='pricing-files/js/breakdowns.db6191ed3d.js', bdP=null, ready=false;
   function bd(){ return bdP||(bdP=new Promise(function(ok,no){ var s=document.createElement('script'); s.src=BD; s.onload=function(){ ready=true; ok(); }; s.onerror=function(){ bdP=null; no(); }; document.head.appendChild(s); })); }
   var od=window.openDrawer;
   if(typeof od==='function') window.openDrawer=function(key){

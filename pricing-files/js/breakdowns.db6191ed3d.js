@@ -1378,7 +1378,7 @@ Object.assign(breakdowns,{
   },
   logo_identity_starter_mark: {
     title: '🔓 Identity Starter · Mark: Full Breakdown',
-    sub: 'RM590 · 7-day delivery · Money-back guaranteed',
+    sub: 'RM590 · 3-day delivery · Money-back guaranteed',
     cta: '💳 Pay now: RM590',
     cta_style: 'background:#15803D;color:#fff',
     content: `
@@ -1395,11 +1395,11 @@ Object.assign(breakdowns,{
       <div class="ds-item"><div class="di">📏</div><div><strong>One page logo sheet</strong>: spacing, smallest size, and the do and do not of using your logo.</div></div>
       <div class="ds-item"><div class="di">📁</div><div><strong>All file formats</strong>: PNG, SVG and PDF, ready for print and screen.</div></div>
 
-      <div class="drawer-section">📅 Project timeline (about 7 days)</div>
+      <div class="drawer-section">📅 Project timeline (3 days)</div>
       <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📋 Day 1: Questionnaire and brief</div><div class="milestone-desc">You fill in the questionnaire: who you are, who you serve and what you like.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 4: 3 logo concepts</div><div class="milestone-desc">Three concepts, each shown with the reason behind it.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 4 to 6: 2 amendment rounds, colours and type</div><div class="milestone-desc">We refine the one you choose and set its colours and typeface.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 7: Logo sheet and files</div><div class="milestone-desc">The one page logo sheet and every file handed over.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 1 to 2: 3 logo concepts</div><div class="milestone-desc">Three concepts, each shown with the reason behind it.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 2 to 3: 2 amendment rounds, colours and type</div><div class="milestone-desc">We refine the one you choose and set its colours and typeface.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 3: Logo sheet and files</div><div class="milestone-desc">The one page logo sheet and every file handed over.</div></div></div>
 
       <div class="drawer-section">🤝 What to expect as a client</div>
       <div class="expect-item"><div class="ei">🧭</div><div>No strategy work is in this package: the logo is drawn from your brief. For the thinking first, Strategy Starter begins at RM490, and Brand Starter · Mark gives you both for RM990.</div></div>
@@ -1411,7 +1411,7 @@ Object.assign(breakdowns,{
   },
   logo_identity_starter_system: {
     title: '🔓 Identity Starter · System: Full Breakdown',
-    sub: 'RM1,190 · 10-day delivery · Money-back guaranteed',
+    sub: 'RM1,190 · 1-week delivery · Money-back guaranteed',
     cta: '💳 Pay now: RM1,190',
     cta_style: 'background:#1E2AC0;color:#fff',
     content: `
@@ -1428,11 +1428,11 @@ Object.assign(breakdowns,{
       <div class="ds-item"><div class="di">📱</div><div><strong>Social profile kit</strong>: profile and cover images sized for your main platforms.</div></div>
       <div class="ds-item"><div class="di">📁</div><div><strong>All formats + master files</strong>: PNG, SVG and PDF plus the editable source files. You own them.</div></div>
 
-      <div class="drawer-section">📅 Project timeline (about 10 days)</div>
+      <div class="drawer-section">📅 Project timeline (1 week)</div>
       <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📋 Day 1: Questionnaire and brief</div><div class="milestone-desc">You fill in the questionnaire: who you are, who you serve and what you like.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 5: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 6 to 8: 2 amendment rounds</div><div class="milestone-desc">We refine the logo, colours and type with your feedback.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 9 to 10: Social kit and files</div><div class="milestone-desc">The logo sheet, the social profile kit and every file, master files included.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 4: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 5 to 6: 2 amendment rounds</div><div class="milestone-desc">We refine the logo, colours and type with your feedback.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 7: Social kit and files</div><div class="milestone-desc">The logo sheet, the social profile kit and every file, master files included.</div></div></div>
 
       <div class="drawer-section">🤝 What to expect as a client</div>
       <div class="expect-item"><div class="ei">🧭</div><div>No strategy work is in this package: the look is drawn from your brief. Brand Starter · Identity adds the strategy, RM1,900 for both.</div></div>
@@ -1444,7 +1444,7 @@ Object.assign(breakdowns,{
   },
   logo_identity_starter_kit: {
     title: '🔓 Identity Starter · Kit: Full Breakdown',
-    sub: 'RM1,790 · 14-day delivery · Money-back guaranteed',
+    sub: 'RM1,790 · 1.5-week delivery · Money-back guaranteed',
     cta: '💳 Pay now: RM1,790',
     cta_style: 'background:#B45309;color:#fff',
     content: `
@@ -1461,11 +1461,11 @@ Object.assign(breakdowns,{
       <div class="ds-item"><div class="di">📣</div><div><strong>3 social post templates</strong>: posts in your new look that you can fill in and publish yourself.</div></div>
       <div class="ds-item"><div class="di">📁</div><div><strong>All formats + master files</strong>: PNG, SVG and PDF plus the editable source files. You own them.</div></div>
 
-      <div class="drawer-section">📅 Project timeline (about 14 days)</div>
+      <div class="drawer-section">📅 Project timeline (1.5 weeks)</div>
       <div class="milestone"><div class="milestone-num mn-blue">1</div><div><div class="milestone-title">📋 Day 1: Questionnaire and brief</div><div class="milestone-desc">You fill in the questionnaire: who you are, who you serve and what you like.</div><div class="milestone-time">⏱ Clock starts from your questionnaire</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 5: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 6 to 9: 2 amendment rounds, logo approved</div><div class="milestone-desc">We refine with your feedback. You approve the logo before the guide and the stationery are made.</div></div></div>
-      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 10 to 14: Guide, stationery, templates and files</div><div class="milestone-desc">The 8 page starter guide, business card, email signature, 3 post templates, the social kit and every file.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-amber">2</div><div><div class="milestone-title">🎨 Day 2 to 4: Logo, icon, colours and type</div><div class="milestone-desc">Four logo concepts, then the icon version, the palette and the 2 typefaces for the one you choose.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-blue">3</div><div><div class="milestone-title">✏️ Day 5 to 7: 2 amendment rounds, logo approved</div><div class="milestone-desc">We refine with your feedback. You approve the logo before the guide and the stationery are made.</div></div></div>
+      <div class="milestone"><div class="milestone-num mn-green">4</div><div><div class="milestone-title">🚀 Day 8 to 10: Guide, stationery, templates and files</div><div class="milestone-desc">The 8 page starter guide, business card, email signature, 3 post templates, the social kit and every file.</div></div></div>
 
       <div class="drawer-section">🤝 What to expect as a client</div>
       <div class="expect-item"><div class="ei">🧭</div><div>No strategy work is in this package: the guide covers how your brand looks, not what it says. Brand Starter · Launch adds the strategy and key messages, RM2,900 for both.</div></div>
@@ -2703,7 +2703,7 @@ Object.assign(breakdowns,{
 
   app_custom: {
     title: '📱 App Custom: Full Breakdown',
-    sub: 'From RM60,000 (was RM120,000, 50% off) · 6+ weeks · milestone-based',
+    sub: 'From RM60,000 (was RM120,000, 50% off) · from 5 weeks · milestone-based',
     cta: '📞 Book a scoping call',
     cta_style: 'background:var(--navy);color:#fff',
     content: `
