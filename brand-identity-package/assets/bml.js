@@ -523,11 +523,16 @@
   var film = $('[data-film]');
   var saver = w.navigator.connection && w.navigator.connection.saveData;
   if (film && w.fetch && !saver && !(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
-    fetch(film.getAttribute('data-film')).then(function (r) { return r.ok ? r.blob() : null; }).then(function (blob) {
-      if (!blob) return;
-      film.src = URL.createObjectURL(blob);
-      var p = film.play(); if (p && p.catch) p.catch(function () {});
-    }).catch(function () {});
+    // 18 Dec 2026: the film waits for the page to finish loading (the poster shows until then), so text, fonts and pictures come first
+    var getFilm = function () {
+      fetch(film.getAttribute('data-film')).then(function (r) { return r.ok ? r.blob() : null; }).then(function (blob) {
+        if (!blob) return;
+        film.src = URL.createObjectURL(blob);
+        var p = film.play(); if (p && p.catch) p.catch(function () {});
+      }).catch(function () {});
+    };
+    var idle = function () { (w.requestIdleCallback || setTimeout)(getFilm, { timeout: 1500 }); };
+    if (d.readyState === 'complete') idle(); else w.addEventListener('load', idle, { once: true });
   }
 
   // promise cards: hover turns them on a desktop, a tap or the keyboard turns them everywhere

@@ -628,10 +628,14 @@ document.querySelectorAll('.nav-dd.bmx-navdd').forEach(function (dd) {
 document.addEventListener('click', function (e) {
   var trg = e.target.closest('.nav-dd-trigger'); if (!trg) return;
   if (e.target.closest('.cv')) return;
-  var dd = trg.closest('.nav-dd'); var all = dd && dd.querySelector('.bmdd-all[data-page]'); if (!all) return;
+  var dd = trg.closest('.nav-dd'); var all = dd && dd.querySelector('.bmdd-all[data-page]');
+  var href = trg.getAttribute('data-href');   /* 18 Dec 2026: the portal menus have no .bmdd-all; Work and Services carry data-href */
+  if (!all && !href) return;
   e.preventDefault(); e.stopPropagation();
   dd.classList.remove('open'); trg.setAttribute('aria-expanded', 'false');
-  all.click();
+  if (all) { all.click(); return; }
+  var a = document.createElement('a'); a.href = href;   /* resolved against <base>, so services/*.html work too */
+  if (e.metaKey || e.ctrlKey) window.open(a.href, '_blank'); else location.href = a.href;
 }, true);
 
 /* ---- the leadership rail: drag to scroll, like the old one ---- */

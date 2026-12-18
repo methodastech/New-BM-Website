@@ -37,6 +37,11 @@
     });
     suits.forEach(function (s) { var mine = pts.filter(function (p) { return p.suit === s; }); s.mid = mine.length ? mine[Math.floor(mine.length / 2)] : null; });
   })();
+  /* 18 Dec 2026, light load: the first LIVE stars drift and twinkle; the rest, the nebula, the orbit band and the
+     core's glow are painted once per size onto an offscreen layer (bg) and copied in each frame. The card halos are
+     one small sprite per suit, the edge mask's gradient is made once per size, and the loop runs at 30 fps with the
+     bitmap capped at 1.5x and about 2.4 megapixels. */
+  var LIVE = 60, bg = null, maskG = null, FRAME = 1000 / 30, lastDraw = 0;
   var stars = [], dust = [], i;
   for (i = 0; i < 260; i++) stars.push({ x: Math.random(), y: Math.random(), s: Math.random() * 1.3 + 0.3, a: Math.random() * 0.55 + 0.1, l: i % 3 });
   for (i = 0; i < 9; i++) dust.push({ x: 0.2 + Math.random() * 0.6, y: 0.25 + Math.random() * 0.5, r: 0.18 + Math.random() * 0.22, hue: i % 3, a: 0.05 + Math.random() * 0.05 });
@@ -46,11 +51,42 @@
   function size() {
     W = Math.max(1, stage.clientWidth); H = Math.max(1, stage.clientHeight);
     var r = cv.getBoundingClientRect(), zoom = r.width > 0 && cv.clientWidth > 0 ? r.width / cv.clientWidth : 1;
-    SC = Math.min(2.5, Math.max(0.5, (window.devicePixelRatio || 1) * zoom));
+    SC = Math.min(1.5, Math.max(0.5, (window.devicePixelRatio || 1) * zoom));
+    if (W * H * SC * SC > 2.4e6) SC = Math.max(0.5, Math.sqrt(2.4e6 / (W * H)));
     var bw = Math.round(W * SC), bh = Math.round(H * SC);
     if (cv.width !== bw) cv.width = bw; if (cv.height !== bh) cv.height = bh;
     var wide = W > 900; R = wide ? Math.min(W * 0.225, H * 0.5) : Math.min(W * 0.46, H * 0.9); CX = wide ? W * 0.71 : W / 2; CY = wide ? H * 0.44 : H * 0.5;
+    buildBg();
   }
+  /* the still layer: nebula, the resting stars, the orbit band and the core's light, painted once per size */
+  function buildBg() {
+    bg = bg || document.createElement('canvas');
+    bg.width = cv.width; bg.height = cv.height;
+    var b = bg.getContext('2d');
+    b.setTransform(SC, 0, 0, SC, 0, 0); b.clearRect(0, 0, W, H);
+    dust.forEach(function (c) {
+      var g = b.createRadialGradient(c.x * W, c.y * H, 0, c.x * W, c.y * H, c.r * W);
+      var col = c.hue === 0 ? '37,54,245' : c.hue === 1 ? '120,80,220' : '190,70,140';
+      g.addColorStop(0, 'rgba(' + col + ',' + c.a + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
+      b.fillStyle = g; b.fillRect(0, 0, W, H);
+    });
+    for (var k = LIVE; k < stars.length; k++) { var st = stars[k]; b.fillStyle = 'rgba(200,210,255,' + (st.a * 0.8) + ')'; b.fillRect(st.x * W, st.y * H, st.s, st.s); }
+    var band = b.createRadialGradient(CX, CY, R * 0.05, CX, CY, R * 1.05);
+    band.addColorStop(0, 'rgba(70,90,255,.16)'); band.addColorStop(0.5, 'rgba(60,80,230,.06)'); band.addColorStop(1, 'rgba(60,80,230,0)');
+    b.save(); b.translate(CX, CY); b.scale(1, Math.sin(TILT)); b.translate(-CX, -CY); b.fillStyle = band; b.fillRect(0, 0, W, H); b.restore();
+    var g2 = b.createRadialGradient(CX, CY, 0, CX, CY, R * 0.30);
+    g2.addColorStop(0, 'rgba(160,175,255,.75)'); g2.addColorStop(0.25, 'rgba(37,54,245,.32)'); g2.addColorStop(1, 'rgba(37,54,245,0)');
+    b.fillStyle = g2; b.fillRect(0, 0, W, H);
+    maskG = ctx.createRadialGradient(CX, CY, R * 0.55, CX, CY, Math.max(W, H) * 0.6);
+    maskG.addColorStop(0, 'rgba(0,0,0,1)'); maskG.addColorStop(0.75, 'rgba(0,0,0,.55)'); maskG.addColorStop(1, 'rgba(0,0,0,0)');
+  }
+  /* one soft halo per suit, drawn with globalAlpha = how lit the card is */
+  suits.forEach(function (s) {
+    var h = document.createElement('canvas'); h.width = h.height = 64;
+    var hc = h.getContext('2d'), g = hc.createRadialGradient(32, 32, 0, 32, 32, 32);
+    g.addColorStop(0, 'rgba(' + s.rgb[0] + ',' + s.rgb[1] + ',' + s.rgb[2] + ',0.28)'); g.addColorStop(1, 'rgba(' + s.rgb[0] + ',' + s.rgb[1] + ',' + s.rgb[2] + ',0)');
+    hc.fillStyle = g; hc.fillRect(0, 0, 64, 64); s.halo = h;
+  });
   function rgba(c, a) { return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
   /* project a point on a ring: (angle, radius factor, height) -> screen, with depth */
   function project(a, rf, h, ring) {
@@ -75,40 +111,30 @@
   }
   beatBtns.forEach(function (x) { x.addEventListener('click', function () { setBeat(x.getAttribute('data-beat'), true); }); });
 
-  function updateLit(now, instant) {
+  function updateLit(now, instant, f) {
+    var ek = 1 - Math.pow(0.92, f || 1);
     var el = (now - t0) / 1000, n = pts.length;
     if (beat === 'zero') { var sweep = Math.min(1, el / 6); pts.forEach(function (p) { p.target = p.idx / n < sweep ? 1 : 0.16; }); }
     else if (beat === 'ahead') { var prog = Math.min(1, el / 7); pts.forEach(function (p) { p.target = p.idx / n <= prog ? 1 : 0.1; }); }
     else pts.forEach(function (p) { p.target = 1; });
-    pts.forEach(function (p) { p.lit = instant ? p.target : p.lit + (p.target - p.lit) * 0.08; });
+    pts.forEach(function (p) { p.lit = instant ? p.target : p.lit + (p.target - p.lit) * ek; });
   }
 
-  function drawScene(now) {
+  function drawScene(now, f) {
     var el = (now - t0) / 1000, t = now / 1000;
-    flexK += (flexTarget - flexK) * 0.03; spin += dragV; dragV *= 0.92; hx += (hxT - hx) * 0.05; hy += (hyT - hy) * 0.05;
+    f = f || 1;   /* frames of 60 fps this step stands for, so easing and drag keep their speed at 30 fps */
+    flexK += (flexTarget - flexK) * (1 - Math.pow(0.97, f)); spin += dragV * f; dragV *= Math.pow(0.92, f);
+    var eh = 1 - Math.pow(0.95, f); hx += (hxT - hx) * eh; hy += (hyT - hy) * eh;
     RINGS[1].tilt = flexK * 0.22; RINGS[2].tilt = -flexK * 0.16; RINGS[3].tilt = flexK * 0.1;
-    ctx.setTransform(SC, 0, 0, SC, 0, 0); ctx.clearRect(0, 0, W, H);
-    /* nebula: a few soft clouds, blue, violet and rose, very low, so the black stays black */
-    dust.forEach(function (c, i) {
-      var dx = Math.sin(t * 0.05 + i) * 0.012, g = ctx.createRadialGradient((c.x + dx) * W, c.y * H, 0, (c.x + dx) * W, c.y * H, c.r * W);
-      var col = c.hue === 0 ? '37,54,245' : c.hue === 1 ? '120,80,220' : '190,70,140';
-      g.addColorStop(0, 'rgba(' + col + ',' + c.a + ')'); g.addColorStop(1, 'rgba(' + col + ',0)');
-      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    });
-    /* stars, three depths with a slow parallax drift */
-    stars.forEach(function (s) { var px = (s.x * W + t * (2 + s.l * 2)) % W, tw = 0.75 + 0.25 * Math.sin(t * 1.3 + s.x * 40); ctx.fillStyle = 'rgba(200,210,255,' + (s.a * tw) + ')'; ctx.fillRect(px, s.y * H, s.s, s.s); });
-    /* the orbit plane: a faint band of light along the middle ring */
-    var band = ctx.createRadialGradient(CX, CY, R * 0.05, CX, CY, R * 1.05);
-    band.addColorStop(0, 'rgba(70,90,255,.16)'); band.addColorStop(0.5, 'rgba(60,80,230,.06)'); band.addColorStop(1, 'rgba(60,80,230,0)');
-    ctx.save(); ctx.translate(CX, CY); ctx.scale(1, Math.sin(TILT + hy * 0.18)); ctx.translate(-CX, -CY); ctx.fillStyle = band; ctx.fillRect(0, 0, W, H); ctx.restore();
-    /* the core's light */
-    var g = ctx.createRadialGradient(CX, CY, 0, CX, CY, R * 0.30);
-    g.addColorStop(0, 'rgba(160,175,255,.75)'); g.addColorStop(0.25, 'rgba(37,54,245,.32)'); g.addColorStop(1, 'rgba(37,54,245,0)');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, cv.width, cv.height);
+    if (bg) ctx.drawImage(bg, 0, 0);
+    ctx.setTransform(SC, 0, 0, SC, 0, 0);
+    /* the drifting stars, three depths with a slow parallax */
+    for (var si = 0; si < LIVE; si++) { var s = stars[si], px = (s.x * W + t * (2 + s.l * 2)) % W, tw = 0.75 + 0.25 * Math.sin(t * 1.3 + s.x * 40); ctx.fillStyle = 'rgba(200,210,255,' + (s.a * tw) + ')'; ctx.fillRect(px, s.y * H, s.s, s.s); }
     /* orbits, far half first so the near half can pass in front of the core */
     var order = [];
     Object.keys(RINGS).forEach(function (k) {
-      var ring = RINGS[k], seg = 160, far = [], near = [];
+      var ring = RINGS[k], seg = 96, far = [], near = [];
       for (var i = 0; i <= seg; i++) { var a = (i / seg) * Math.PI * 2, q = project(a, ring.r * (1 + flexK * (k === '1' ? 0.1 : k === '3' ? -0.04 : 0.05)), 0, ring); (q.z > 0 ? far : near).push(q); }
       ring._far = far; ring._near = near;
     });
@@ -131,7 +157,7 @@
         nearDrawn = true;
       }
       var sz = (1.1 + p.sc * 1.9) * (0.7 + p.lit * 0.5), alpha = (0.18 + p.lit * 0.7) * (0.55 + p.sc * 0.45), c = p.suit.rgb;
-      if (p.lit > 0.4) { var hg = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, sz * 4); hg.addColorStop(0, rgba(c, 0.28 * p.lit)); hg.addColorStop(1, rgba(c, 0)); ctx.fillStyle = hg; ctx.beginPath(); ctx.arc(p.x, p.y, sz * 4, 0, Math.PI * 2); ctx.fill(); }
+      if (p.lit > 0.4) { var hr = sz * 4; ctx.globalAlpha = Math.min(1, p.lit); ctx.drawImage(p.suit.halo, p.x - hr, p.y - hr, hr * 2, hr * 2); ctx.globalAlpha = 1; }
       ctx.fillStyle = rgba(c, alpha); ctx.beginPath(); ctx.arc(p.x, p.y, sz, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,' + (0.35 * p.lit * p.sc) + ')'; ctx.beginPath(); ctx.arc(p.x, p.y, sz * 0.4, 0, Math.PI * 2); ctx.fill();
       if (p === hover) { ctx.strokeStyle = 'rgba(255,255,255,.9)'; ctx.lineWidth = 1; ctx.beginPath(); ctx.arc(p.x, p.y, sz + 5, 0, Math.PI * 2); ctx.stroke(); }
@@ -151,13 +177,11 @@
     ctx.textAlign = 'center'; ctx.font = '400 15px Fraunces, Georgia, serif'; ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fillText('Your brand', CX, CY + 30);
   }
   /* the edge mask: the galaxy fades into the section, no rectangle */
-  function draw(now) {
-    drawScene(now);
+  function draw(now, f) {
+    drawScene(now, f);
     ctx.setTransform(SC, 0, 0, SC, 0, 0);
     ctx.globalCompositeOperation = 'destination-in';
-    var m = ctx.createRadialGradient(CX, CY, R * 0.55, CX, CY, Math.max(W, H) * 0.6);
-    m.addColorStop(0, 'rgba(0,0,0,1)'); m.addColorStop(0.75, 'rgba(0,0,0,.55)'); m.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = m; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = maskG; ctx.fillRect(0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
   }
   /* reduced motion: one still frame, fully lit for the current beat, redrawn on resize and beat change */
@@ -166,10 +190,13 @@
   var live = false, raf = null;
   function frame(now) {
     if (!live) return;
+    raf = requestAnimationFrame(frame);
+    if (lastDraw && now - lastDraw < FRAME - 3) return;      /* 30 fps */
+    var f = lastDraw ? Math.min(4, (now - lastDraw) / (1000 / 60)) : 1; lastDraw = now;
     if (auto && now - lastAuto > 8000) { lastAuto = now; setBeat(beat === 'zero' ? 'ahead' : beat === 'ahead' ? 'flex' : 'zero', false); }
-    updateLit(now); draw(now); raf = requestAnimationFrame(frame);
+    updateLit(now, false, f); draw(now, f);
   }
-  function start() { if (live || reduce) return; size(); live = true; lastAuto = performance.now(); t0 = performance.now(); raf = requestAnimationFrame(frame); }
+  function start() { if (live || reduce) return; size(); live = true; lastDraw = 0; lastAuto = performance.now(); t0 = performance.now(); raf = requestAnimationFrame(frame); }
   function stop() { live = false; if (raf) cancelAnimationFrame(raf); }
   function resized() { size(); if (reduce || !live) paintStill(); }
   size();
