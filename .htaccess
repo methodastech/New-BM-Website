@@ -46,6 +46,10 @@ RedirectMatch 404 /\.git
 # for "/" internally does not trigger a redirect loop.
 <IfModule mod_rewrite.c>
   RewriteEngine On
+  # www.brandmethod.co goes to brandmethod.co, keeping the rest of the address (25 Dec 2026).
+  # Always https: the main address is served on https, so this saves a second hop.
+  RewriteCond %{HTTP_HOST} ^www\.brandmethod\.co$ [NC]
+  RewriteRule ^(.*)$ https://brandmethod.co/$1 [R=301,L]
   RewriteCond %{THE_REQUEST} \s/index\.html[\s?] [NC]
   RewriteRule ^index\.html$ / [R=301,L]
 </IfModule>
@@ -62,6 +66,6 @@ RedirectMatch 301 ^/outreach/demos(/.*)?$ /portfolio.html
 RedirectMatch 301 ^/nobodywantsawebsite/demos/avisenna-bioscan\.html$ /website/avisenna/
 RedirectMatch 301 ^/nobodywantsawebsite/demos/tenthpin\.html$ /website/tenthpin/
 
-# --- Kriss AI demo (3 Dec 2026): its 3D tour shows each room as /website/kriss/home/<room> in the address bar ---
-# Those are not real files, so a refresh mid-tour would otherwise land on the Brand Method homepage; start the tour again instead.
-RedirectMatch 302 ^/website/kriss/home(/.*)?$ /website/kriss/
+# --- demos taken down (25 Dec 2026): Anime.js, Cipher Digital, Edolus and Kriss AI ---
+# Their folders and portfolio tiles are gone; anyone with an old link lands on the Tech portfolio page.
+RedirectMatch 301 ^/website/(animejs|cipher-digital|edolus|kriss)(/.*)?$ /portfolio.html

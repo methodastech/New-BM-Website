@@ -1285,30 +1285,127 @@ document.addEventListener('click', function (e) {
    Chapters turn every 6.5 s while the section is in view (no hold on hover: the section fills the screen, so the
    cursor is nearly always on it and it never moved; 28 Oct 2026); the dots, the arrows and the
    arrow keys pick a chapter. The rail's blue fill runs to the lit dot and the beam behind follows along. */
+/* 24 Dec 2026: the About timeline, from the portal (bmx-live.js): the line runs first dot to last, fills on toward the next year, earlier years stay lit, the big year counts up */
 (function () {
-  var tl = document.getElementById('history'); if (!tl || !tl.classList.contains('bmx-tl')) return;
-  var chs = [].slice.call(tl.querySelectorAll('.bmx-tl-ch')), dots = [].slice.call(tl.querySelectorAll('.bmx-tl-dot')), fill = tl.querySelector('.bmx-tl-fill'), count = tl.querySelector('.bmx-tl-count b'), cur = 0, timer = null;
-  if (!chs.length) return;
-  function show(i) {
-    cur = (i + chs.length) % chs.length;
-    chs.forEach(function (c, k) { c.classList.toggle('on', k === cur); });
-    dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); d.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
-    var track = tl.querySelector('.bmx-tl-track'), dot = dots[cur], line = tl.querySelector('.bmx-tl-line');
-    if (track && dot) {
-      // offsets, not screen rects: on phones the rail scrolls sideways, and the line and fill run its full length
-      if (line) line.style.width = track.scrollWidth + 'px';
-      if (fill) fill.style.width = Math.max(0, dot.offsetLeft + dot.offsetWidth / 2) + 'px';
-      if (track.scrollWidth > track.clientWidth) track.scrollTo({ left: dot.offsetLeft - (track.clientWidth - dot.offsetWidth) / 2, behavior: 'smooth' });
+  var tl = document.getElementById('history');
+  if (tl && tl.classList.contains('bmx-tl')) {
+    var chs = [].slice.call(tl.querySelectorAll('.bmx-tl-ch')), dots = [].slice.call(tl.querySelectorAll('.bmx-tl-dot')), fill = tl.querySelector('.bmx-tl-fill'), track = tl.querySelector('.bmx-tl-track'), count = tl.querySelector('.bmx-tl-count b');
+    var cur = 0, timer = null, DUR = 7000, playing = false, run = null, roll = null, rollEnd = null;
+    var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var years = chs.map(function (c) { var n = c.querySelector('.bmx-tl-num'); var y = n ? parseInt(n.textContent, 10) : NaN; return y > 1900 ? y : NaN; });
+    /* 23 Dec 2026: the line starts at the first dot and ends at the last one */
+    function mid(i) { return dots[i].offsetLeft + dots[i].offsetWidth / 2; }
+    function total() { return Math.max(1, mid(dots.length - 1) - mid(0)); }
+    function at(i) { return Math.max(0, mid(i) - mid(0)) / total(); }
+    function rollYear(a, b) {
+      chs.forEach(function (c, k) { var n = c.querySelector('.bmx-tl-num'); if (n && k !== b && !isNaN(years[k])) n.textContent = years[k]; });
+      var el = chs[b].querySelector('.bmx-tl-num'); if (!el || isNaN(years[b])) return;
+      cancelAnimationFrame(roll); clearTimeout(rollEnd);
+      /* 25 Dec 2026: the year changes straight to the new one; no number counts up on About */
+      if (true || still || a === b || isNaN(years[a])) { el.textContent = years[b]; return; }
+      var t0 = performance.now(), from = years[a], to = years[b];
+      (function step(now) { var u = Math.min(1, (now - t0) / 900), e = 1 - Math.pow(1 - u, 3); el.textContent = Math.round(from + (to - from) * e); if (u < 1) roll = requestAnimationFrame(step); })(t0);
+      rollEnd = setTimeout(function () { cancelAnimationFrame(roll); el.textContent = to; }, 1100);
     }
-    if (count) count.textContent = cur + 1;
-    tl.style.setProperty('--bx', (62 + cur * 6) + '%');
+    function clock() {
+      if (!fill || !track) return;
+      fill.style.left = mid(0) + 'px'; fill.style.width = total() + 'px'; var ln = tl.querySelector('.bmx-tl-line'); if (ln) { ln.style.left = mid(0) + 'px'; ln.style.right = 'auto'; ln.style.width = total() + 'px'; }
+      fill.style.transition = 'transform .6s cubic-bezier(.2,.7,.2,1)'; fill.style.transform = 'scaleX(' + at(cur).toFixed(4) + ')';
+      clearTimeout(run);
+      if (playing && !still) run = setTimeout(function () { fill.style.transition = 'transform ' + (DUR - 700) + 'ms linear'; fill.style.transform = 'scaleX(' + (cur < dots.length - 1 ? at(cur + 1) : 1).toFixed(4) + ')'; }, 660);
+    }
+    function show(i) {
+      var prev = cur; cur = (i + chs.length) % chs.length;
+      chs.forEach(function (c, k) { c.classList.toggle('on', k === cur); });
+      dots.forEach(function (d, k) { d.classList.toggle('on', k === cur); d.classList.toggle('done', k < cur); d.setAttribute('aria-selected', k === cur ? 'true' : 'false'); });
+      if (count) count.textContent = cur + 1;
+      tl.style.setProperty('--bx', (62 + cur * 6) + '%');
+      rollYear(prev, cur);
+      if (track && track.scrollWidth > track.clientWidth + 4) { var d = dots[cur]; track.scrollTo({ left: Math.max(0, d.offsetLeft - track.clientWidth / 2 + d.offsetWidth / 2), behavior: still ? 'auto' : 'smooth' }); }
+      clock();
+    }
+    /* cut numeral drift: the big number slides 12 percent of its width across the section's reading */
+    var drifting = false;
+    function drift() { drifting = false; var r = tl.getBoundingClientRect(), vh = innerHeight, p = Math.min(1, Math.max(0, (vh - r.top) / (vh + r.height))); tl.style.setProperty('--drift', ((p - 0.5) * -0.12 * Math.min(innerWidth, 1400) * 0.28).toFixed(1) + 'px'); }
+    addEventListener('scroll', function () { if (!drifting) { drifting = true; requestAnimationFrame(drift); } }, { passive: true }); drift();
+    function arm() { clearInterval(timer); if (playing && !still) timer = setInterval(function () { show(cur + 1); }, DUR); }
+    dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-i')); arm(); }); });
+    var pv = tl.querySelector('.bmx-tl-prev'), nx = tl.querySelector('.bmx-tl-next');
+    if (pv) pv.addEventListener('click', function () { show(cur - 1); arm(); });
+    if (nx) nx.addEventListener('click', function () { show(cur + 1); arm(); });
+    tl.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { show(cur + 1); arm(); } if (e.key === 'ArrowLeft') { show(cur - 1); arm(); } });
+    if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { es.forEach(function (e) { playing = e.isIntersecting; if (playing) { show(cur); arm(); } else { clearInterval(timer); clearTimeout(run); } }); }, { threshold: 0.25 }).observe(tl); } else { playing = true; show(0); arm(); }
+    addEventListener('resize', function () { show(cur); });
   }
-  function arm() { clearInterval(timer); timer = setInterval(function () { show(cur + 1); }, 6500); }
-  dots.forEach(function (d) { d.addEventListener('click', function () { show(+d.getAttribute('data-i')); arm(); }); });
-  var prev = tl.querySelector('.bmx-tl-prev'), next = tl.querySelector('.bmx-tl-next');
-  if (prev) prev.addEventListener('click', function () { show(cur - 1); arm(); });
-  if (next) next.addEventListener('click', function () { show(cur + 1); arm(); });
-  tl.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { show(cur + 1); arm(); } if (e.key === 'ArrowLeft') { show(cur - 1); arm(); } });
-  if ('IntersectionObserver' in window) { new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { show(cur); arm(); } else clearInterval(timer); }); }, { threshold: 0.25 }).observe(tl); } else { show(0); arm(); }
-  addEventListener('resize', function () { show(cur); });
+})();
+/* 24 Dec 2026: the Services menu picture follows the row under the pointer or the keyboard, 1 film at a time (as in the portal) */
+function bmSvcMenu(root){
+  var card=root.querySelector('.bm24-svc .sv22-mc'); if(!card||card._bm) return; card._bm=1;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var all=function(el,q){ return [].slice.call(el.querySelectorAll(q)); };
+  var dd=card.closest('.nav-dd')||card.parentNode, rows=all(card.parentNode,'.bmdd-row[data-go]'), ps=all(card,'.p'), ready=false, vid=null, wait=0;
+  function load(){ if(ready) return; ready=true; all(card,'img[data-src]').forEach(function(i){ i.src=i.getAttribute('data-src'); i.removeAttribute('data-src'); }); }
+  function show(id){
+    var row=rows.filter(function(r){ return r.getAttribute('data-go')===id; })[0]; if(!row) return;
+    ps.forEach(function(p){
+      var on=p.getAttribute('data-for')===id; p.classList.toggle('on',on);
+      if(!on||reduce) return;
+      var f=p.getAttribute('data-film'); if(vid&&vid.parentNode!==p){ vid.pause(); vid.parentNode.removeChild(vid); vid=null; }
+      if(f&&!vid){ vid=document.createElement('video'); vid.muted=vid.loop=vid.playsInline=true; vid.setAttribute('aria-hidden','true'); vid.style.opacity=0; vid.src=f;
+        vid.addEventListener('playing',function(){ this.style.opacity=1; }); p.insertBefore(vid,p.querySelector('.t')); }
+      if(vid){ var q=vid.play(); if(q&&q.catch) q.catch(function(){}); }
+    });
+    rows.forEach(function(r){ r.classList.toggle('cur',r===row); });
+    card.setAttribute('href',row.getAttribute('href'));
+  }
+  dd.addEventListener('pointerenter',function(){ load(); show('pricing'); rows.forEach(function(r){ r.classList.remove('cur'); }); });
+  dd.addEventListener('focusin',load);
+  dd.addEventListener('pointerleave',function(){ clearTimeout(wait); if(vid) vid.pause(); });
+  rows.forEach(function(r){ function go(){ clearTimeout(wait); wait=setTimeout(function(){ show(r.getAttribute('data-go')); },60); } r.addEventListener('pointerenter',go); r.addEventListener('focus',go); });
+  card.addEventListener('pointerenter',function(){ clearTimeout(wait); });
+}
+(function(){ function go(){ bmSvcMenu(document); } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();
+
+/* 24 Dec 2026: the Services menu icons move as in the portal (i22). Each runs its movement when the menu first opens,
+   and again while the pointer rests on its row. Nothing moves for reduced motion. */
+function bmI22(root){
+  if(!root||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  var RUN=1700,REST=900;
+  function play(s){if(s.classList.contains('go'))return;s.classList.add('go');setTimeout(function(){s.classList.remove('go');},RUN);}
+  function all(r){return [].slice.call(r.querySelectorAll('svg[data-i22]'));}
+  all(root).forEach(function(s){
+    if(s.__i22)return;s.__i22=1;var h=s.closest('a,button,li')||s,over=false,t=0;
+    function loop(){if(!over||!s.isConnected)return;play(s);t=setTimeout(loop,RUN+REST);}
+    function on(){if(over)return;over=true;loop();}
+    function off(){over=false;clearTimeout(t);}
+    h.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')on();});h.addEventListener('pointerleave',off);
+    h.addEventListener('focus',on);h.addEventListener('blur',off);
+  });
+  [].forEach.call(root.querySelectorAll('.nav-dd'),function(d){var done=false;function open(){if(done)return;done=true;all(d).forEach(function(s,i){setTimeout(play,120+70*i,s);});}d.addEventListener('pointerenter',open);d.addEventListener('focusin',open);});
+}
+(function(){ function go(){ bmI22(document); } if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',go); else go(); })();
+
+/* 24 Dec 2026: About, How We Stand Out: dots under the phone slider (css/home.css). They show where you are and jump to a card */
+(function () {
+  function go() {
+    var row = document.querySelector('#pg-about .featg.c4'); if (!row || row._dots) return; row._dots = 1;
+    var cards = [].slice.call(row.querySelectorAll('.featc')); if (cards.length < 2) return;
+    var nav = document.createElement('div'); nav.className = 'featg-dots'; nav.setAttribute('aria-label', 'Choose a card');
+    var dots = cards.map(function (c, i) {
+      var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Card ' + (i + 1) + ' of ' + cards.length);
+      b.addEventListener('click', function () { row.scrollTo({ left: c.offsetLeft - 20, behavior: 'smooth' }); });
+      nav.appendChild(b); return b;
+    });
+    row.parentNode.insertBefore(nav, row.nextSibling);
+    var raf = 0;
+    function mark() {
+      raf = 0; var x = row.scrollLeft, best = 0, d = 1e9;
+      cards.forEach(function (c, i) { var k = Math.abs(c.offsetLeft - 20 - x); if (k < d) { d = k; best = i; } });
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 4) best = cards.length - 1;
+      dots.forEach(function (b, i) { b.classList.toggle('on', i === best); b.setAttribute('aria-current', i === best ? 'true' : 'false'); });
+    }
+    row.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(mark); }, { passive: true });
+    mark();
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go();
 })();

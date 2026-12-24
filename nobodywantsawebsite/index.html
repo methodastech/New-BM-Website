@@ -955,14 +955,11 @@
   <!-- End Google Tag Manager (noscript) -->
 <div class="fw-overlay open" id="sales-overlay">
   <canvas id="spField" class="sp-field" aria-hidden="true"></canvas>
-  <div class="sp-loader" id="spLoader" role="status" aria-label="Loading the experience">
-    <div class="sp-loader-quote" id="spLq"><span id="spLqT">&ldquo;Your brand is what other people say about you when you are not in the room.&rdquo;</span><span class="sp-loader-qby" id="spLqB">Jeff Bezos</span></div>
-    <svg class="sp-loader-ring" viewBox="0 0 50 50" aria-hidden="true"><circle class="sp-lr-track" cx="25" cy="25" r="20"/><circle class="sp-lr-arc" cx="25" cy="25" r="20"/></svg>
-  </div>
+  <!-- 25 Dec 2026: the opening loader (quotes and spinner, up to 6.5 s) is removed so the page can be read the moment it opens -->
   <script>
   (function(){
     var ld=document.getElementById('spLoader'),fill=document.getElementById('spLoaderFill'),num=document.getElementById('spLoaderNum');
-    if(!ld) return;
+    if(!ld){ document.documentElement.classList.add('sp-revealed'); return; }
     var p=0,target=14,done=false,iv;
     iv=setInterval(function(){ if(done)return; target=Math.min(92,target+1.2); p+=(target-p)*0.12; var v=Math.min(99,Math.round(p)); if(fill)fill.style.width=v+'%'; if(num)num.textContent=v+'%'; },50);
     function finish(){ if(done)return; done=true; clearInterval(iv); if(fill)fill.style.width='100%'; if(num)num.textContent='100%'; setTimeout(function(){ ld.classList.add('done'); document.documentElement.classList.add('sp-revealed'); setTimeout(function(){ if(ld&&ld.parentNode)ld.parentNode.removeChild(ld); },820); },260); }
@@ -5243,7 +5240,7 @@ window.bmSendLead=function(subject,fields){
     var bdx=0,bdy=0,btx=0,bty=0,bDrag=false,bGrab=false; /* brand-ball drag offset + grab state */
     var boom=0,bvx=0,bvy=0,bvelx=0,bvely=0,bLX=0,bLY=0,bLT=0,armT=-1,flash=0,shake=0,debris=[],quoteA=0; /* boom = explosion energy; armT = countdown start; flash = blinding flash; shake = screen shake; debris = blast sparks; quoteA = post-blast quote fade */
     var QUOTE='You never wanted the website. You wanted what it produces.'; /* shown as the wireframe detonates and the galaxy of outcomes re-forms */
-    var introFired=false, gAlpha=0; /* Dissolve intro: a faint website wireframe holds the hero, then detonates once ~0.9s after the loop starts and dissolves into the galaxy; gAlpha fades the galaxy in from 0 */
+    var introFired=true, gAlpha=1; /* 25 Dec 2026: no opening wireframe blast; the galaxy is there from the first frame */ /* Dissolve intro: a faint website wireframe holds the hero, then detonates once ~0.9s after the loop starts and dissolves into the galaxy; gAlpha fades the galaxy in from 0 */
     function pnow(){ return (window.performance&&performance.now)?performance.now():(bLT+16); }
     var dragging=false, lastX=0, spinVel=0, noisePat=null;
     var small=Math.min(window.innerWidth,window.innerHeight)<560;
