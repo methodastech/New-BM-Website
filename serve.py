@@ -12,6 +12,7 @@ matters for local testing.
 """
 import os
 import re
+import socket
 import sys
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
@@ -92,7 +93,23 @@ def main():
         ".mp4": "video/mp4",
         ".webp": "image/webp",
     })
-    with ThreadingHTTPServer(("", port), RangeRequestHandler) as httpd:
+    # Listen on IPv6 and IPv4 together. Windows tries ::1 first for
+    # "localhost"; an IPv4-only server made every request wait ~0.2 s.
+    class DualStackServer(ThreadingHTTPServer):
+        address_family = socket.AF_INET6
+
+        def server_bind(self):
+            try:
+                self.socket.setsockopt(socket.IPPROTO_IPV6, socket.IPV6_V6ONLY, 0)
+            except (AttributeError, OSError):
+                pass
+            super().server_bind()
+
+    try:
+        httpd = DualStackServer(("::", port), RangeRequestHandler)
+    except OSError:
+        httpd = ThreadingHTTPServer(("", port), RangeRequestHandler)
+    with httpd:
         print("Serving %s with Range support at http://localhost:%d/" % (os.getcwd(), port))
         try:
             httpd.serve_forever()
