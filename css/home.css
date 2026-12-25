@@ -2977,3 +2977,6 @@ html body #pg-about .bmx-tl-mc{display:none!important}
 @media(min-width:601px){#pg-about .featg-dots{display:none}}
 
 /* 25 Dec 2026: the nav button now reads 'Book a free 30-minute call'. Between 1025px and 1365px wide the nav was too tight and the button broke onto two lines, so there the links sit closer together and the button keeps to one line. */@media (min-width:1025px) and (max-width:1365px){#nav:not(#x) .nav-links{gap:clamp(12px,1.5vw,30px)!important}#nav:not(#x) .nav-links a{letter-spacing:.08em!important}#nav:not(#x) .nav-cta{white-space:nowrap!important;padding-left:14px!important;padding-right:14px!important;letter-spacing:.06em!important}}@media (min-width:1025px) and (max-width:1180px){#nav:not(#x) .nav-cta{font-size:10px!important;padding-left:11px!important;padding-right:11px!important}#nav:not(#x) .nav-links a{font-size:10px!important}}
+
+/* 25 Dec 2026: the Services panel sits flush under the menu bar, like the Work panel (was 18px lower) */
+#nav:not(#x) .nav-links .nav-dd-panel.bmdd-shell.bm24-svc{top:100%!important}

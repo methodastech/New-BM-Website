@@ -1,0 +1,48 @@
+/* Contact page sections ported 25 Dec 2026 from the portal (assets/site/site-1211.css): Our HQ location, Hi we are Brand Method (the ring of client work), the academy wall. */
+html body #pg-contact .contact-academy-section :is(h1,h2,h3) em{color:#8f9bff!important}
+html body .academy-form input[type=email]{appearance:none;-webkit-appearance:none;height:52px;padding:0 16px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:0;
+  background:rgba(255,255,255,.07)!important;color:#fff!important;font:400 15px/1 var(--font-body,Inter),sans-serif!important;min-width:0;flex:1 1 260px;box-sizing:border-box}
+html body .academy-form input[type=email]::placeholder{color:rgba(255,255,255,.6)}
+html body .academy-form input[type=email]:focus{outline:2px solid #8f9bff;outline-offset:2px}
+html body #pg-contact .academy-form{display:flex;align-items:stretch;gap:8px;width:100%}
+html body #pg-contact .academy-form input{flex:1 1 auto;min-width:0;width:auto!important;margin:0!important}
+html body #pg-contact .academy-form button{flex:none;margin:0!important}
+@media (max-width:600px){html body #pg-contact .academy-form{flex-direction:column;gap:10px}html body #pg-contact .academy-form input,html body #pg-contact .academy-form button{width:100%!important}}
+html body #pg-contact .c20-say{background:#fff;padding:clamp(72px,7.6vw,124px) 0 clamp(72px,8vw,132px);overflow:hidden;overflow:clip}
+html body #pg-contact .c20-hi{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,7vw,134px);line-height:1;letter-spacing:-.03em;color:#0f0f0f;margin:0;text-align:center}
+html body #pg-contact .c20-hi em,html body #pg-contact .c21-words em{font-style:italic;color:var(--accent);-webkit-text-fill-color:currentColor}
+html body #pg-contact .c21-ring{container-type:inline-size;position:relative;margin:clamp(6px,1vw,18px) 0 clamp(36px,3.8vw,66px);touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+html body #pg-contact .c21-ring:active{cursor:grabbing}
+html body #pg-contact .c21-view{--w:21cqw;--r:49cqw;--s:24cqw;position:relative;height:33cqw;perspective:78cqw;perspective-origin:50% 50%}
+html body #pg-contact .c21-run{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform:translateZ(var(--s));will-change:transform}
+html body #pg-contact .c21-run figure{position:absolute;margin:0;width:var(--w);left:calc(var(--w) * -.5);top:calc(var(--w) * -.625);transform:rotateY(var(--a)) translateZ(calc(var(--r) * -1));backface-visibility:hidden;-webkit-backface-visibility:hidden}
+html body #pg-contact .c21-run img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
+html body #pg-contact .c21-run figcaption{position:absolute;left:0;bottom:0;background:#fff;color:#0f0f0f;font-family:var(--font-body);font-weight:600;font-size:max(1.16cqw,14px);line-height:1;padding:.75em .9em .1em 0;white-space:nowrap}
+html body #pg-contact .c21-lead{font-family:var(--font-display);font-weight:350;font-size:clamp(25px,2.9vw,56px);line-height:1.26;letter-spacing:-.016em;color:#0f0f0f;text-align:center;max-width:25em;margin:0 auto;text-wrap:balance}
+html body #pg-contact .c21-three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4.4vw,84px);margin:clamp(36px,3.6vw,64px) 0 clamp(20px,2.4vw,44px)}
+html body #pg-contact .c21-three p{font-family:var(--font-display);font-weight:350;font-size:clamp(21px,1.66vw,32px);line-height:1.36;letter-spacing:-.01em;color:#0f0f0f;margin:0;max-width:none;text-wrap:pretty}
+html body #pg-contact .c20-live .w{color:#c9cdd9;transition:color .45s ease}
+html body #pg-contact .c20-live .w.on{color:inherit}
+html body #pg-contact .c20-live em .w.on{color:var(--accent)}
+html body #pg-contact .c20-acad{position:relative;overflow:hidden;overflow:clip;padding:0!important;display:grid;align-items:center;min-height:clamp(560px,50vw,800px)}
+html body #pg-contact .c20-acad .section-inner{position:relative;z-index:1;width:100%}
+html body #pg-contact .c20-acad .contact-academy-panel{display:block!important;width:44%;max-width:none;padding:72px 0!important}
+html body #pg-contact .c20-acad .contact-academy-panel p{max-width:34em;margin:20px 0 32px}
+html body #pg-contact .c20-acad .academy-form{max-width:34em}
+html body #pg-contact .c20-wall{position:absolute;top:0;bottom:0;right:0;left:52%;display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.1vw,18px);padding-right:clamp(10px,1.1vw,18px);-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+html body #pg-contact .c20-col{overflow:hidden;height:100%;min-width:0;contain:size}
+html body #pg-contact .c20-run{will-change:transform;animation:c20up 64s linear infinite;animation-play-state:paused}
+html body #pg-contact .c20-col2 .c20-run{animation-direction:reverse;animation-duration:54s}
+html body #pg-contact .c20-acad.play .c20-run{animation-play-state:running}
+html body #pg-contact .c20-run img{display:block;width:100%;height:auto;margin:0 0 clamp(10px,1.1vw,18px)}
+@media(max-width:900px){html body #pg-contact .c21-view{--w:27cqw;--r:63cqw;--s:33cqw;height:43cqw;perspective:88cqw}html body #pg-contact .c21-three{grid-template-columns:minmax(0,1fr);gap:26px;margin:32px 0 26px}html body #pg-contact .c21-lead{text-align:left;text-wrap:pretty}html body #pg-contact .c20-acad{display:block;min-height:0;padding:0!important}html body #pg-contact .c20-acad .contact-academy-panel{width:auto;padding:56px 0 36px!important}html body #pg-contact .c20-wall{position:relative;left:auto;display:block;padding:40px 0 0;-webkit-mask-image:none;mask-image:none}html body #pg-contact .c20-col{height:auto;contain:none;margin-bottom:12px}html body #pg-contact .c20-run{display:flex;width:max-content;gap:12px;animation-name:c20left;animation-duration:46s}html body #pg-contact .c20-run img{height:150px;width:auto;margin:0;flex:none}}
+@media(max-width:600px){html body #pg-contact .c20-hi{font-size:13.4vw;text-align:left}html body #pg-contact .c20-hi em{display:block}html body #pg-contact .c21-view{--w:46cqw;--r:107cqw;--s:66cqw;height:76cqw;perspective:128cqw}html body #pg-contact .c21-ring{margin:26px 0 34px}}
+@keyframes c20up{to{transform:translate3d(0,-50%,0)}}
+@keyframes c20left{to{transform:translate3d(-50%,0,0)}}
+@media(prefers-reduced-motion:reduce){html body #pg-contact .c20-run{animation:none!important}html body #pg-contact .w{transition:none!important}}
+/* the WhatsApp button beside Get directions, blue as in the portal */
+html body #pg-contact .contact-where-actions a.c25-wa{display:inline-flex;align-items:center;gap:10px;background:#2a3cf2;color:#fff;border-color:#2a3cf2}
+html body #pg-contact .contact-where-actions a.c25-wa:hover{background:#1a26de;border-color:#1a26de;color:#fff}
+html body #pg-contact .contact-where-actions a.c25-wa svg{flex:none}
+/* "location" in the HQ heading is the site blue, as in the portal */
+html body #pg-contact .contact-where-section .section-title em{font-style:italic;color:var(--accent)}
