@@ -2074,7 +2074,7 @@ Object.assign(breakdowns,{
       <div class="ds-item"><div class="di">🛡️</div><div><strong>Deadline guarantee</strong>: miss the committed delivery date and you get a full refund.</div></div>
 
       <div class="drawer-section">📦 What's included</div>
-      <div class="ds-item"><div class="di">🖥️</div><div><strong>8+ pages</strong>: everything in Startup plus dedicated service pages and a case study or portfolio section.</div></div>
+      <div class="ds-item"><div class="di">🖥️</div><div><strong>10+ pages</strong>: everything in Startup plus dedicated service pages and a case study or portfolio section.</div></div>
       <div class="ds-item"><div class="di">✍️</div><div><strong>Full copywriting</strong>: we write every page from a structured discovery call, in your brand voice.</div></div>
       <div class="ds-item"><div class="di">🎯</div><div><strong>Lead capture wired in</strong>: enquiry forms and WhatsApp routed straight to your inbox or phone.</div></div>
       <div class="ds-item"><div class="di">🔍</div><div><strong>SEO foundation</strong>: titles, meta, sitemap and Search Console verified at launch.</div></div>
@@ -2112,7 +2112,7 @@ Object.assign(breakdowns,{
       </div>
 
       <div class="drawer-section">📦 What's included</div>
-      <div class="ds-item"><div class="di">🖥️</div><div><strong>15+ pages</strong>: full business website with all key sections including case studies, testimonials, and dedicated service pages.</div></div>
+      <div class="ds-item"><div class="di">🖥️</div><div><strong>20+ pages</strong>: full business website with all key sections including case studies, testimonials, and dedicated service pages.</div></div>
       <div class="ds-item"><div class="di">🎯</div><div><strong>Advanced funnels + lead generation</strong>: lead magnets, opt-in forms, email capture, WhatsApp integration.</div></div>
       <div class="ds-item"><div class="di">📧</div><div><strong>Email marketing integration</strong>: connected to Mailchimp, Klaviyo, or your preferred platform.</div></div>
       <div class="ds-item"><div class="di">📊</div><div><strong>Analytics dashboard setup</strong>: Google Analytics + Search Console configured and verified.</div></div>
