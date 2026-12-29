@@ -24,7 +24,7 @@
 declare(strict_types=1);
 
 const FORMSUBMIT_URL = 'https://formsubmit.co/ajax/bazil@brandmethod.co';
-const FORMSUBMIT_CC = 'amina@brandmethod.co,eyka@brandmethod.co,brian@brandmethod.co';   // the same copies as the "Nobody wants a website" form
+const FORMSUBMIT_CC = 'amina@brandmethod.co,eyka@brandmethod.co,brian@brandmethod.co,diha@brandmethod.co';   // the same copies as the "Nobody wants a website" form
 const SHEET_URL = 'https://script.google.com/macros/s/AKfycbx7ac49TomTlnhSstrvSxGeKBmaqLKwtNF9012m4JulX4OwAmB911pTg8MtdQS2g5Gfvg/exec';
 const MAX_BODY = 20000;
 const RATE_MAX = 5;          // submissions
