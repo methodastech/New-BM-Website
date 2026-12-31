@@ -1,0 +1,52 @@
+/* Hana, live in the white room (22 Dec 2026). Loaded after walk.css. Everything here waits for .is-live, which live.js sets only where her real engine
+   can run: her box (.bha) stops being a page of its own. Its stage is the whole view, clear, over the pictures; its chat is a panel at the side */
+.bwr.is-live .bwr-talk,.bwr.is-live .bwr-talk[hidden]{display:block!important;position:static;overflow:visible;background:none;animation:none}
+.bwr.is-live .bwr-talk-in,.bwr.is-live .bwr-talk .bml-fq-l,.bwr.is-live .bwr-talk .bha{display:block!important;position:static;width:0;height:0;max-width:none;margin:0;padding:0}
+.bwr.is-live .bwr-talk .bha-stage{position:absolute;inset:0;z-index:2;width:100%!important;height:100%!important;max-width:none;margin:0!important;aspect-ratio:auto;pointer-events:none;overflow:hidden}
+.bwr.is-live .bha-stage>canvas{left:0;top:0;width:100%;height:100%;opacity:0;transition:opacity .25s ease}
+.bwr.is-live .bha-stage>img{display:none}
+.bwr.is-live.is-here .bha-stage>canvas{opacity:1}
+.bwr.is-live.is-here.is-far .bha-stage>canvas,.bwr.is-live.is-here.is-away .bha-stage>canvas{opacity:0}
+.bwr.is-live.is-far .bha-say,.bwr.is-live.is-away .bha-say{visibility:hidden}
+
+/* what she says stands over her head and goes with her */
+.bwr.is-live .bha-say{left:0!important;top:0!important;width:max-content;max-width:min(320px,calc(100% - 32px))!important;text-align:center;transform:translate3d(var(--bx,50vw),var(--by,40vh),0) translate(-50%,-100%) translateY(8px);transition:opacity .25s ease}
+.bwr.is-live .bha-say.is-on{transform:translate3d(var(--bx,50vw),var(--by,40vh),0) translate(-50%,-100%)}
+.bwr.is-live .bha-say::before,.bwr.is-live .bha-say::after{display:none!important}
+.bwr.is-live .bha-say p{padding:0 0 6px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;font-size:clamp(17px,1.3vw,20px);font-weight:600;line-height:1.3;text-wrap:balance;text-shadow:0 0 2px #fff,0 0 5px #fff,0 0 10px #fff,0 0 18px #fff}
+.bwr.is-live .bha .bha-snd{left:clamp(16px,2.4vw,28px);bottom:clamp(16px,2.4vw,28px);pointer-events:auto}
+
+/* the hand */
+.bwr.is-live[data-cur="take"] .bwr-view,.bwr.is-live[data-cur="take"] .bwp-b{cursor:grab}
+.bwr.is-live[data-cur="press"] .bwr-view,.bwr.is-live[data-cur="press"] .bwp-b{cursor:pointer}
+.bwr.is-live.is-hold .bwr-view,.bwr.is-live.is-hold .bwp-b{cursor:grabbing}
+.bwr.is-live.is-here:not(.is-far) .bwp-hana .bwp-b{display:none!important}
+
+/* the chat: beside her on a wide screen, under her on a phone. The box to type in never moves; the talk grows up from it */
+.bwr.is-live .bwr-talk .bha-chat,.bwr.is-live .bwr-back{position:absolute;z-index:9;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.3,1),visibility 0s .3s}
+.bwr.is-live.is-talk .bwr-talk .bha-chat,.bwr.is-live.is-talk .bwr-back{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.3,1)}
+.bwr.is-live .bwr-talk .bha-chat{right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);box-sizing:border-box;width:400px;max-height:calc(100% - 120px)!important;display:flex!important;flex-direction:column;gap:12px;margin:0!important;padding:14px!important;border-radius:12px;background:#fff;box-shadow:0 24px 70px rgba(20,28,90,.16),0 2px 10px rgba(20,28,90,.06);transform:translate3d(24px,0,0)}
+.bwr.is-live .bwr-talk .bha-log{order:1;flex:1 1 auto;min-height:0;max-height:none;padding:6px 4px;background:none}
+.bwr.is-live .bwr-talk .bha-log:empty{display:none}
+.bwr.is-live .bwr-talk .bha-form{order:3;flex:none}
+.bwr.is-live .bwr-back{left:clamp(16px,2.4vw,32px);right:auto;top:clamp(16px,2.4vw,28px);background:#fff;box-shadow:0 8px 26px rgba(20,28,90,.12)}
+.bwr.is-live.is-talk .bwr-p,.bwr.is-live.is-talk .bwr-title{visibility:visible}
+.bwr.is-live.is-talk .bwp-hana,.bwr.is-live.is-talk .bwr-hint{visibility:hidden}
+@media (max-width:759px){
+  .bwr.is-live .bwr-talk .bha-chat{left:12px;right:12px;bottom:12px;width:auto;max-height:46%!important;transform:translate3d(0,24px,0)}
+  .bwr.is-live.is-talk .bwr-p{visibility:hidden}
+  .bwr.is-live.is-talk .bha-snd{bottom:auto;top:16px;left:auto;right:16px}
+}
+
+/* a ring lies on the floor, so her desk stands over it: the rings go under her canvas, the names stay over it */
+.bwr.is-live .bww-over{z-index:auto}
+.bwr.is-live .bww-over .bww-go{z-index:1}
+.bwr.is-live .bww-over .bwr-p{z-index:5}
+.bwr.is-live .bww-over .bwr-p:hover,.bwr.is-live .bww-over .bwr-p:focus-visible{z-index:8}
+/* while she speaks her words stand there, not "Ask me" as well */
+.bwr.is-live:has(.bha-say.is-on) .bwp-hana .bwp-w{display:none}
+/* the line of help stands in the empty white over the room, not on her shoes */
+.bwr.is-live .bwr-hint{top:clamp(20px,3vw,40px);bottom:auto}
+/* during the talk the big letters step back: so close they would be cut */
+.bwr.is-live .bwr-title{transition:opacity .4s ease}
+.bwr.is-live.is-talk .bwr-title{opacity:0}

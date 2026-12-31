@@ -991,8 +991,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 .bml-thanks-msc>svg{display:block;width:clamp(120px,14vw,170px);height:auto;margin:0 0 14px}
 
 /* ---------- v16 ---------- */
-/* the 3D shop gets the band (owner: "increase the layout size"): the words in 2 columns above, the shop across the width below,
-   as large as fits in 1 screen */
+
 @media (min-width:960px){
   .bml-prem:has(.bml-stage){grid-template-columns:minmax(0,1fr);gap:clamp(20px,2.6vw,36px)}
   .bml-prem:has(.bml-stage)>div:first-child{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);column-gap:clamp(28px,5vw,80px);align-items:start}
@@ -1052,7 +1051,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 .bml-sec-go .bml-link:hover::after{transform:translateX(4px)}
 
 /* ---------- v17 ---------- */
-/* the shop beside the words again where the window is wide enough to keep it large (owner: "would putting it at the side be better"); across the band below that */
+
 @media (min-width:1200px){
   .bml-prem:has(.bml-stage){grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:clamp(20px,2.4vw,40px);align-items:center}
   .bml-prem:has(.bml-stage)>div:first-child{display:block}
@@ -1061,7 +1060,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
   .bml-prem-art.bml-stage{width:auto;justify-self:stretch;margin-right:calc(-1*(max(0px,(100vw - var(--bml-max))/2) + var(--bml-gut)))}
 }
 
-/* the comparison heads: 1 height, 1 top edge, each package's own drawing; ticks thick, no disc (owner, 16 Nov) */
+
 .bml-ticks thead th[class*=bml-t-]{padding:0;vertical-align:top;border-left:5px solid #fff;border-right:5px solid #fff;background:var(--tl);background-clip:padding-box;box-shadow:inset 0 3px 0 var(--tc)}
 .bml-ticks thead th[class*=bml-t-] .bml-th-c{min-height:0;padding:16px 8px 14px;background:none;border-top:0}
 .bml-th-art{display:block;width:74px;margin-bottom:4px}
@@ -1109,7 +1108,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 .bml-th-c .bml-pki{display:block;width:40px;height:40px;margin-bottom:4px}
 @media (max-width:760px){.bml-th-c .bml-pki{display:none}}
 
-/* package titles: bigger, with the package's own icon (owner, 16 Nov: "title should be bigger", "can it look better") */
+
 .bml-pack-name{display:flex;align-items:center;gap:14px;font-size:clamp(2.5rem,3.5vw,3.1rem);line-height:1.04;letter-spacing:-.03em}
 .bml-pack-name .bml-pki{flex:none;width:44px;height:44px}
 .bml-pack[data-tier] .bml-pack-name{font-size:clamp(2.1rem,2.6vw,2.5rem);align-items:flex-start}
@@ -1123,7 +1122,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 @media (max-width:420px){.bml-pack[data-tier] .bml-pack-name{font-size:2.2rem}}
 
 /* ---------- v18 ---------- */
-/* package cards: a thicker title, our line icon in a tinted chip at the top right (owner, 16 Nov) */
+
 .bml-pack-id{position:relative;padding-right:68px}
 .bml-pack-ico{position:absolute;right:0;top:clamp(6px,.8vw,12px);display:grid;place-items:center;width:54px;height:54px;background:var(--tl);color:var(--tcd)}
 .bml-pack-ico .bml-li{width:28px;height:28px;stroke-width:1.6}
@@ -1137,13 +1136,13 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 .bml-th-c span{white-space:normal;font-size:14px}
 .bml-th-c span strong{font-weight:600;font-size:16px;color:var(--bml-ink)}
 @media (max-width:760px){.bml-th-ico{display:none}.bml-ticks--stack .bml-th-c b{min-height:0}}
-/* FREE reads as a gift: green (owner, 16 Nov) */
+
 .bml-free-tag,.bml-freec .bml-badge{background:#15803D}
 
 /* the icon chip sits inside the card's own padding */
 .bml-pack-id{padding-right:calc(clamp(18px,2.4vw,32px) + 68px)}
 .bml-pack-ico{right:clamp(18px,2.4vw,32px)}
-/* a section's next step is a real button, with what happens next under it (owner, 16 Nov) */
+
 .bml-sec-go{display:grid;justify-items:center;gap:10px}
 .bml-sec-go p{margin:0;font-size:15px;font-weight:400;color:var(--bml-muted)}
 /* builds: the live demo is a plain link, not a wide box */
@@ -1152,7 +1151,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 .bml-build-act:not(:has(.bml-pick)) .bml-view:hover{box-shadow:none;color:var(--bml-ink)}
 
 /* ---------- v19 ---------- */
-/* the next step is green: 1 proceed colour, so it stands out from the blue of the page (owner, 16 Nov) */
+
 .bml-btn--primary{background:#15803D;color:#fff}
 .bml-btn--primary:hover{background:#166534}
 /* live demo: a plain link, no underline */
@@ -1253,7 +1252,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 .bml-sum-art .bml-pk{display:block;width:min(100%,300px);margin:0 auto}
 .bml-sum-art>div{background:var(--tl);padding:10px}
 
-/* choices as a checklist grid (owner, 16 Nov: "like a checklist table", "tagging must be clean"): equal columns, a box to tick, 1 clear chosen state */
+
 .bml-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--chip-w,172px),1fr));gap:8px}
 .bml-chips[role=radiogroup],.bml-days{--chip-w:124px}
 .bml-chip{display:flex;justify-content:flex-start;gap:10px;min-height:48px;padding:8px 14px;background:#fff;color:var(--bml-ink);box-shadow:inset 0 0 0 1px var(--bml-line);line-height:1.25}
@@ -1289,12 +1288,12 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 /* the recommended package on the enquiry shows its own picture */
 .bml-recc-pk{background:var(--tl);padding:10px}
 .bml-recc-pk .bml-pk{display:block;width:min(100%,300px);margin:0 auto}
-/* the "open 24/7" band takes the shop's purple (owner, 16 Nov: "maybe purple theme for this"); the proceed button stays green */
+
 #premium{--bml-accent:#5B3FA0;--bml-soft:#F1EDF9;background:#F6F3FC}
 #premium .bml-em{color:#5B3FA0}
 #premium .bml-list li::before,#premium .bml-list li::marker{color:#5B3FA0;border-color:#5B3FA0}
 #premium .bml-worth{color:#5B3FA0}
-/* review stars in our green (owner, 16 Nov, asked again: "change star to green"); the site's own proceed green, not a review platform's colour */
+
 .bml-sb{background:linear-gradient(90deg,#15803D var(--f,100%),#d3d7e4 var(--f,100%))}
 
 /* 1 title per step: the number in the step's colour, then the name */
@@ -1302,7 +1301,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 .bml-step-h b{font-family:var(--bml-display);font-weight:400;font-size:1.05em;color:var(--bml-accent)}
 
 /* ---------- v25 ---------- */
-/* icons stand on their own in the tier colour: no box behind them (owner, 16 Nov) */
+
 .bml-pack-ico{background:none;width:auto;height:auto;color:var(--tc)}
 .bml-pack-ico .bml-li{width:36px;height:36px;stroke-width:1.5}
 .bml-pack-id{padding-right:calc(clamp(18px,2.4vw,32px) + 48px)}
@@ -1316,7 +1315,7 @@ html[data-cur="USD"] .bml-c-MYR,html[data-cur="MYR"] .bml-c-USD{display:none}
 /* the Premium button in the purple band */
 .bml-btn--premium{background:#5B3FA0}
 .bml-btn--premium:hover{background:#4A3285}
-/* "You get": 1 box with a tick, no separate label (owner, 16 Nov: "dont separate to 2", "too many things to read") */
+
 .bml-step .bml-step-get{display:block;gap:0;padding-top:16px}
 .bml-step .bml-step-get::before{display:none}
 .bml-step .bml-step-get b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -1530,7 +1529,7 @@ a.bml-brand{display:inline-flex;align-items:center;min-height:44px}
 @keyframes bml-sf-3avs{0%,62.81%,100%{opacity:1;transform:none}4.69%{opacity:0;transform:none}5.16%{opacity:0;transform:scaleY(0)}57.5%{opacity:1;transform:scaleY(0);animation-timing-function:cubic-bezier(.22,1,.36,1)}}
 @keyframes bml-sf-3aws{0%,64.69%,100%{opacity:1;transform:none}4.69%{opacity:0;transform:none}5.16%{opacity:0;transform:scaleY(0)}59.37%{opacity:1;transform:scaleY(0);animation-timing-function:cubic-bezier(.22,1,.36,1)}}
 @keyframes bml-sf-3axs{0%,100%{opacity:0;transform:none}14.84%{opacity:0;transform:translate(-60px,40px);animation-timing-function:cubic-bezier(.22,1,.36,1)}19.53%{opacity:1;transform:translate(-44px,8px);animation-timing-function:cubic-bezier(.45,.05,.2,1)}25%,25.94%{opacity:1;transform:translate(-6px,4px);animation-timing-function:cubic-bezier(.45,.05,.2,1)}30.31%,33.75%{opacity:1;transform:translate(-2px,72px);animation-timing-function:cubic-bezier(.22,1,.36,1)}31.56%{opacity:1;transform:translate(-2px,72px) scale(.86);animation-timing-function:cubic-bezier(.22,1,.36,1)}40.94%{opacity:0;transform:translate(20px,96px)}}
-/* In a row of 3 the scenes share 1 loop of 15 s and hand over to each other; the arrow marks each handover. */
+
 @media (min-width:920px){
 .bml-steps--flow .bml-sf .sfl{animation-duration:5s;animation-delay:calc(var(--fp,0)*-5s)}
 .bml-steps--flow .bml-sf [data-k]{animation-name:var(--m);animation-duration:15s}
@@ -1617,7 +1616,7 @@ a.bml-brand{display:inline-flex;align-items:center;min-height:44px}
 .bml-fqa .qk{fill:var(--bml-ink,#0b0d1a)}
 .bml-fqa .qn{fill:#fff}
 .bml-fqa .qj{fill:var(--bml-accent,#1a26de)}
-/* white faces, no skin colour (owner): a pale hairline separates the face from the ground */
+
 .bml-fqa .qfa,.bml-fqa .qfb{fill:#fff;stroke:none}
 .bml-fqa .qfo{fill:none;stroke:#cdd6ee;stroke-width:1;stroke-linecap:round}
 .bml-fqa .qf2a,.bml-fqa .qf2b{fill:#fff}
@@ -2156,3 +2155,5 @@ a.bml-brand{display:inline-flex;align-items:center;min-height:44px}
   .bml-folio .bml-build-name{font-size:1.45rem;margin-top:14px}
   .bml-folio .bml-build-desc{display:block;-webkit-line-clamp:unset;overflow:visible;font-size:15px}
 }
+
+.bml-free-tag{background:#2536F5;border-radius:4px;font-weight:600;letter-spacing:.04em;padding:7px 11px}

@@ -1,0 +1,414 @@
+{
+ "_note": "",
+ "range": [
+  -3.6,
+  3.6
+ ],
+ "hana": [
+  0,
+  0
+ ],
+ "open": 1,
+ "alone": 0,
+ "wall": -12.6,
+ "block": [
+  {
+   "x": 3.218,
+   "z": 0.486,
+   "r": 0,
+   "hx": 0.018,
+   "hz": 0.5,
+   "tall": 2.8,
+   "glass": 1,
+   "part": "door"
+  },
+  {
+   "x": 3.218,
+   "z": 2.968,
+   "r": 0,
+   "hx": 0.018,
+   "hz": 1.982,
+   "tall": 2.8,
+   "glass": 1,
+   "part": "west"
+  },
+  {
+   "x": 6.1,
+   "z": -0.032,
+   "r": 0,
+   "hx": 2.9,
+   "hz": 0.018,
+   "tall": 2.8,
+   "glass": 1,
+   "part": "north"
+  },
+  {
+   "x": 8.945,
+   "z": 2.528,
+   "r": 0,
+   "hx": 0.055,
+   "hz": 2.542,
+   "tall": 2.8,
+   "part": "screen"
+  },
+  {
+   "x": 6.1,
+   "z": 5.01,
+   "r": 0,
+   "hx": 2.9,
+   "hz": 0.06,
+   "tall": 2.8,
+   "part": "window"
+  },
+  {
+   "x": 5.9,
+   "z": 4.78,
+   "r": 0,
+   "hx": 2.17,
+   "hz": 0.17,
+   "tall": 0.46,
+   "part": "ledge"
+  },
+  {
+   "x": 6.0,
+   "z": 2.45,
+   "r": 0,
+   "hx": 1.43,
+   "hz": 0.555,
+   "tall": 0.74,
+   "part": "table"
+  },
+  {
+   "x": 8.71,
+   "z": 2.45,
+   "r": 0,
+   "hx": 0.18,
+   "hz": 1.1,
+   "tall": 0.67,
+   "part": "cabinet"
+  },
+  {
+   "x": 8.5,
+   "z": 0.41,
+   "r": 0,
+   "hx": 0.16,
+   "hz": 0.16,
+   "tall": 1.0,
+   "part": "plant"
+  }
+ ],
+ "floorX": [
+  -8.2,
+  8.95
+ ],
+ "desks": [
+  {
+   "o": "s1",
+   "pics": [
+    "code1",
+    "home",
+    "flow"
+   ],
+   "x": -3.752,
+   "z": -2.4,
+   "r": 90,
+   "with": [
+    "setup-pro"
+   ],
+   "out": 1
+  },
+  {
+   "o": "p1",
+   "pics": [
+    "code2",
+    "services",
+    "jaylog"
+   ],
+   "x": -3.048,
+   "z": -2.4,
+   "r": -90,
+   "with": [
+    "setup-pro"
+   ],
+   "out": -1
+  },
+  {
+   "o": "d1",
+   "pics": [
+    "artbrand",
+    "script"
+   ],
+   "x": 3.048,
+   "z": -2.4,
+   "r": 90,
+   "with": [
+    "setup-ai",
+    "tablet"
+   ],
+   "out": 1
+  },
+  {
+   "o": "d2",
+   "pics": [
+    "arthana",
+    "posts"
+   ],
+   "x": 3.752,
+   "z": -2.4,
+   "r": -90,
+   "with": [
+    "setup-ai",
+    "tablet"
+   ],
+   "out": -1
+  },
+  {
+   "o": "p2",
+   "pics": [
+    "eyka",
+    "price",
+    "talk"
+   ],
+   "x": -3.752,
+   "z": -7.0,
+   "r": 90,
+   "with": [
+    "setup-one"
+   ],
+   "out": -1
+  },
+  {
+   "o": "s2",
+   "pics": [
+    "term",
+    "board",
+    "marketing"
+   ],
+   "x": -3.048,
+   "z": -7.0,
+   "r": -90,
+   "with": [
+    "setup-pro"
+   ],
+   "out": 1
+  },
+  {
+   "o": "p3",
+   "pics": [
+    "jaycode",
+    "brain",
+    "slides"
+   ],
+   "x": 3.048,
+   "z": -7.0,
+   "r": 90,
+   "with": [
+    "setup-one"
+   ],
+   "out": -1
+  },
+  {
+   "o": "d3",
+   "pics": [
+    "artphase",
+    "film"
+   ],
+   "x": 3.752,
+   "z": -7.0,
+   "r": -90,
+   "with": [
+    "setup-ai",
+    "tablet"
+   ],
+   "out": 1
+  }
+ ],
+ "lab": {
+  "x": -5.2,
+  "z": 2.5,
+  "r": 90,
+  "block": [
+   {
+    "x": -5.2,
+    "z": 2.5,
+    "r": 90,
+    "hx": 1.25,
+    "hz": 0.43,
+    "tall": 1.02
+   },
+   {
+    "x": -6.19,
+    "z": 2.621,
+    "r": 90,
+    "hx": 1.17,
+    "hz": 0.52,
+    "tall": 1.95
+   }
+  ]
+ },
+ "stands": [
+  {
+   "o": "e1",
+   "x": -5.825,
+   "z": 2.785,
+   "r": 93
+  },
+  {
+   "o": "e2",
+   "x": -5.806,
+   "z": 1.63,
+   "r": 68
+  }
+ ],
+ "meeting": {
+  "seats": []
+ },
+ "couch": [],
+ "xr": {
+  "turn": 5,
+  "off": [
+   [
+    "12:30",
+    "14:30"
+   ]
+  ],
+  "vr": {
+   "x": -6.75,
+   "z": -8.62,
+   "r": 34,
+   "who": [
+    "s1",
+    "d3",
+    "d2",
+    "p1"
+   ]
+  },
+  "ar": {
+   "back": 0.44,
+   "page": 0.455,
+   "who": [
+    "d1",
+    "s2",
+    "p2"
+   ]
+  },
+  "stand": {
+   "x": -7.68,
+   "z": -8.52,
+   "r": 0
+  },
+  "table": {
+   "x": -4.98,
+   "z": -8.8,
+   "r": 0
+  },
+  "block": [
+   {
+    "x": -7.68,
+    "z": -8.52,
+    "r": 0,
+    "hx": 0.23,
+    "hz": 0.135,
+    "tall": 1.2
+   },
+   {
+    "x": -4.98,
+    "z": -8.8,
+    "r": 0,
+    "hx": 0.52,
+    "hz": 0.15,
+    "tall": 1.02
+   }
+  ]
+ },
+ "rota": [
+  {
+   "meeting": [],
+   "stand": "",
+   "board": "",
+   "couch": []
+  }
+ ],
+ "items": [
+  {
+   "k": "plant",
+   "v": "snake",
+   "x": -4.12,
+   "z": -9.9,
+   "r": 40
+  },
+  {
+   "k": "tower",
+   "x": 3.702,
+   "z": -3.38,
+   "r": -2
+  },
+  {
+   "k": "shelf",
+   "v": "c",
+   "x": -3.2,
+   "z": -9.9,
+   "r": 0
+  },
+  {
+   "k": "shelf",
+   "v": "d",
+   "x": -2.09,
+   "z": -9.9,
+   "r": 0
+  },
+  {
+   "k": "cabinet",
+   "x": 2.9,
+   "z": -9.9,
+   "r": 0
+  },
+  {
+   "k": "lamp",
+   "x": 4.62,
+   "z": -9.9,
+   "r": 180
+  }
+ ],
+ "walk": {
+  "aisle": -4.75,
+  "to": [
+   {
+    "x": -0.35,
+    "z": -5.6,
+    "r": 20,
+    "do": "idle",
+    "s": 10
+   },
+   {
+    "x": 3.6,
+    "z": -4.9,
+    "r": -60,
+    "do": "talk",
+    "s": 9
+   },
+   {
+    "x": -3.5,
+    "z": -4.6,
+    "r": 60,
+    "do": "idle",
+    "s": 8
+   },
+   {
+    "x": -1.0,
+    "z": -5.5,
+    "r": 100,
+    "do": "idle",
+    "s": 7
+   }
+  ]
+ },
+ "meet": {
+  "x": 6.1,
+  "z": 2.45,
+  "hx": 2.9,
+  "hz": 2.5,
+  "tall": 2.8,
+  "_note": "The client meeting room (office-glassroom.js, kit11.glb). Its walls, door, table, ledge and cabinet stand in block, each a box of its own; part says which. The door is open when no client is in: office-glassroom.js then takes its box off the floor."
+ }
+}

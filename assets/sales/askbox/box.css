@@ -1,0 +1,127 @@
+/* Hana in the floating box (20 Dec 2026). Markup and behaviour: box.js beside this file. The small sister of her desk chat
+   (tools/sales-nav/helper3d/ask.css): 1 quiet grey card, white for her words, the questions and the field, 1 blue.
+   No lines, no borders. 1 left edge (--in) for her words, the questions and the field, 1 family of corners, the desk chat's own: 8 for the box and the words (--r), 4 for what is pressed (--s). */
+.bmc.is-open{right:20px;bottom:var(--hbx-bottom,20px)}
+.bmc .hbx-probe{position:fixed;inset:0;visibility:hidden;pointer-events:none;z-index:-1}
+.bmc .hbx{--r:8px;--s:4px;--in:14px;--w:184px;--h:226px;--k:1;--tall:472px;--card:#F4F6FB;--mute:#5a6079;position:absolute;right:0;bottom:0;width:408px;display:flex;flex-direction:column;pointer-events:none;outline:0;
+  opacity:0;transform:translate3d(0,22px,0) scale(.95);transform-origin:calc(100% - 60px) 100%;transition:opacity .22s ease,transform .28s cubic-bezier(.5,0,.8,.4)}
+.bmc .hbx[hidden]{display:none}
+.bmc.is-in .hbx{opacity:1;transform:none;transition:opacity .2s ease,transform .34s cubic-bezier(.16,1.1,.3,1)}
+.bmc .hbx :is(p,ul,li){margin:0;padding:0;list-style:none;text-indent:0}
+.bmc .hbx :is(p,ul,li)::before,.bmc .hbx li::marker{content:none}
+.bmc .hbx :focus-visible{outline:2px solid var(--bmc-blue);outline-offset:2px}
+
+/* the card: everything is inside it. 1st row: her name and the close button */
+.bmc .hbx-card{position:relative;flex:0 1 auto;height:min(var(--tall),var(--hbx-room,700px));min-height:0;transition:height .36s cubic-bezier(.2,.9,.3,1);display:flex;flex-direction:column;padding:0 var(--in);border-radius:var(--r);background:var(--card);pointer-events:auto;box-shadow:0 1px 2px rgba(18,22,55,.05),0 30px 70px -22px rgba(18,22,55,.42)}
+.bmc.is-talk .hbx{--tall:640px;--k:.7}
+.bmc .hbx-top{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:6px 0 0 2px}
+.bmc .hbx .hbx-name{font:500 24px/1 Fraunces,Georgia,serif;letter-spacing:-.02em;color:var(--bmc-ink)}
+.bmc .hbx .hbx-close{flex:none;display:grid;place-items:center;width:44px;height:44px;margin-right:-8px;border-radius:var(--s);color:var(--mute);transition:color .2s ease,background-color .2s ease}
+.bmc .hbx .hbx-close:hover{color:var(--bmc-ink);background:#E7EAF4}
+.bmc .hbx .hbx-vol{margin:0 0 0 auto}.bmc .hbx .hbx-vol[hidden]{display:none}.bmc .hbx .hbx-vol .s{fill:currentColor;stroke:none}.bmc .hbx .hbx-vol[aria-pressed=true]{color:var(--bmc-blue)}
+.bmc .hbx-i{flex:none;display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* her: she rises from behind the message field, the questions to tap beside her. --k is her size: whole at the start, smaller once the words need the room.
+   Her picture keeps 1 size and is scaled, so nothing is drawn again while the box changes */
+.bmc .hbx-dock{position:relative;flex:none;display:flex;align-items:flex-end;gap:10px}
+.bmc .hbx-her{position:relative;flex:none;align-self:flex-end;width:calc(var(--w)*var(--k));height:calc(var(--h)*var(--k));margin:0 0 -10px 0;overflow:hidden;cursor:pointer;transition:width .36s cubic-bezier(.2,.9,.3,1),height .36s cubic-bezier(.2,.9,.3,1)}
+.bmc .hbx-lift{position:absolute;left:0;bottom:0;width:var(--w);height:var(--h);transform-origin:0 100%;transform:translate3d(0,104%,0) scale(var(--k));transition:transform .24s ease-in}
+.bmc.is-in .hbx-lift{transform:translate3d(0,0,0) scale(var(--k));transition:transform .62s cubic-bezier(.2,1.12,.32,1) .16s}
+.bmc.is-in.is-talk .hbx-lift{transition:transform .36s cubic-bezier(.2,.9,.3,1)}
+.bmc .hbx-3d,.bmc .hbx-still,.bmc .hbx-3d canvas{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none}
+.bmc .hbx-still{object-fit:fill;transition:opacity .16s ease}
+/* drawn at twice its size and shown at half: a small face stays sharp on every screen */
+.bmc .hbx-3d{right:auto;bottom:auto;width:200%;height:200%;transform:scale(.5);transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .16s ease}
+.bmc.is-3d .hbx-3d{opacity:1}
+.bmc.is-3d .hbx-still{opacity:0;transition-delay:.12s}
+
+.bmc .hbx-log{flex:1 1 auto;min-height:0;position:relative;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:10px;margin:0 calc(var(--in) * -1);padding:6px var(--in) 26px;scrollbar-width:thin;scrollbar-color:#c9cddd transparent;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 24px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 10px,#000 calc(100% - 24px),transparent 100%);scroll-padding:12px}
+.bmc .hbx-log::before{content:"";flex:none;height:0;margin-top:-2px}
+.bmc .hbx-m{flex:none;max-width:94%;padding:12px 16px;border-radius:var(--r);animation:hbxIn .34s cubic-bezier(.2,1.1,.35,1) both}
+.bmc .hbx-m--her{align-self:flex-start;background:#fff;color:var(--bmc-ink)}
+.bmc .hbx-m--me{align-self:flex-end;max-width:84%;background:var(--bmc-blue);color:#fff}
+.bmc .hbx-m p{font-size:16px;line-height:1.48;color:inherit;overflow-wrap:break-word;text-wrap:pretty}
+.bmc .hbx-m *+p{margin-top:8px}
+.bmc .hbx-m ul{display:grid;gap:6px;margin-top:8px}
+.bmc .hbx-m li{font-size:16px;line-height:1.42;color:inherit}
+.bmc .hbx-m li b{font-weight:600;margin-right:7px}
+.bmc .hbx-wait{opacity:0}
+@keyframes hbxIn{from{opacity:0;transform:translate3d(0,8px,0)}to{opacity:1;transform:none}}
+.bmc .hbx-dots{display:flex;gap:6px;padding:8px 2px}
+.bmc .hbx-dots i{width:8px;height:8px;border-radius:50%;background:var(--bmc-blue);animation:hbxDot 1s ease-in-out infinite}
+.bmc .hbx-dots i:nth-child(2){animation-delay:.14s}.bmc .hbx-dots i:nth-child(3){animation-delay:.28s}
+@keyframes hbxDot{0%,60%,100%{transform:translate3d(0,0,0);opacity:.4}30%{transform:translate3d(0,-6px,0);opacity:1}}
+/* where an answer takes the visitor: 1 button */
+.bmc .hbx .hbx-act{display:inline-flex;align-items:center;gap:10px;min-height:46px;margin-top:11px;padding:0 17px 0 12px;border-radius:var(--s);background:var(--card);color:var(--bmc-ink)!important;font-size:16px;font-weight:600;line-height:1.2;text-decoration:none!important;transition:background-color .2s ease;animation:hbxIn .3s ease both}
+.bmc .hbx .hbx-act:hover{background:#E7EAF4}
+.bmc .hbx .hbx-act.is-brief{background:var(--bmc-blue);color:#fff!important}
+.bmc .hbx .hbx-act.is-brief:hover{background:var(--bmc-blue-d)}
+.bmc .hbx .hbx-act.is-brief .bha-i{color:#fff}
+/* the icons come from ask.js: 1 family, 1.7 lines, 1 solid part each */
+.bmc .hbx .bha-i{flex:none;display:block;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;color:var(--bmc-blue)}
+.bmc .hbx .bha-i .s{fill:currentColor;stroke:none}.bmc .hbx .bha-i .w{stroke:#fff}
+.bmc .hbx .bha-i--wa{fill:currentColor;stroke:none;color:#17A35B}
+/* the questions to tap, 1 under the other beside her: 4 at the start, the next 2 stay after every answer */
+.bmc .hbx-chips{flex:1 1 0;min-width:0;display:grid;gap:8px;padding-bottom:16px;transition:opacity .2s ease}
+.bmc .hbx-chips[hidden]{display:none}
+.bmc .hbx-chips.is-wait{opacity:.45;pointer-events:none}
+.bmc .hbx .hbx-chip{display:flex;align-items:center;gap:9px;min-height:48px;padding:6px 10px 6px 12px;border-radius:var(--s);background:#fff;color:var(--bmc-ink);font-size:15px;font-weight:500;line-height:1.25;text-align:left;transition:background-color .2s ease;animation:hbxIn .32s cubic-bezier(.2,1.1,.35,1) backwards;animation-delay:calc(var(--i,0)*35ms + 60ms);-webkit-tap-highlight-color:transparent}
+.bmc .hbx .hbx-chip span{min-width:0;text-wrap:balance}
+.bmc .hbx .hbx-chip:hover{background:#E9EDFF}
+/* the field. The send button wakes, in blue, when there is something to send */
+.bmc .hbx-form{position:relative;z-index:1;flex:none;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 16px;border-radius:var(--s);background:#fff;box-shadow:0 -8px 18px -10px rgba(18,22,55,.3);transition:box-shadow .2s ease}
+.bmc .hbx-form:focus-within{box-shadow:0 0 0 2px var(--bmc-blue)}
+.bmc .hbx .hbx-input{flex:1 1 auto;min-width:0;width:auto;height:44px;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;outline:0;color:var(--bmc-ink);font:500 16px/1.3 var(--bml-body,Inter,system-ui,sans-serif);-webkit-appearance:none;appearance:none}
+.bmc .hbx .hbx-input::placeholder{color:var(--mute);opacity:1}
+.bmc .hbx .hbx-send{flex:none;display:grid;place-items:center;width:48px;height:48px;border-radius:var(--s);background:var(--bmc-blue);color:#fff;transition:background-color .2s ease,color .2s ease}
+.bmc .hbx .hbx-send:hover{background:var(--bmc-blue-d)}
+.bmc .hbx .hbx-send:disabled{background:#E7EAF4;color:#8A90A8;cursor:default}
+.bmc .hbx-send .hbx-i{transform:translate(-1px,1px)}
+.bmc .hbx .hbx-foot{flex:none;padding:2px 2px 4px;font-size:15px;line-height:1.4;color:var(--mute)}
+.bmc .hbx .hbx-foot a{display:inline-block;padding:12px 2px;color:var(--bmc-ink);font-weight:600;text-decoration:none;border-radius:var(--s)}
+.bmc .hbx .hbx-foot a:hover{color:var(--bmc-blue)}
+.bmc .hbx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* phones: the card keeps clear of both edges and leaves the page in sight above her */
+@media (max-width:600px){
+  .bmc.is-open{left:10px;right:10px}
+  .bmc .hbx{--in:12px;--w:164px;--h:201px;left:0;right:0;width:auto}
+  .bmc .hbx .hbx-chip{padding:6px 8px 6px 10px;gap:8px}
+}
+/* a phone's keyboard is up, or the screen is very low: the words keep the room */
+.bmc.is-typing :is(.hbx-foot,.hbx-dock){display:none}
+.bmc.is-typing .hbx-card{padding-bottom:var(--in)}
+.bmc.is-short .hbx{--k:.74}.bmc.is-short.is-talk .hbx{--k:.56}.bmc.is-short .hbx-m{padding:9px 14px}.bmc.is-short .hbx-m ul{gap:3px;margin-top:5px}.bmc.is-short .hbx-m :is(p,li){line-height:1.38}.bmc.is-short .hbx .hbx-act{min-height:44px;margin-top:8px}
+.bmc.is-low .hbx-top{min-height:48px;padding-top:2px}
+.bmc.is-low .hbx-her,.bmc.is-low.is-talk .hbx-foot{display:none}
+.bmc.is-low .hbx-chips{grid-template-columns:repeat(2,minmax(0,1fr))}
+.bmc.is-low.is-talk .hbx-card{padding-bottom:var(--in)}
+@media (prefers-reduced-motion:reduce){
+  .bmc .hbx,.bmc .hbx *{animation:none!important}
+  .bmc .hbx,.bmc.is-in .hbx{transform:none;transition:opacity .2s ease}
+  .bmc .hbx-lift,.bmc.is-in .hbx-lift,.bmc.is-in.is-talk .hbx-lift{transform:scale(var(--k));transition:none}
+  .bmc .hbx-her,.bmc .hbx-card{transition:none}
+}
+/* 21 Dec 2026, blue questions: the questions to tap sit on a soft blue and what Hana says is in the blue, as at her desk */
+.bmc .hbx .hbx-chip{background:#E8ECFF;background:color-mix(in srgb,var(--bmc-blue) 10%,#fff)}
+.bmc .hbx .hbx-chip:hover{background:#DCE2FF;background:color-mix(in srgb,var(--bmc-blue) 17%,#fff)}
+.bmc .hbx-m--her{color:var(--bmc-blue)}
+
+/* her question's choices, to tap, inside her words (22 Dec 2026) */
+.bmc .hbx .hbx-opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.bmc .hbx .hbx-opt{min-height:40px;padding:8px 14px;border:0;border-radius:var(--s);background:#E8ECFF;background:color-mix(in srgb,var(--bmc-blue) 10%,#fff);color:var(--bmc-ink);font:inherit;font-size:15px;font-weight:500;line-height:1.25;text-align:left;cursor:pointer;transition:background-color .2s ease,transform .2s ease;-webkit-tap-highlight-color:transparent}
+.bmc .hbx .hbx-opt:hover{background:#DCE2FF;background:color-mix(in srgb,var(--bmc-blue) 17%,#fff)}
+.bmc .hbx .hbx-opt:active{transform:scale(.97)}
+
+/* 23 Dec 2026: she climbs up from behind the field (hana.js, climber()). Her picture has a little room under it and beside it, for her fingers over the field and her elbows: 26 px and 14 px, twice that where it is drawn.
+   At rest that room is cut off, as before. While she climbs she is in front of the field, and the field's soft shadow, which would fall on her hands, waits until she is behind it again */
+.bmc .hbx-3d canvas{inset:0 auto auto -28px;width:calc(100% + 56px);height:calc(100% + 52px)}
+.bmc.is-in.is-wait .hbx-lift{transform:translate3d(0,104%,0) scale(var(--k));transition:none}
+.bmc.is-climb .hbx-her{z-index:2;overflow:visible;pointer-events:none}
+.bmc.is-in.is-climb .hbx-lift{transform:translate3d(0,0,0) scale(var(--k));transition:transform .36s cubic-bezier(.2,.9,.3,1)}
+.bmc.is-climb .hbx-still{opacity:0;transition:none}
+.bmc :is(.hbx-film,.hbx-hands).is-up{position:absolute;inset:0 auto auto -7.609%;width:115.217%;max-width:none;height:111.504%;pointer-events:none}
+.bmc:is(.is-climb,.is-wait) .hbx-form:not(:focus-within){box-shadow:0 -8px 18px -10px rgba(18,22,55,0)}
+/* 30 Dec 2026, tools/hana/film-1100: the same price in the other currency, 1 line */
+.hbx-form .bmm:not(.is-on):not(#_){color:#2536F5}
+.hbx-m--her>.hbx-cur{margin-top:6px;color:#5A6282;font-size:14px;line-height:1.45}

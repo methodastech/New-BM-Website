@@ -41,6 +41,13 @@ RedirectMatch 404 /\.git
   </FilesMatch>
 </IfModule>
 
+# --- White Room (30 Dec 2026): the 3D files .glz and .bin are already packed; the page reads
+# their bytes itself, so the server must send them as they are, never gzipped. ---
+AddType application/octet-stream .glz .bin
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Request_URI "\.(glz|bin)$" no-gzip dont-vary
+</IfModule>
+
 # --- the homepage lives at https://brandmethod.co/, never /index.html ---
 # THE_REQUEST checks what the browser asked for, so Apache serving index.html
 # for "/" internally does not trigger a redirect loop.

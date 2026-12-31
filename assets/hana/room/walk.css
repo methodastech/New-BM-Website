@@ -1,0 +1,71 @@
+/* The white room seen from inside (22 Dec 2026): 6 pictures round the visitor, turned with CSS 3D. Loaded after room.css, which keeps the
+   title, the card and Hana's box. See assets/hana/room/walk.js. The people who are in move: 1 sheet of frames each.
+   A live space, not buttons: a person is the thing you tap (an unseen button over the body, the name over the head as plain words), a place to
+   walk to is a ring lying on the floor. No tags, no row of places, no zoom buttons, no white blink. */
+.bww .bwr-view{perspective:800px;background:#F4F5F9}
+.bww-cube{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform;pointer-events:none}
+/* a face is a box that holds its picture and, flat on it, the people who are in (assets/hana/room/walk.js, sEl). The box carries the 3D; nothing
+   inside it has a transform or a layer of its own, so a person is drawn into the face itself and cannot tear or flicker against it */
+.bww-f{position:absolute;left:-513px;top:-513px;display:block;width:1026px;height:1026px;overflow:hidden;pointer-events:none;backface-visibility:hidden}
+.bww-f img{position:absolute;left:0;top:0;display:block;width:1026px;height:1026px;max-width:none;pointer-events:none;-webkit-user-drag:none}
+.bww-s{position:absolute;display:block;background-repeat:no-repeat;pointer-events:none}
+/* during a walk: what was on a face (its picture and its people) lies over what is there now and fades away (walk.js, fadeStep). Flat in the face too */
+.bww-was{position:absolute;left:0;top:0;width:1026px;height:1026px;pointer-events:none}
+.bww-f[data-f="f"]{transform:translateZ(-512px)}
+.bww-f[data-f="r"]{transform:rotateY(-90deg) translateZ(-512px)}
+.bww-f[data-f="b"]{transform:rotateY(180deg) translateZ(-512px)}
+.bww-f[data-f="l"]{transform:rotateY(90deg) translateZ(-512px)}
+.bww-f[data-f="u"]{transform:rotateX(-90deg) translateZ(-512px)}
+.bww-f[data-f="d"]{transform:rotateX(90deg) translateZ(-512px)}
+.bww-paint{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
+.bww-over{position:absolute;inset:0;z-index:4;pointer-events:none}
+.bww-over>*{pointer-events:auto}
+
+/* a person. The button itself has no size (room.css, .bwr-p): its unseen parts (.bwp-b) are laid over the person on the screen by walk.js, 1 for
+   each face the person touches, and the name stands over the head: plain words and the small dot that says who is in. No box, no picture.
+   Where 2 names would lie over each other the far one keeps only its dot (.is-dot) until it is pointed at; a dot that would lie on the near
+   one's words shows nothing (.is-off) until then */
+.bww .bwr-p[hidden],.bww-go[hidden]{display:none}
+.bww .bwr-p:hover,.bww .bwr-p:focus-visible{z-index:8}
+.bwp-b{position:absolute;display:block}
+.bwp-n{position:absolute;left:0;bottom:-5px;display:flex;align-items:center;gap:7px;box-sizing:border-box;min-height:44px;padding:16px 12px 8px;width:max-content;white-space:nowrap;transform:translateX(-50%);
+  font:600 15px/1.25 var(--bml-body,Inter,system-ui,sans-serif);color:#0b0d1a;text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 8px #fff,0 0 14px #fff;transition:color .2s}
+.bwp-w{font-weight:500}
+.bwp-w:empty{display:none}
+.bwp .bwr-dot{box-shadow:0 0 0 2px rgba(255,255,255,.92)}
+.bww .bwr-p:not(.is-in) .bwp-n{color:#5a6079}
+.bww .bwr-p:hover .bwp-n,.bww .bwr-p:focus-visible .bwp-n{color:#2536F5}
+.bww .bwr-p:focus-visible .bwp-t{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.bww .bwr-p.is-dot .bwp-t,.bww .bwr-p.is-dot .bwp-w{display:none}
+.bww .bwr-p.is-off:not(:hover):not(:focus-visible) .bwp-n{visibility:hidden}
+.bww .bwr-p.is-dot:hover .bwp-t,.bww .bwr-p.is-dot:focus-visible .bwp-t,.bww .bwr-p.is-dot:hover .bwp-w:not(:empty),.bww .bwr-p.is-dot:focus-visible .bwp-w:not(:empty){display:inline}
+
+/* a place to walk to: a ring lying on the floor. walk.js gives its middle (--x, --y) and how wide and how deep it looks from where you stand
+   (--w, --h). A real button, never smaller than a finger; its name is plain words that show when it is pointed at or reached with the keyboard */
+.bww-go{position:absolute;left:var(--x);top:var(--y);z-index:5;box-sizing:border-box;width:var(--w);height:var(--h);min-width:48px;min-height:44px;margin:0;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;
+  transform:translate(-50%,-50%);-webkit-tap-highlight-color:transparent}
+.bww-go:focus-visible{outline:0}
+.bwg-o,.bwg-p{position:absolute;left:50%;top:50%;width:var(--w);height:var(--h);margin:calc(var(--h) / -2) 0 0 calc(var(--w) / -2);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(37,54,245,.06) 0,rgba(37,54,245,.06) 68%,rgba(37,54,245,.4) 76%,rgba(37,54,245,.4) 87%,rgba(37,54,245,0) 100%)}
+.bwg-p{opacity:0;animation:bwg-pulse 3.2s ease-out infinite}
+@keyframes bwg-pulse{0%{transform:scale(.72);opacity:0}22%{opacity:.55}100%{transform:scale(1.5);opacity:0}}
+.bww-go:hover .bwg-o,.bww-go:focus-visible .bwg-o{background:radial-gradient(closest-side,rgba(37,54,245,.14) 0,rgba(37,54,245,.14) 68%,rgba(37,54,245,.85) 76%,rgba(37,54,245,.85) 87%,rgba(37,54,245,0) 100%)}
+.bwg-n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font:600 15px/1.25 var(--bml-body,Inter,system-ui,sans-serif);color:#0b0d1a;
+  text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 8px #fff,0 0 14px #fff;opacity:0;transition:opacity .2s;pointer-events:none}
+.bww-go:hover .bwg-n,.bww-go:focus-visible .bwg-n{opacity:1}
+.bwr.is-talk .bww-go{visibility:hidden}
+
+/* the name of the room stands IN the room: big soft letters far away, square to the room's forward direction, baseline on the horizon, under the
+   names and the rings. walk.js gives the box its place every frame (1 matrix: the sheet as the room's own pictures would show it). Before the
+   script runs it rests where it will stand at the front desk. 1 line, never wrapped; the inner span is cut only where the sheet passes behind
+   the visitor */
+.bww .bwr-title{left:50%;top:auto;bottom:calc(50% + 7.4vh);z-index:1;margin:0;width:max-content;max-width:none;white-space:nowrap;overflow-x:clip;overflow-y:visible;transform:translateX(-50%);
+  font-weight:400;font-size:clamp(46px,6.9vw,102px);line-height:1;color:rgba(11,13,26,.11);text-shadow:none;pointer-events:none;-webkit-user-select:none;user-select:none}
+.bww .bwr-title>span{display:block;width:max-content;white-space:nowrap}
+/* 1 quiet line of help at the bottom middle. It stays until the first drag or walk, or 6 s (room.css alone would take it away at the first touch
+   of anything) */
+.bww .bwr-hint{left:50%;right:auto;top:auto;bottom:clamp(18px,2.4vw,28px);box-sizing:border-box;width:max-content;max-width:calc(100% - 40px);transform:translateX(-50%);text-align:center;text-wrap:balance;font-size:15px;
+  color:rgba(11,13,26,.66);text-shadow:0 0 2px #fff,0 0 4px #fff,0 0 8px #fff,0 0 14px #fff,0 0 20px #fff}
+.bww.is-used .bwr-hint{opacity:1}
+.bww.is-moved .bwr-hint{opacity:0}
+@media (prefers-reduced-motion:reduce){.bwg-p{animation:none}}

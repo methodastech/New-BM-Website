@@ -1,0 +1,273 @@
+{
+ "_note": "",
+ "later": [
+  "Okay. It's here when you need it.",
+  "Okay. Bila perlu, tanya saya."
+ ],
+ "lines": [
+  {
+   "id": "all",
+   "at": [],
+   "en": "The short version of what we do? Your brand, your website, your content, your ads. 1 team, so nobody points at somebody else.",
+   "ms": "Ringkasnya, apa kami buat? Brand awak, website awak, content awak, iklan awak. 1 team, jadi tak ada yang tuding jari.",
+   "ask": [
+    "Which of those keeps you up at night?",
+    "Yang mana buat awak tak lena tidur?"
+   ],
+   "b": [
+    [
+     "My sales",
+     "Jualan saya",
+     "How do I get more sales?",
+     "Macam mana nak dapat lebih banyak jualan?"
+    ],
+    [
+     "My brand",
+     "Brand saya",
+     "I need help with my brand",
+     "Saya perlukan bantuan untuk brand saya"
+    ],
+    [
+     "My content",
+     "Content saya",
+     "I need help with my content",
+     "Saya perlukan bantuan untuk content saya"
+    ]
+   ],
+   "src": "llms.txt: 5 services"
+  },
+  {
+   "id": "brand",
+   "at": [
+    "board"
+   ],
+   "en": "People buy faster when they get you at once: what you do, who it's for, and why you. We decide that first, then everything you make says the same thing.",
+   "ms": "Orang lebih cepat beli bila terus faham: apa awak buat, untuk siapa, dan kenapa awak. Kami tentukan tu dulu, lepas tu semua yang awak buat cakap benda yang sama.",
+   "ask": [
+    "Why do your customers choose you now?",
+    "Sekarang, kenapa customer pilih awak?"
+   ],
+   "b": [
+    [
+     "The price",
+     "Harga",
+     "My customers choose me only for the price",
+     "Customer pilih saya sebab harga je"
+    ],
+    [
+     "They know me",
+     "Kenal saya",
+     "My customers only come from people who know me",
+     "Customer saya semua datang sebab kenal saya"
+    ],
+    [
+     "I'm not sure",
+     "Tak pasti",
+     "I don't know why customers choose us",
+     "Saya tak tahu kenapa customer pilih kami"
+    ]
+   ],
+   "src": "meaning.py: strategy is the best plan before anything is made; services page brand"
+  },
+  {
+   "id": "web",
+   "at": [
+    "azwan",
+    "diha"
+   ],
+   "en": "We build websites, online shops and apps. The smallest website takes 1 week and costs RM1,900.",
+   "ms": "Kami buat website, kedai online dan app. Website paling kecil ambil 1 minggu, harga dia RM1,900.",
+   "ask": [
+    "Does your website bring you customers?",
+    "Website awak bawa customer tak?"
+   ],
+   "b": [
+    [
+     "Yes, I want more",
+     "Ada, nak lagi",
+     "My website brings customers, how do I get more?",
+     "Website saya ada bawa customer, macam mana nak dapat lagi?"
+    ],
+    [
+     "Hardly any",
+     "Hampir tak ada",
+     "My website brings no customers",
+     "Website saya tak bawa customer"
+    ],
+    [
+     "No website yet",
+     "Belum ada website",
+     "I need a website",
+     "Saya nak buat website"
+    ]
+   ],
+   "src": "llms.txt: Startup Website RM1,900 (1-week delivery)"
+  },
+  {
+   "id": "system",
+   "at": [
+    "jay"
+   ],
+   "en": "There is work your team does again and again. We build systems that do it, so your people can do the good part.",
+   "ms": "Ada kerja yang team awak ulang setiap hari. Kami buat sistem yang buat semua tu, supaya orang awak boleh buat bahagian yang seronok.",
+   "ask": [
+    "What eats most of your team's day?",
+    "Apa yang paling banyak makan masa team awak?"
+   ],
+   "b": [
+    [
+     "Replying to people",
+     "Balas mesej",
+     "Can you automate replies to customers?",
+     "Boleh automasikan balasan kat customer?"
+    ],
+    [
+     "Paperwork",
+     "Kerja kertas",
+     "Can you automate our paperwork?",
+     "Boleh automasikan kerja kertas kami?"
+    ],
+    [
+     "Explaining it again",
+     "Terangkan benda sama",
+     "My staff keep asking me the same things",
+     "Staff saya asyik tanya benda yang sama"
+    ]
+   ],
+   "src": "llms.txt: AI automation, SOPs and operating playbooks"
+  },
+  {
+   "id": "content",
+   "at": [
+    "brian_eyka"
+   ],
+   "en": "Somebody has to make your photos, videos and posts every week. It shouldn't be you at midnight.",
+   "ms": "Setiap minggu mesti ada orang buat gambar, video dan posting awak. Janganlah awak sendiri, tengah malam pulak tu.",
+   "ask": [
+    "Who does your posts now?",
+    "Siapa buat posting awak sekarang?"
+   ],
+   "b": [
+    [
+     "I do",
+     "Saya sendiri",
+     "I do my social media myself, can you take over?",
+     "Saya buat social media sendiri, boleh awak ambil alih?"
+    ],
+    [
+     "My team",
+     "Team saya",
+     "My team does our posts, but they bring no sales",
+     "Team saya buat posting, tapi tak bawa jualan"
+    ],
+    [
+     "Nobody yet",
+     "Belum ada siapa",
+     "Nobody does our social media, can you help?",
+     "Tak ada orang buat social media kami, boleh bantu?"
+    ]
+   ],
+   "src": "llms.txt: Photo, video and social content"
+  },
+  {
+   "id": "ads",
+   "at": [
+    "rozen_azim"
+   ],
+   "en": "An ad only works when the page behind it works. So we look at both before you spend anything.",
+   "ms": "Iklan cuma jadi kalau page di belakangnya pun jadi. Jadi kami tengok dua dua dulu sebelum awak belanja.",
+   "ask": [
+    "Have you tried ads before?",
+    "Awak pernah cuba iklan?"
+   ],
+   "b": [
+    [
+     "Yes, they work",
+     "Pernah, jalan",
+     "Our ads work, how do we get more from them?",
+     "Iklan kami jalan, macam mana nak dapat lebih?"
+    ],
+    [
+     "Yes, money gone",
+     "Pernah, duit hangus",
+     "We tried ads and lost money",
+     "Kami pernah buat iklan tapi rugi"
+    ],
+    [
+     "Never",
+     "Tak pernah",
+     "We never ran ads, where do we start?",
+     "Kami tak pernah buat iklan, nak mula dari mana?"
+    ]
+   ],
+   "src": "services page marketing"
+  },
+  {
+   "id": "fund",
+   "at": [
+    "screen"
+   ],
+   "en": "We also help companies find money. The grants, loans and investors that fit you, and the deck to show them.",
+   "ms": "Kami juga bantu syarikat cari dana. Geran, pinjaman dan pelabur yang sesuai, dan pembentangan untuk tunjuk pada diorang.",
+   "ask": [
+    "Are you looking for funding?",
+    "Awak tengah cari dana?"
+   ],
+   "b": [
+    [
+     "Yes, now",
+     "Ya, sekarang",
+     "How do you help us get funding?",
+     "Macam mana awak bantu kami dapat dana?"
+    ],
+    [
+     "Maybe later",
+     "Mungkin nanti",
+     "What do I prepare before I look for funding?",
+     "Apa perlu saya sediakan sebelum cari dana?"
+    ],
+    [
+     "No",
+     "Tak",
+     "",
+     ""
+    ]
+   ],
+   "src": "index.html #funding: We find the grants, loans and investors that fit, then introduce you to them; Presentation deck"
+  },
+  {
+   "id": "promise",
+   "at": [
+    "amina",
+    "hours"
+   ],
+   "en": "We agree on 1 date, in writing. If we miss it, you get all your money back. Delays on your side don't count.",
+   "ms": "Kita setuju 1 tarikh, hitam putih. Kalau kami lambat, duit awak dipulangkan semua. Lambat dari pihak awak tak dikira.",
+   "ask": [
+    "Has an agency ever let you down?",
+    "Pernah kecewa dengan agensi?"
+   ],
+   "b": [
+    [
+     "Yes, badly",
+     "Pernah, teruk",
+     "An agency let me down before",
+     "Saya pernah kecewa dengan agensi"
+    ],
+    [
+     "They were late",
+     "Diorang lambat",
+     "My last agency was always late",
+     "Agensi saya dulu selalu lambat"
+    ],
+    [
+     "Never had one",
+     "Tak pernah guna",
+     "I never worked with an agency, how does it work?",
+     "Saya tak pernah guna agensi, macam mana caranya?"
+    ]
+   ],
+   "src": "llms.txt: Guarantee"
+  }
+ ]
+}

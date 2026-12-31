@@ -1,0 +1,321 @@
+/* The rooms (23 Dec 2026): the door as a button, the way back, the move. Loaded after office.css. See office-places.js */
+.bwd-go{position:absolute;z-index:3;left:0;top:0;padding:0;border:0;border-radius:4px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:none}
+.bwd-go[hidden]{display:none}
+.bwd-go:focus-visible{outline:2px solid #2536F5;outline-offset:4px}
+.bwd-back{position:absolute;z-index:9;left:clamp(16px,2.4vw,32px);top:clamp(16px,2.4vw,28px);min-width:44px;min-height:44px;padding:0 20px;border:0;border-radius:4px;background:#fff;box-shadow:0 8px 26px rgba(20,28,90,.12);color:#0b0d1a;font:600 16px/1 var(--bml-body,Inter,system-ui,sans-serif);cursor:pointer;transition:color .2s,opacity .3s,transform .2s;-webkit-tap-highlight-color:transparent}
+.bwd-back[hidden]{display:none}
+.bwd-back:hover{color:#2536F5}
+.bwd-back:active{transform:scale(.97)}
+.bwd-back:focus-visible{outline:2px solid #2536F5;outline-offset:3px}
+.bwd-live{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.bwo.is-talk .bwd-back,.bwo.is-panel .bwd-back{visibility:hidden}
+/* while the eye goes through a door nothing lies on the picture */
+.bwo .bww-over,.bwo .bwr-hint{transition:opacity .3s}
+.bwo.is-moving .bww-over,.bwo.is-moving .bwr-hint,.bwo.is-moving .bwd-back,.bwo.is-moving .bwo-in,.bwo.is-moving .bwo-who,.bwo.is-moving .bha-say{opacity:0!important;pointer-events:none!important}
+/* outside there is nobody to walk to: the body and the walk belong to the rooms */
+.bwo[data-place="out"] .bwo-in,.bwo[data-place="out"] .bwo-who{display:none!important}
+/* inside, her desk stays outside: her canvas is not drawn, her words are */
+.bwo.is-in-room:not(.is-seen) .bha-stage>canvas{visibility:hidden}          /* is-seen: the front room is in the picture while you still walk through the door, so her desk is there from the first moment */
+.bwo.is-live.is-in-room.is-talk .bha-say{visibility:visible}
+@media (prefers-reduced-motion:reduce){.bwd-back,.bwo .bww-over,.bwo .bwr-hint{transition:none}}
+/* Hana inside: her words beside her head, in the same white box as at her desk, and 1 button */
+.bwg-say{position:absolute;z-index:6;left:0;top:0;width:max-content;max-width:min(320px,calc(100% - 24px));pointer-events:none;opacity:0;transition:opacity .25s}
+.bwg-say.is-on{opacity:1}
+.bwg-say.is-top{width:calc(100% - 24px);max-width:none}
+.bwg-say p{margin:0;padding:12px 18px 13px;border-radius:6px;background:rgba(255,255,255,.94);box-shadow:0 1px 2px rgba(16,22,80,.06),0 14px 40px rgba(30,40,130,.14);font:600 clamp(17px,1.25vw,19px)/1.36 Nunito,Inter,system-ui,sans-serif;color:#0b0d1a;text-wrap:pretty}
+.bwg-b{position:absolute;z-index:8;bottom:clamp(16px,2.4vw,28px);left:calc(clamp(16px,2.4vw,28px) + 72px);box-sizing:border-box;min-height:48px;padding:0 20px;border:0;border-radius:4px;background:#2536F5;color:#fff;font:600 16px/1 var(--bml-body,Inter,system-ui,sans-serif);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,opacity .3s}
+.bwg-b[hidden],.bwo-in[hidden]{display:none}
+.bwg-b:hover{background:#1626d8}
+.bwg-b.is-quiet{background:#fff;color:#0b0d1a}
+.bwg-b.is-quiet:hover{color:#2536F5}
+.bwg-b:focus-visible{outline:2px solid #2536F5;outline-offset:3px}
+.bwo.has-guide:not(.is-visit) .bwo-in{left:calc(clamp(16px,2.4vw,28px) + 72px + 178px);background:#fff;color:#0b0d1a}
+.bwo.has-guide:not(.is-visit) .bwo-in:hover{color:#2536F5}
+.bwo.is-look .bwg-b,.bwo.is-talk .bwg-b,.bwo.is-talk .bwg-say,.bwo.is-panel .bwg-b,.bwo.is-panel .bwg-say,.bwo.is-moving .bwg-b,.bwo.is-moving .bwg-say,.bwo[data-place="out"] .bwg-b,.bwo[data-place="out"] .bwg-say{opacity:0!important;visibility:hidden}
+.bwg-b.is-pin{left:0;top:0;bottom:auto;transition:background .2s}.bwg-b.is-pin.is-aim{background:#1626d8}.bwo.is-look:not(.is-talk):not(.is-panel):not(.is-moving) .bwg-b.is-pin{opacity:1!important;visibility:visible}
+.bwo.is-pot .bwp-n:has(.bwp-f){opacity:0!important}
+.bwo.is-tour .bwo-l,.bwo.is-tour .bwo-r,.bwo.is-tour .bwr-hint,.bwo.is-tour .bwo-in{visibility:hidden}
+.bwo.is-her .bwr-view,.bwr-view.is-her{cursor:pointer}
+@media (min-width:700px){.bwo .bwr-hint{bottom:94px;left:auto;right:28px;transform:none}}
+@media (max-width:699px){.bwo .bwr-hint{bottom:82px}.bwo.is-in-room .bwr-hint{bottom:140px}.bwg-b{bottom:16px;left:80px}.bwo.has-guide:not(.is-visit) .bwo-in{bottom:76px;left:80px}} /* a phone has no room for 2 buttons beside the music */
+@media (prefers-reduced-motion:reduce){.bwg-say,.bwg-b{transition:none}}
+/* first person: the crosshair presses the door. The button stays for the Tab key and shows itself only then */
+.bwd-go.is-key{left:calc(clamp(16px,2.4vw,32px) + 104px);top:clamp(16px,2.4vw,28px);width:auto;min-height:44px;padding:0 20px;background:#fff;color:#0b0d1a;font:600 16px/44px var(--bml-body,Inter,system-ui,sans-serif);opacity:0;pointer-events:none}
+.bwd-go.is-key::before{content:attr(aria-label)}
+.bwd-go.is-key:focus-visible{opacity:1;pointer-events:auto}
+.bwo .bwo-in{display:none!important} /* pressing the door is walking in: there is no other button for it */
+.bwd-veil{position:absolute;inset:0;z-index:6;background:#fcfcfc;opacity:0;visibility:hidden;pointer-events:none}
+
+/* 23 Dec 2026: the way in (office-enter.js) */
+.bwe{position:absolute;inset:0;z-index:40;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(20px,3.4vh,34px);padding:24px;background:#fafafa;opacity:0;transition:opacity .45s ease;cursor:default}
+.bwe.is-on{opacity:1}
+.bwe.is-open{opacity:0;pointer-events:none;transition:opacity .85s cubic-bezier(.4,0,.2,1)}
+.bwe-i{width:clamp(88px,14vh,128px)}
+.bwe-n{margin:0;font:100 clamp(54px,8.4vw,124px)/1 "BM Room",Jost,sans-serif;letter-spacing:.01em;color:rgba(11,13,26,.62);white-space:nowrap}
+.bwe-b{display:flex;gap:12px;transition:opacity .35s ease}
+.bwe-b button{min-height:52px;padding:0 26px;border:0;border-radius:4px;background:#fff;box-shadow:0 8px 26px rgba(20,28,90,.10);color:#0b0d1a;font:600 17px/1 var(--bml-body,Inter,system-ui,sans-serif);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s,transform .2s}
+.bwe-b button:hover{color:#2536F5}
+.bwe-b .is-1{background:#2536F5;color:#fff;box-shadow:none}
+.bwe-b .is-1:hover{background:#1626d8;color:#fff}
+.bwe-b button:active{transform:scale(.98)}
+.bwe-b button:focus-visible{outline:2px solid #2536F5;outline-offset:3px}
+.bwe:not(.is-keys) button:focus-visible{outline:none}
+.bwe.is-picked .bwe-b{opacity:0;pointer-events:none}
+.bwl{position:absolute;z-index:12;left:50%;bottom:clamp(20px,3vw,34px);width:44px;margin-left:-22px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
+.bwl.is-on{opacity:1;transform:none}
+.bwo.is-enter .bwr-hint,.bwo.is-enter .bwn-b{visibility:hidden}
+@media (max-width:699px){.bwe-b{flex-direction:column;width:min(330px,100%)}}
+/* the menu, only when it is wanted (office-menu.js) */
+.bwn-b{position:absolute;z-index:9;right:clamp(8px,1.8vw,24px);top:clamp(16px,2.4vw,28px);min-width:44px;min-height:44px;padding:0 12px;border:0;background:none;color:#0b0d1a;font:600 16px/1 var(--bml-body,Inter,system-ui,sans-serif);text-shadow:0 0 6px #fff,0 0 12px #fff;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .3s,color .2s}
+.bwn-b:hover{color:#2536F5}
+.bwn-b:focus-visible{outline:2px solid #2536F5;outline-offset:2px;border-radius:4px}
+.bwo.is-look .bwn-b,.bwo.is-panel .bwn-b,.bwo.is-menu .bwn-b,.bwo.is-moving .bwn-b{opacity:0;visibility:hidden}
+@media (max-width:759px){.bwo.is-talk .bwn-b{visibility:hidden}}
+#bmSiteNav.bwn{position:fixed;left:0;right:0;top:0;z-index:1000;height:auto;transform:translateY(-120px);opacity:0;visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .3s,visibility 0s .42s}
+#bmSiteNav.bwn.is-down{transform:none;opacity:1;visibility:visible;transition:transform .42s cubic-bezier(.2,.8,.2,1),opacity .2s,visibility 0s}
+.bwn-s{position:fixed;inset:0;z-index:999;background:rgba(11,13,26,.10);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.bwn-s.is-on{opacity:1;visibility:visible;transition:opacity .3s,visibility 0s}
+/* every way back says its key, where there are keys */
+/* at the end of the tour: 2 ways to talk (office-guide.js) */
+.bwg-2{position:absolute;z-index:9;left:50%;bottom:clamp(22px,4.4vh,52px);display:flex;gap:12px;transform:translateX(-50%)}
+.bwg-2[hidden]{display:none}
+.bwg-2 button{min-height:52px;padding:0 24px;border:0;border-radius:4px;background:#fff;box-shadow:0 10px 30px rgba(20,28,90,.16);color:#0b0d1a;font:600 17px/1 var(--bml-body,Inter,system-ui,sans-serif);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.bwg-2 button:first-child{background:#2536F5;color:#fff}
+/* 3 answers to a question of hers: all alike, none is the right one (24 Dec 2026) */
+.bwg-2 button[hidden]{display:none}
+.bwg-2.is-many button:first-child{background:#fff;color:#0b0d1a}
+.bwg-2.is-many button:hover,.bwg-2.is-many button:first-child:hover{background:#2536F5;color:#fff}
+.bwg-2:not(.is-many) button:nth-child(2):hover{color:#2536F5}
+.bwg-2 button:first-child:hover{background:#1626d8}
+.bwg-2 button:last-child:hover{color:#2536F5}
+.bwg-2 button:focus-visible{outline:2px solid #2536F5;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.bwg-2 button::after{content:attr(data-k);margin-left:12px;font-weight:500;font-size:14px;opacity:.6}}
+.bwo.is-talk .bwg-2,.bwo.is-panel .bwg-2,.bwo.is-moving .bwg-2{visibility:hidden}
+@media (max-width:699px){.bwg-2{flex-direction:column;left:16px;right:16px;bottom:84px;transform:none}}
+@media (prefers-reduced-motion:reduce){.bwe,.bwl,#bmSiteNav.bwn,.bwn-s{transition:none}}
+
+/* your hand, where her hair, her hand, her collar and her tie can be touched (office-touch.js) */
+.bwt-h{position:absolute;left:0;top:0;z-index:8;width:0;height:0;pointer-events:none;opacity:0;transition:opacity .16s}
+.bwt-h.is-on{opacity:1}
+.bwt-h i{position:absolute;left:-17px;top:-15px;width:34px;height:34px;filter:drop-shadow(0 2px 5px rgba(16,22,80,.28))}
+.bwt-h svg{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#0f1228;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.bwt-h .s,.bwt-h.is-shut .o{opacity:0}.bwt-h.is-shut .s{opacity:1}
+.bwt-r{position:absolute;left:-46px;top:-46px;width:92px;height:92px;z-index:7;box-sizing:border-box;border:2px solid #2536F5;border-radius:50%;opacity:0;pointer-events:none}
+.bwo.is-hand .bwo-x::before,.bwo.is-hand .bwo-x::after{opacity:0!important}
+
+
+.bwo{--bu-e:clamp(16px,2.4vw,32px);--bu-s:0 8px 26px rgba(20,28,90,.12)}
+.bwo .bwd-back,.bwo.is-live .bwr-back,.bwo .bwq-back,.bwo .bwn-b,.bwo .bwm .bwm-b,.bwo .bwg-b,.bwo .bwg-2 button,.bwo .bwe-b button,.bwo .bwd-go.is-key,.bwo .bwr-card-go{box-sizing:border-box;min-height:48px;padding:0 22px;border-radius:4px;box-shadow:var(--bu-s);font:600 16px/1 var(--bml-body,Inter,system-ui,sans-serif);text-shadow:none}
+.bwo .bwd-back,.bwo.is-live .bwr-back,.bwo .bwq-back{display:inline-flex;align-items:center;gap:8px;padding:0 20px 0 14px;background:#fff}
+.bwo .bwd-back[hidden]{display:none}
+.bwo .bwd-back svg,.bwo .bwr-back svg,.bwo .bwq-back svg{width:20px;height:20px;flex:none}
+.bwo .bwd-back,.bwo.is-live .bwr-back{left:var(--bu-e);top:var(--bu-e)}
+
+.bwo .bwr-back,.bwo.is-live .bwr-back{background:#2536F5;color:#fff;box-shadow:0 10px 26px rgba(37,54,245,.28)}
+.bwo .bwr-back:hover{background:#1626d8;color:#fff}
+@keyframes bwrOut{0%,100%{translate:0 0}30%{translate:-6px 0}65%{translate:2px 0}}
+.bwo.is-talk .bwr-back{animation:bwrOut .9s ease-in-out 9s 1}
+.bwo .bwr-end{order:0;flex:none;align-self:flex-end;display:grid;place-items:center;width:44px;height:44px;margin:-6px -6px -14px 0;padding:0;border:0;border-radius:4px;background:none;color:#5a6079;cursor:pointer;transition:color .18s,background-color .18s;-webkit-tap-highlight-color:transparent}
+.bwo .bwr-end svg{width:22px;height:22px}
+.bwo .bwr-end:hover{background:#F3F4F8;color:#0b0d1a}
+.bwo .bwr-end:focus-visible{outline:2px solid #2536F5;outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){.bwo.is-talk .bwr-back{animation:none}}
+.bwo .bwn-b{right:var(--bu-e);top:var(--bu-e);background:#fff}
+.bwo .bwm{right:var(--bu-e);bottom:var(--bu-e)}
+@media (max-width:699px){.bwo.is-visit .bwm .bwm-b{width:48px;padding:0}}
+.bwo.is-live .bha .bha-snd:not(.is-spk),.bwo.is-live.is-away .bha-stage .bha-snd.is-spk{left:var(--bu-e)!important;bottom:var(--bu-e)!important}
+.bwo .bwg-b{left:calc(var(--bu-e) + 60px);bottom:var(--bu-e)}
+.bwo .bwg-b.is-pin{left:0;top:0;bottom:auto}
+
+.bwo.is-live:not([data-place="out"]) .bwr-p.bwp-hana .bwp-t{display:block}
+.bwo.is-live:not([data-place="out"]) .bwr-p.bwp-hana .bwp-n{gap:9px;font-size:19px;color:#454b62}
+.bwo.is-live:not([data-place="out"]) .bwr-p.bwp-hana .bwp-w{font-weight:500;animation:none}
+.bwo.is-live:not([data-place="out"]) .bwr-p.bwp-hana:is(:hover,:focus-visible,.is-near) .bwp-n{color:#2536F5}
+.bwo.is-live:not([data-place="out"]) .bwr-p.bwp-hana:not(:hover):not(:focus-visible):not(.is-aim):not(.is-near) .bwp-w,.bwo.is-live:not([data-place="out"]):has(.bwg-say.is-on) .bwr-p.bwp-hana :is(.bwp-t,.bwp-w),.bwo.is-live:not([data-place="out"]) .bwr-p.bwp-hana.is-dot :is(.bwp-t,.bwp-w){display:none}
+.bwo .bwq-back{box-shadow:none;background:#F3F4F8}
+.bwo .bwr-card-go{box-shadow:none;min-height:52px}
+.bwo .bwo-x b{border-radius:4px;box-shadow:var(--bu-s)}
+.bwo .bwg-say p,.bwo.is-live .bha-say p{border-radius:8px;padding:12px 20px 13px}
+.bwo .bwm-l,.bwo .bwq-in,.bwo .bwr-card,.bwo.is-live .bwr-talk .bha-chat{border-radius:8px}
+@media (max-width:699px){.bwo .bwg-b{bottom:var(--bu-e);left:calc(var(--bu-e) + 60px)}.bwo .bwg-2{left:var(--bu-e);right:var(--bu-e);bottom:84px}.bwo.is-live.is-talk .bha-snd:not(.is-spk),.bwo.is-live.is-away.is-talk .bha-stage .bha-snd.is-spk{left:auto!important;right:var(--bu-e)!important;top:var(--bu-e)!important;bottom:auto!important}}
+
+/* 23 Dec 2026, midday: her mark speaks with her. It stands left of her words, and shows how she means them (assets/hana/face.js) */
+.bwo .bwg-say p{display:flex;align-items:flex-start;gap:12px}
+.bwg-f{flex:none;display:block;width:34px;height:34px;margin:-3px 0 -6px -6px}
+.bwp-f img,.bwp-f svg{display:block;width:100%;height:100%}
+.bwo .bwo-tip{border-radius:4px;padding:9px 20px 10px;box-shadow:var(--bu-s)}
+.bwo .bwo-do{border-radius:4px;padding:0 20px;box-shadow:var(--bu-s)}
+@media (max-width:699px){.bwo .bwo-tip{bottom:86px;box-sizing:border-box;width:max-content;max-width:calc(100% - 32px);white-space:normal;text-align:center;text-wrap:balance}   /* a narrow window: 2 lines, never cut at the edge */}
+.bwo .bha .bha-stage .bha-snd,.bwo .bha .bha-snd{border-radius:4px!important;background:#fff!important;color:#0b0d1a!important;box-shadow:var(--bu-s)!important}
+
+/* while you hold her hand no label stands on it */
+.bwo.is-hold .bwo-x b{visibility:hidden}
+
+/* 23 Dec 2026, 13:55: in the rooms the round Music button at the bottom right plays and picks the song, so the corner keeps only her voice. On the services table the name is written on the table: the words of the crosshair stand above the thing, not on the name */
+.bwo.is-live.is-away .bha .bha-snd--m,.bwo.is-live.is-away .bha-song{display:none!important}
+.bwo.is-live .bha .bha-snd--m:not(.is-spk){display:none!important}
+.bwo .bwo-x.is-up b{top:auto;bottom:clamp(84px,13vh,140px)}
+.bwo .bwo-x.is-who.is-who b,.bwo.is-free .bwo-x.is-who.is-hit.is-who b{left:var(--wx,0);top:var(--wy,26px);right:auto;bottom:auto;transform:translate(-50%,-50%);transition:opacity .16s}
+.bwo:has(.bwo-x.is-who.is-hit) .bwr-p:not(.is-aim):not(.bwp-hana) .bwp-n{opacity:0}
+
+/* 23 Dec 2026, 14:10: at the door her mark is alive (office-enter.js, her): she smiles, asks, and answers the button you point at. The buttons carry a sign: sound, no sound */
+.bwe-i.is-her{position:relative;width:clamp(88px,14vh,128px);cursor:pointer}
+.bwe-s{position:absolute;left:50%;bottom:calc(100% + 16px);margin:0;padding:11px 18px;border-radius:4px;background:#fff;box-shadow:var(--bu-s,0 8px 26px rgba(20,28,90,.10));color:#0f1228;font:400 18px/1.35 Fraunces,Georgia,serif;white-space:nowrap;opacity:0;transform:translate(-50%,6px) scale(.96);transform-origin:50% 100%;transition:opacity .25s ease,transform .35s cubic-bezier(.2,.9,.3,1.2);pointer-events:none}
+.bwe-s.is-on{opacity:1;transform:translate(-50%,0)}
+.bwe-s span{display:inline-block;animation:bwe-w .22s ease both;animation-delay:calc(var(--i)*120ms)}
+@keyframes bwe-w{from{opacity:0;transform:translateY(5px)}}
+.bwe-b button{display:inline-flex;align-items:center;justify-content:center;gap:10px}
+.bwe-b svg{flex:0 0 22px;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+@media (prefers-reduced-motion:no-preference){.bwe-b .is-1 .w1{animation:bwe-v 1.6s ease-in-out infinite}.bwe-b .is-1 .w2{animation:bwe-v 1.6s ease-in-out .22s infinite}}
+@media (prefers-reduced-motion:reduce){.bwe-s span{animation:none}}
+@keyframes bwe-v{0%,100%{opacity:1}50%{opacity:.28}}
+
+/* 23 Dec 2026, 14:10: 1 bubble at her desk: her mark, then her words. The mark over her head steps back while it is there */
+.bwo.is-live .bha-stage .bha-say{display:flex;align-items:center;gap:11px;padding:9px 20px 9px 10px;border-radius:4px;background:#fff;box-shadow:var(--bu-s)}
+.bwo.is-live .bha-stage .bha-say p{padding:0!important;background:none!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bwo.is-live .bha-stage .bha-say .bwg-f{order:-1;width:36px;height:36px;margin:0}
+.bwo[data-place="out"]:has(.bha-say.is-on) .bwp-hana{visibility:hidden!important}
+/* 23 Dec 2026, 14:20: she holds your hand by the wrist and carries it away (office-touch.js, take): the wrist end goes into her fingers */
+.bwt-h.is-held i{left:-19px;top:-30px;width:38px;height:38px;transform-origin:50% 88%;-webkit-mask-image:linear-gradient(to top,transparent 6%,#000 34%);mask-image:linear-gradient(to top,transparent 6%,#000 34%)}
+/* 23 Dec 2026: while she walks back to her chair nobody is at the desk */
+.bwo.is-gone .bwp-hana,.bwo.is-gone:not(.is-talk) .bha-stage .bha-say{visibility:hidden!important}
+.bwo.is-gone .bha-stage{pointer-events:none}
+
+.bwo.is-live .bwr-p.bwp-hana .bwp-n{min-height:52px;font-size:19px;line-height:1.2;transform:translateX(-50%) scale(calc(1 + .07*var(--nk,0)));transform-origin:50% 100%;transition:transform .24s cubic-bezier(.2,.8,.3,1),color .2s}
+@supports (transform:translateX(round(-50%,1px))){.bwo.is-live .bwr-p.bwp-hana .bwp-n{transform:translateX(round(-50%,1px)) scale(calc(1 + .07*var(--nk,0)))}}
+.bwo.is-live .bwr-p.bwp-hana:is(:focus-visible,.is-aim) .bwp-n{--nk:1}
+.bwo.is-live[data-place="out"] .bwr-p.bwp-hana .bwp-n{bottom:0;height:56px;gap:12px;padding:0 22px 0 10px;border-radius:4px;background:#fff;box-shadow:var(--bu-s);text-shadow:none}
+.bwo.is-live[data-place="out"] .bwr-p.bwp-hana .bwp-n::before{display:none}.bwo.is-live[data-place="out"] .bwr-p.bwp-hana .bwp-f{filter:none}
+/* between 2 of her lines the whole button waits .9 s, not only its words: a white plate with nothing in it was seen. On a phone her lines stand below the picture, so there it simply stays */
+.bwo.is-live[data-place="out"] .bwr-p.bwp-hana .bwp-n{transition:opacity .25s .9s,transform .24s cubic-bezier(.2,.8,.3,1),color .2s}.bwo.is-live[data-place="out"]:not(.is-ph):has(.bha-say.is-on) .bwr-p.bwp-hana .bwp-n{opacity:0;transition:none}.bwo.is-live[data-place="out"] .bwr-p.bwp-hana .bwp-w{animation:none}
+.bwo.is-ph.is-live[data-place="out"]:not(.is-talk):not(.is-gone):not(.is-panel) .bwr-p.bwp-hana{visibility:visible!important}.bwo.is-ph.is-live[data-place="out"]:not(.is-talk):not(:has([data-spk])) .bwr-p.bwp-hana{pointer-events:auto!important}.bwo.is-ph.is-live[data-place="out"]:has(.bha-say.is-on) .bwr-p.bwp-hana .bwp-w{display:block}
+@media (prefers-reduced-motion:reduce){.bwo.is-live .bwr-p.bwp-hana .bwp-n{transition:none}}
+.bwg-f{width:38px;height:38px;margin:-6px 0 -8px -6px}
+.bwo.is-live .bha-stage .bha-say .bwg-f{width:38px;height:38px}          
+/* 23 Dec 2026, 19:20: her bubble starts the talk, like "Talk to me"; the plate has 10 px more to press on every side */
+.bwo.is-live[data-place="out"]:not(.is-talk):not(.is-moving) .bha-stage .bha-say.is-on{pointer-events:auto;cursor:pointer}
+.bwo.is-live .bwr-p.bwp-hana .bwp-n::after{content:"";position:absolute;inset:-10px}
+/* 23 Dec 2026, 14:50: the round sound button in the corner is white, so its icon is blue: it was white on white when her voice is on */
+.bwo .bha .bha-stage .bha-snd:not(.is-spk)::before,.bwo.is-live.is-away .bha .bha-stage .bha-snd.is-spk::before{display:none!important}
+.bwo .bha .bha-stage .bha-snd:not(.is-spk)[aria-pressed="true"],.bwo.is-live.is-away .bha .bha-stage .bha-snd.is-spk[aria-pressed="true"]{background:#2536F5!important}
+.bwo .bha .bha-stage .bha-snd:not(.is-spk)[aria-pressed="true"] .bha-i,.bwo.is-live.is-away .bha .bha-stage .bha-snd.is-spk[aria-pressed="true"] .bha-i{color:#fff!important;stroke:#fff!important}
+.bwo .bha .bha-stage .bha-snd:not(.is-spk)[aria-pressed="false"] .bha-i,.bwo.is-live.is-away .bha .bha-stage .bha-snd.is-spk[aria-pressed="false"] .bha-i{color:#5B647E!important;stroke:#5B647E!important}
+
+/* the part of her line not written yet had 24 px of air of its own: the bubble was wider than its words */
+.bwo .bha .bha-say .bha-r{padding:0!important;margin:0!important;border:0!important}
+
+
+.bwo .bwg-say p,.bwo.is-live .bha-stage .bha-say,.bwo .bwc-say,.bwo .bwo-tip,.bwo .bwe-s{background:none!important;box-shadow:none!important;border-radius:0!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.bwo .bwg-say p,.bwo .bwc-say,.bwo .bwo-tip{isolation:isolate}
+.bwo .bwg-say p{position:relative;padding:4px 6px}
+.bwo.is-live .bha-stage .bha-say{padding:4px 6px}
+.bwo .bwg-say p::before,.bwo.is-live .bha-stage .bha-say::before,.bwo .bwc-say::before,.bwo .bwo-tip::before{content:"";display:block!important;position:absolute;z-index:-1;inset:-8px -20px;width:auto;height:auto;margin:0;border:0;aspect-ratio:auto;animation:none;border-radius:36px;background:#fff;box-shadow:none;transform:none;opacity:.92;-webkit-filter:blur(13px);filter:blur(13px);pointer-events:none}
+.bwo .bwg-say p,.bwo.is-live .bha-stage .bha-say p,.bwo .bwc-say,.bwo .bwe-s{font:700 clamp(18px,1.4vw,21px)/1.34 Nunito,Inter,system-ui,sans-serif;color:#0b0d1a;text-shadow:0 0 6px #fff,0 0 12px #fff}
+.bwo .bwc-say{min-height:0;padding:4px 6px}
+.bwo .bwo-tip{padding:4px 6px}@media (min-width:900px){.bwo .bwo-tip{margin-left:max(64px,calc(210px - 10vw))}}
+.bwo .bwe-s{padding:0;font-size:20px}
+/* the 2 sound icons on her speaker: 1 blue disc each, side by side, no white plate behind them (the 2 plates ran into each other). Their volume bar comes up over them (sound.js, fader) */
+.bwo.is-live:not(.is-away) .bha .bha-stage .bha-snd.is-spk{background:none!important;box-shadow:none!important}
+.bwo .bha .bha-stage .bha-snd.is-spk:focus-visible{outline-offset:-5px;border-radius:4px}.bwo .bha .bha-stage .bha-snd.is-spk::before{border-radius:4px}
+
+.bwo .bwo-x b{top:clamp(128px,24vh,280px);padding:0;border-radius:0;background:none;box-shadow:none;font-weight:600;font-size:17px;isolation:isolate}
+.bwo .bwo-x b::before{content:"";position:absolute;z-index:-1;inset:-12px -26px;border-radius:50%/60%;background:#fff;filter:blur(12px);opacity:.9}
+/* the hint at the bottom often stands in front of her blazer: a narrow, softer white, so it does not glow on the blue */
+.bwo .bwo-tip::before{inset:0 -10px;border-radius:20px;filter:blur(8px);-webkit-filter:blur(8px);opacity:.8}
+/* 23 Dec 2026, 20:40: the loading screen of every visit. It stands in the page from the first paint; if no script ever comes it goes by itself */
+.bwe.is-load{animation:bwe-gone .6s 45s both}
+@keyframes bwe-gone{to{opacity:0;visibility:hidden}}
+.bwe-b{min-height:52px}
+.bwe-b button{animation:bwe-up .45s cubic-bezier(.2,.8,.3,1) both}
+@keyframes bwe-up{from{opacity:0;transform:translateY(8px)}}
+/* the name waits for its own letters (never a flash of another font), and goes before the room comes, so it never lies over her face */
+@font-face{font-family:"BM Room";src:url(data:font/woff2;base64,d09GMgABAAAAAASsAA8AAAAACGgAAARUAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgSYcLgZgP1NUQVREAGwRCAqEeIQQCxYAATYCJAMoBCAFhBAHIBvjBsjE56PT/zuzu8VsCiIuIz2pVPS6xUm279PpNxB82PvD/UwXCTZvwSn+6Ldui2yggc+Gs75ukgM6YL8nuD26ePNUmaUgAFRQvBREhMzwPgBDIwygHt/WAWRLs/IyYwM/hPpXFCz6I8vISHHfz4Ma/AzQgbwDcLA4HJVnbuXkyk/cx3lUuR/VPD+Nz9WnIR0ZIKAccEsSiBbRuhgYQmUnOsEVlwYj/kUU4oRCAIUVz3Uoh78htNAYHQGwJU6RKRgIkHTqLgX9Aagd57nc8jlhuR14FLWQec3/JzANvIbsVwucw8fJi/RBCOS9Yef2A4UhrzG2XzAk73BvWJ6VSCUICsHjD1JSJRN+GoRg4aQIC9x04pwYGEP61HzkggNFLYbhRxhLWEEE8rmIul7oTuUj5QblYuVC5TzlXOVs5awb63OKCYiiICcFxmM3wM/iPegkmSAzD0YlJ+gr/EoKytr4AhXfnJvL5/L8ytTEFJucnpxmg+spd/GjcRZLJskRqZS4nkjg8DMLS1TIOucIckQyyWLxOA5PJA5iaWKQitwRyZdZLB6HeEQqJa4npg8/S1w/hxxxNoudOUhFLnpE8mUWi9dengxthPH4oDmkiuHDEwlXKjW7eXBdiO9j3zij4njJ2Xez2Kub8N74f141DpEM8aJwd9k7t75z6weXiV8//84d79zx9fMi/sq0T/TctHbQSJetd9hiDDudXYFRc3/3UI9xoj+zojB0MjujJJs398yOmfosU9aeRY+3W5qwQ/hFxVSs0u5gDnW56yyddou+Y6BX0LXv2qRXe3q2Y+Bu3isIXl7wCIKH/+FF9iIm7OpSV1GzZufmbzr7NnVrd257/yj2IivVte1y6Bu69dutDlaqa93l1Dd067dbHQydn3mtUsjqcoWtFsnrsyyGrS5XyGpdzPS6TUG/yW5bMJmCbrcpuGCy2f0mUxBTL7AX2U33DD+rymvfVTbQK+hKd+lbc55H9gvsUjZwicSkB7bbH/1OLuPueuLhP/6NTOdYfsvguC/V2BtH1B0Qb31vtnOPcuD/DwiHct9ZGGnJr5ggxsbCZcqB/18uHPq9eRn5VfxaJ8DdjULyO9TkHQziYQzS2zFIO6Em9WVjDqXXOxqZUINfgiC8T4WzqcHxX2jweryaqwny8bCaIhu3qjk0IzbL96sFlGNVnYZ8TKmy0YV2jmxjrOYwahuLWXUlVGBQRZ2f7cYKljCLZWyCjFlICGMeAwghjGXCJoMIQfbzZazCBK3kjWKeqw9jFTKi0JjJMCRoaPyWILTYAR+2YjNWEIUM9WL8IYgA/7qCZdTCCA16oYcuzTcjDBnt0pCp/N3dQaxBwiwifdLaYjdWsIoDcBGYk7UwQOcTgGU/aqfs24kIVrAXfsyX/U6snRM7AxvlzK1nNkZlCCKLh7CGOQPm7w602/oX4F8QYWFtobeEMQcJfqgh4wCswg+tAW3/SlRdpVwIAxw=) format("woff2");font-weight:100;font-display:block}
+.bwe.is-on .bwe-n{animation:bwe-in .5s ease backwards}
+.bwe .bwe-i,.bwe .bwe-n{transition:opacity .28s ease}
+.bwe.is-open .bwe-i,.bwe.is-open .bwe-n{opacity:0}
+.bwe.is-open{transition-delay:.2s}
+@keyframes bwe-in{from{opacity:0}}
+.bwl.bwl-m{top:50%;bottom:auto;width:clamp(64px,9vh,84px);margin:0;transform:translate(-50%,-50%) scale(.9)}
+.bwl.bwl-m.is-on{transform:translate(-50%,-50%)}
+@media (max-width:640px){.bwe-b{min-height:108px}}
+@media (prefers-reduced-motion:reduce){.bwe-b button,.bwe.is-on .bwe-n{animation:none}}
+/* she asks if she may turn the sound on: her 2 answers at the foot of the picture (office-enter.js) */
+.bws-2{position:absolute;z-index:9;left:50%;bottom:clamp(26px,5vh,56px);display:flex;gap:12px;transform:translateX(-50%);animation:bws-up .4s cubic-bezier(.2,.8,.3,1) both}
+@keyframes bws-up{from{opacity:0;transform:translate(-50%,10px)}}
+.bwo .bws-2 button{box-sizing:border-box;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:#fff;box-shadow:var(--bu-s);color:#0b0d1a;font:600 16px/1 var(--bml-body,Inter,system-ui,sans-serif);white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .2s,color .2s}
+.bwo .bws-2 button:first-child{background:#2536F5;color:#fff}
+.bwo .bws-2 button:first-child:hover{background:#1626d8}
+.bwo .bws-2 button:last-child:hover{color:#2536F5}
+.bws-2 button:focus-visible{outline:2px solid #2536F5;outline-offset:3px}
+.bwo.is-talk .bws-2,.bwo.is-panel .bws-2,.bwo.is-moving .bws-2{display:none}
+.bwo:has(.bws-2) .bwr-hint{visibility:hidden}
+@media (max-width:699px){.bws-2{bottom:136px}}          /* 25 Dec 2026: 92 px touched the microphone button on phones */
+@media (prefers-reduced-motion:reduce){.bws-2{animation:none}}
+
+/* 23 Dec 2026, 21:15, "should have on off sound and music right": the 2 switches in the music panel */
+.bwm-r{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px}
+.bwm-r>:first-child{flex:1;transition:opacity .2s}
+.bwm-r.is-off input{opacity:.4}
+.bwo .bwm .bwm-r .bwm-t{flex:none;box-sizing:border-box;display:block;width:44px;min-height:26px;height:26px;padding:3px;border-radius:4px;background:#CDD3E4;transition:background .18s}
+.bwo .bwm .bwm-r .bwm-t i{display:block;width:20px;height:20px;border-radius:2px;background:#fff;box-shadow:0 1px 4px rgba(20,28,90,.3);transition:transform .18s}
+.bwo .bwm .bwm-r .bwm-t[aria-checked="true"]{background:#2536F5}
+.bwo .bwm .bwm-r .bwm-t[aria-checked="true"] i{transform:translateX(18px)}
+.bwo .bwm .bwm-r .bwm-t:focus-visible{outline-offset:3px;border-radius:4px}
+/* 23 Dec 2026, 23:10: the loading icon. Her whole mark, eyes that follow the bar and blink, and the bar. Only transforms and opacity, each on its own layer: it never stops while the 3D is unpacked */
+.bwi{--b:4px;display:block}
+.bwi-h{position:relative;width:100%;aspect-ratio:1;will-change:transform}
+.bwi-h svg{display:block;width:100%;height:100%;overflow:visible}
+.bwi-e{position:absolute;inset:0;will-change:transform}
+.bwi-e i{position:absolute;left:35.42%;top:53.13%;width:8.34%;height:13.34%;border-radius:99px;background:#0f1228;will-change:transform}
+.bwi-e i+i{left:57.29%}
+.bwi-b{position:relative;height:var(--b);margin-top:18%;border-radius:99px;background:rgba(15,15,15,.08);overflow:hidden;transform:translateZ(0);transition:opacity .3s ease}
+.bwi-b i{position:absolute;inset:0;border-radius:99px;background:#2536f5;transform:translateX(-100%);will-change:transform}
+.bwi.is-go .bwi-b i{animation:bwi-go 24s cubic-bezier(.06,.62,.12,1) forwards}
+.bwi.is-go .bwi-e{animation:bwi-look 24s cubic-bezier(.06,.62,.12,1) forwards}
+.bwi.is-go .bwi-e i{animation:bwi-blink 3.4s linear .9s infinite}
+.bwi.is-full .bwi-b{opacity:0}
+.bwi.is-full .bwi-h{animation:bwi-hop .5s cubic-bezier(.3,.7,.3,1)}
+@keyframes bwi-go{from{transform:translateX(-100%)}to{transform:translateX(-4%)}}
+@keyframes bwi-look{from{transform:translate(-3.2%,2.6%)}to{transform:translate(3.2%,2.6%)}}
+@keyframes bwi-blink{0%,4.5%,100%{transform:scaleY(1)}2.2%{transform:scaleY(.1)}}
+@keyframes bwi-hop{40%{transform:translateY(-5%)}}
+.bwl.bwi{--b:3px}
+.bwl.bwl-m{--b:4px}
+@media (prefers-reduced-motion:reduce){.bwi.is-go .bwi-e,.bwi.is-go .bwi-e i,.bwi.is-full .bwi-h{animation:none}}
+
+/* 24 Dec 2026: the loading screen is her icon, nothing else. She is pale and fills with her blue from the foot up (.bwi-b = the pale veil, it goes up); she blinks, looks round and breathes, and smiles with her eyes when the room is there */
+.bwi.bwe-i,.bwi.bwl{height:auto;filter:none}
+.bwi.bwe-i,.bwe-i.is-her{position:relative;width:clamp(132px,23vh,216px)}
+.bwi.bwl{--b:0px}
+.bwi .bwi-b{position:absolute;left:0;top:0;width:100%;height:auto;aspect-ratio:1;margin:0;border-radius:0;background:none;overflow:hidden;pointer-events:none;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill-rule='evenodd' stroke='%23000' stroke-width='.5' d='M24 3C12 3 5 11.3 5 22.5V39.5C5 42.8 7.2 45 10.5 45H37.5C40.8 45 43 42.8 43 39.5V22.5C43 11.3 36 3 24 3ZM18.5 14.5C16.8 18.7 14.5 21.6 12 23.5V26.5C12 33.4 17.4 38.5 24 38.5S36 33.4 36 26.5V24.5C28.9 23.7 22.6 20.2 18.5 14.5Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill-rule='evenodd' stroke='%23000' stroke-width='.5' d='M24 3C12 3 5 11.3 5 22.5V39.5C5 42.8 7.2 45 10.5 45H37.5C40.8 45 43 42.8 43 39.5V22.5C43 11.3 36 3 24 3ZM18.5 14.5C16.8 18.7 14.5 21.6 12 23.5V26.5C12 33.4 17.4 38.5 24 38.5S36 33.4 36 26.5V24.5C28.9 23.7 22.6 20.2 18.5 14.5Z'/%3E%3C/svg%3E") 0 0/100% 100% no-repeat}
+.bwi .bwi-b i{inset:0 0 auto;height:112%;border-radius:0;background:linear-gradient(#fafafa 88%,rgba(250,250,250,0));opacity:.86;transform:translate3d(0,0,0)}
+.bwi.is-go .bwi-b i{animation:bwi-up 24s cubic-bezier(.06,.62,.12,1) forwards}
+.bwi.is-go .bwi-h{animation:bwi-air 2.4s ease-in-out infinite alternate}
+.bwi.is-go .bwi-b{animation:bwi-air 2.4s ease-in-out infinite alternate}
+.bwi.is-go .bwi-e{animation:bwi-round 6.4s ease-in-out infinite}
+.bwi-e i::after{content:"";position:absolute;left:-14%;right:-14%;top:42%;height:86%;border-radius:50%;background:#fff;transform:scaleY(0);transform-origin:50% 100%;transition:transform .16s ease}
+.bwi.is-full .bwi-e i::after{transform:none}
+.bwi.is-full .bwi-e i{animation:none}
+@keyframes bwi-up{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-94%,0)}}
+@keyframes bwi-air{to{transform:translate3d(0,-2.6%,0)}}
+@keyframes bwi-round{0%,14%{transform:translate3d(0,1%,0)}22%,40%{transform:translate3d(-3.4%,1.4%,0)}48%,66%{transform:translate3d(3.4%,1.4%,0)}74%,88%{transform:translate3d(1%,-2.2%,0)}100%{transform:translate3d(0,1%,0)}}
+@media (prefers-reduced-motion:reduce){.bwi.is-go .bwi-h,.bwi.is-go .bwi-b,.bwi.is-go .bwi-e,.bwi.is-go .bwi-e i{animation:none}}
+/* 24 Dec 2026: closer and further while you talk to her. A phone has 2 fingers for it */
+.bwo .bwz{position:absolute;z-index:9;left:var(--bu-e);top:50%;display:grid;gap:4px;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s}
+.bwo.is-talk:not(.is-panel) .bwz{opacity:1;visibility:visible;transition:opacity .3s}
+.bwz button{display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:4px;background:#fff;color:#0b0d1a;box-shadow:var(--bu-s);cursor:pointer;touch-action:none;transition:background .2s,color .2s}
+.bwz button:hover,.bwz button:focus-visible{background:#2536F5;color:#fff;outline:0}
+.bwz svg{width:20px;height:20px}
+@media (max-width:759px),(hover:none){.bwo .bwz{display:none}}
+
+/* 25 Dec 2026: in a window under 1340 wide her 2 or 3 answers lay over "Speak to Hana". They stand 1 row higher */
+@media (min-width:700px) and (max-width:1340px){.bwo .bwg-2,.bwo .bws-2{bottom:calc(var(--bu-e) + 64px)}}          /* 26 Dec 2026: the bar is wider, up to 1799 now: office-panels.js */
+
+/* 25 Dec 2026: the Tab key could slide the picture of the room out of its frame (hidden still scrolls by itself, clip does not) */
+.bwo .bwr-view,.bwr-view{overflow:clip}
+
+/* 25 Dec 2026: the picture has nothing on it while you look (office-menu.js, tools/hana/calm-1430) */
+.bwo.is-calm .bwd-back,.bwo.is-calm .bwn-b{opacity:0;transition:opacity .6s}
+@media (prefers-reduced-motion:reduce){.bwo.is-calm .bwd-back,.bwo.is-calm .bwn-b{transition:none}}
+
+/* 26 Dec 2026: the round sound buttons of the desk are not used in this room: her voice and the music stand in the bar (office-panels.js) and on her speaker (helper3d.js) */

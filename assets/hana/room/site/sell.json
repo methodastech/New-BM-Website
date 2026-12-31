@@ -1,0 +1,524 @@
+{
+ "_note": "Every word and price of the white room that sells (23 Dec 2026). Prices: check = the name on the price list (assets/pricing/services.html) or in llms.txt, and what has to stand beside it. whiteroom.py stops when they differ. Change the price list first, then here.",
+ "cover": "Brands, websites, apps and systems, by Brand Method.",
+ "hi": "Hi. What do you need first?",
+ "refund": "Full refund if we miss the agreed date, or if a real part of the agreed work is missing. A delay from your side moves the date.",
+ "button": "WhatsApp us",
+ "back": "Back",
+ "yours": "Your company",
+ "costs": {
+  "a": "A Strategy Sprint: RM4,900 and 2 weeks. We look at your top 5 competitors, your offer and your prices, and you get a 90 day plan. The hours your people do by hand, we look at in an audit.",
+  "check": [
+   "Strategy Sprint",
+   "RM 4,900",
+   "2-week sprint",
+   "top 5 competitors",
+   "90-day plan"
+  ]
+ },
+ "gone": {
+  "ask": "Did it go?",
+  "yes": "Yes",
+  "no": "Not yet",
+  "good": "Good. Amina will answer you.",
+  "again": "Here it is again."
+ },
+ "order": [
+  "brand",
+  "web",
+  "system",
+  "content",
+  "ads",
+  "funding"
+ ],
+ "font": "assets/hana/room/font/jost-300-table.woff2",
+ "services": {
+  "brand": {
+   "word": "Brand",
+   "title": "Brand",
+   "hash": "brand",
+   "ink": "#CC1414",
+   "thing": "brand",
+   "maker": "bazil",
+   "need": "a brand",
+   "name": "Kopi Utara",
+   "field": {
+    "kind": "name",
+    "label": "Your company name"
+   },
+   "lines": {
+    "ask": "Same tea in both. Which one costs more?",
+    "took": "You took {n}. That is what a brand does.",
+    "sketch": "Only a sketch. Yours starts with who you are.",
+    "self": "Same tea. The red one costs more."
+   },
+   "prices": [
+    {
+     "id": "logo",
+     "rm": "RM290",
+     "facts": "A logo, 3 concepts, 5 days",
+     "msg": "Logo Starter, RM290, 5 days",
+     "refund": 1,
+     "form": "../brand-identity-package/?type=unsure#start",
+     "check": [
+      "Logo Starter",
+      "RM 290",
+      "5-day delivery",
+      "3 original logo concepts",
+      "Money-back guaranteed"
+     ]
+    },
+    {
+     "id": "foundation",
+     "rm": "RM7,900",
+     "facts": "Strategy, logo and a 30 page guide, 21 days",
+     "msg": "Brand Foundation, RM7,900, 21 days",
+     "refund": 1,
+     "pick": 1,
+     "form": "../premium-branding/?type=foundation#start",
+     "check": [
+      "Brand Foundation",
+      "RM 7,900",
+      "21-day delivery",
+      "Money-back guaranteed"
+     ]
+    },
+    {
+     "id": "full",
+     "rm": "RM30,000",
+     "facts": "The complete brand, 100+ page book, about 4 weeks",
+     "msg": "Full Brand Architecture, RM30,000, about 4 weeks",
+     "form": "../premium-branding/?type=architecture#start",
+     "check": [
+      "Full Brand Architecture",
+      "RM 30,000",
+      "~4 weeks"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "t": "See our work",
+     "to": "../#work"
+    }
+   ],
+   "h2": "What does a brand cost?",
+   "text": [
+    "A logo is RM290 in 5 days. Strategy, logo and guide together are RM7,900 in 21 days.",
+    "The full brand, with a book of 100+ pages, is RM30,000 and takes about 4 weeks. We decide what your company stands for first, then we draw it. So the logo, the colours and the words all say the same thing, and your team can use them without asking us. At the end you own every file, the editable ones too. Changes are counted in writing before we start, so you know how many you have."
+   ]
+  },
+  "web": {
+   "word": "Website and app",
+   "title": "Website",
+   "hash": "website",
+   "ink": "#137627",
+   "thing": "web",
+   "maker": "haydar",
+   "need": "a website",
+   "pair": "app",
+   "field": {
+    "kind": "name",
+    "label": "Your company name"
+   },
+   "lines": {
+    "ask": "What is your company called?",
+    "ready": "That took {n}. The real one takes 10 days.",
+    "ready_corporate": "That took {n}. The real one takes about 3 weeks.",
+    "ready_launch": "That took {n}. Yours will have real pictures.",
+    "ordered": "Somebody just bought from you.",
+    "ready_growth": "That took {n}. The real one takes 2 weeks."
+   },
+   "prices": [
+    {
+     "id": "launch",
+     "rm": "RM79 a month",
+     "facts": "3 pages. Cancel any time",
+     "msg": "Launch website, RM79 a month",
+     "refund": 1,
+     "form": "../quickhook-website/#start",
+     "llms": [
+      "Launch website, Launch",
+      "then RM79 a month",
+      "3 pages. Cancel any time"
+     ]
+    },
+    {
+     "id": "business",
+     "rm": "RM6,000",
+     "facts": "8+ pages, 10 days",
+     "msg": "Business Website, RM6,000, 10 days",
+     "refund": 1,
+     "pick": 1,
+     "form": "../premium-website/?type=business_site#start",
+     "check": [
+      "Business Website",
+      "RM 6,000",
+      "10-day delivery",
+      "8+ pages",
+      "Money-back guaranteed"
+     ]
+    },
+    {
+     "id": "growth",
+     "rm": "RM10,000",
+     "facts": "15+ pages, 2 weeks",
+     "msg": "Growth Website, RM10,000, 2 weeks",
+     "refund": 1,
+     "form": "../premium-website/?type=business_site#start",
+     "check": [
+      "Growth Website",
+      "RM 10,000",
+      "2-week delivery",
+      "15+ pages",
+      "Money-back guaranteed"
+     ]
+    },
+    {
+     "id": "corporate",
+     "rm": "RM20,000",
+     "facts": "30+ pages, about 3 weeks",
+     "msg": "Corporate Website, RM20,000, about 3 weeks",
+     "form": "../premium-website/?type=business_site#start",
+     "check": [
+      "Corporate Website",
+      "RM 20,000",
+      "~3 weeks",
+      "30+ page"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "t": "{builds} live builds",
+     "to": "../#tech-portfolio"
+    }
+   ],
+   "h2": "What does a website cost?",
+   "text": [
+    "A Business Website with 8+ pages is RM6,000 and takes 10 days. A small one is RM79 a month.",
+    "With 15+ pages it is RM10,000 and takes 2 weeks. A site with 30+ pages is RM20,000 and takes about 3 weeks. We write the words with you on a call, so you never have to start from an empty page. Forms and WhatsApp are wired in, so a visitor can reach you in 1 press. It works on a phone first, because that is where most people will open it. When it is paid, the website is yours, with the files. With the monthly one you can stop at any time."
+   ]
+  },
+  "app": {
+   "title": "App",
+   "hash": "app",
+   "ink": "#137627",
+   "thing": "web",
+   "mode": "app",
+   "maker": "haydar",
+   "need": "an app",
+   "pair": "web",
+   "field": {
+    "kind": "name",
+    "label": "Your company name"
+   },
+   "lines": {
+    "ask": "This is your side of the shop.",
+    "ordered": "Another order. You did nothing."
+   },
+   "prices": [
+    {
+     "id": "build",
+     "rm": "RM14,000",
+     "facts": "iPhone and Android, with your own dashboard. About 3 weeks",
+     "msg": "App Build, RM14,000, about 3 weeks",
+     "pick": 1,
+     "form": "../app-package/?type=build#start",
+     "check": [
+      "App Build",
+      "14,000",
+      "~3 weeks",
+      "iOS and Android"
+     ]
+    },
+    {
+     "id": "custom",
+     "rm": "RM60,000",
+     "facts": "Payments and your own systems. 6+ weeks",
+     "msg": "App Custom, RM60,000, 6+ weeks",
+     "form": "../app-package/?type=custom#start",
+     "check": [
+      "App Custom",
+      "60,000",
+      "6+ weeks"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "t": "{builds} live builds",
+     "to": "../#tech-portfolio"
+    }
+   ],
+   "h2": "What does an app cost?",
+   "text": [
+    "An app for iPhone and Android is RM14,000 and takes about 3 weeks.",
+    "An app with payments that joins your own systems is RM60,000 and takes 6+ weeks. It is 1 build for both phones, with a dashboard where you see orders and people yourself. We agree on every feature before we start, so the price does not move while we work. We also send it to the 2 app stores for you. You press through it before it is built, and at the end the code is yours."
+   ]
+  },
+  "system": {
+   "word": "AI and systems",
+   "title": "AI and systems",
+   "hash": "system",
+   "ink": "#0D6287",
+   "thing": "system",
+   "maker": "eyka",
+   "field": {
+    "kind": "hours",
+    "label": [
+     "People",
+     "Hours a week each"
+    ],
+    "from": [
+     5,
+     3
+    ],
+    "max": [
+     200,
+     40
+    ],
+    "sum": "hours a year"
+   },
+   "lines": {
+    "ask": "How many people do the same thing by hand every week?",
+    "look": "{h} hours a year. We look there first.",
+    "done": "And the one to answer first is on top."
+   },
+   "prices": [
+    {
+     "id": "audit",
+     "rm": "RM2,900",
+     "facts": "Where AI saves you time, and where it does not. About 1 week. Comes off the price if we build it",
+     "short": "Where AI saves you time. Comes off the price if we build it",
+     "msg": "an AI Readiness Audit, RM2,900",
+     "form": "../#contact",
+     "check": [
+      "AI Readiness Audit",
+      "RM 2,900",
+      "~1 week",
+      "credited if you build"
+     ]
+    },
+    {
+     "id": "core",
+     "rm": "RM4,900",
+     "facts": "3 automations, running. About 2 weeks",
+     "msg": "3 automations, RM4,900",
+     "pick": 1,
+     "form": "../#contact",
+     "check": [
+      "Automation Core",
+      "RM 4,900",
+      "~2 weeks"
+     ]
+    },
+    {
+     "id": "custom",
+     "rm": "RM25,000",
+     "facts": "Your tools joined, your numbers live. Scope and date agreed first",
+     "msg": "Automation Custom, RM25,000",
+     "form": "../#contact",
+     "check": [
+      "Automation Custom",
+      "25,000",
+      "scoped"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "t": "Cut my costs",
+     "ask": "How can you help me cut costs?"
+    }
+   ],
+   "h2": "What can AI do in my company?",
+   "text": [
+    "3 automations are RM4,900 and run after about 2 weeks.",
+    "Quotes, follow ups, reports and new customers are the usual places where people type the same thing again. We look at how you work first and show you which hours go where. An AI audit alone is RM2,900 and comes off the price if we build it. When your tools have to be joined and your numbers have to be live, that starts at RM25,000. We hand it over with a guide, so your team runs it without us."
+   ]
+  },
+  "content": {
+   "word": "Content",
+   "title": "Content",
+   "hash": "content",
+   "ink": "#9D2088",
+   "thing": "content",
+   "maker": "azwan",
+   "need": "content",
+   "field": {
+    "kind": "name",
+    "label": "Your company name"
+   },
+   "lines": {
+    "ask": "Press the camera 3 times.",
+    "left2": "Good. 2 more.",
+    "left1": "1 more.",
+    "done": "3 pictures, 20 posts. That is 1 month."
+   },
+   "prices": [
+    {
+     "id": "video",
+     "rm": "RM3,500",
+     "facts": "1 video up to 60 seconds, ready in 7 working days",
+     "msg": "1 video, RM3,500",
+     "form": "../#contact",
+     "check": [
+      "Starter Video",
+      "RM 3,500",
+      "ready in 7 working days",
+      "up to 60 s"
+     ]
+    },
+    {
+     "id": "essential",
+     "rm": "RM3,900 a month",
+     "facts": "12 posts from your own photos, 2 platforms. 3 months or more",
+     "msg": "12 posts a month from our own photos, RM3,900 a month",
+     "form": "../#contact",
+     "check": [
+      "Brand Social · Essential",
+      "3,900",
+      "12 posts",
+      "min. 3 months"
+     ]
+    },
+    {
+     "id": "growth",
+     "rm": "RM6,500 a month",
+     "facts": "20 posts and a half day shoot, 3 platforms. 3 months or more",
+     "msg": "20 posts a month with a shoot, RM6,500 a month",
+     "pick": 1,
+     "form": "../#contact",
+     "check": [
+      "Brand Social · Growth",
+      "6,500",
+      "20 posts",
+      "min. 3 months"
+     ]
+    }
+   ],
+   "links": [
+    {
+     "t": "60 videos a month for 1 client",
+     "to": "../#case-avisenna"
+    }
+   ],
+   "h2": "What does content cost?",
+   "text": [
+    "20 posts a month with a shoot are RM6,500 a month, for 3 months or more.",
+    "With your own photos it is 12 posts for RM3,900 a month. 1 short video is RM3,500 and is ready in 7 working days. We plan the month with you, take the pictures in 1 go, write the words and post them. You see each post before it goes out. At the end of the month you see what people liked, saved and asked, and the next month starts from there."
+   ]
+  },
+  "ads": {
+   "word": "Ads",
+   "title": "Ads",
+   "hash": "ads",
+   "ink": "#6E3A1C",
+   "thing": "ads",
+   "maker": "brian",
+   "field": null,
+   "under": "No markup on your ad spend.",
+   "lines": {
+    "ask": "Look at these 3.",
+    "stay": "You stayed with the {which} one. So the money goes there.",
+    "press": "You picked the {which} one. So the money goes there.",
+    "self": "The one people look at longest gets the money."
+   },
+   "which": [
+    "left",
+    "middle",
+    "right"
+   ],
+   "prices": [
+    {
+     "id": "audit",
+     "rm": "RM1,900",
+     "facts": "We check the ads you run now. About 1 week. Comes off if you continue",
+     "msg": "a Campaign Audit, RM1,900",
+     "form": "../#contact",
+     "check": [
+      "Campaign Audit",
+      "RM 1,900",
+      "~1 week",
+      "credited if you continue"
+     ]
+    },
+    {
+     "id": "manage",
+     "rm": "RM1,900 a month",
+     "facts": "Plus your ad spend. 1 platform, 3 months or more",
+     "msg": "Ads Management, RM1,900 a month plus ad spend",
+     "pick": 1,
+     "form": "../#contact",
+     "check": [
+      "Ads Management",
+      "1,900",
+      "/mo + ad spend",
+      "min. 3 months"
+     ]
+    },
+    {
+     "id": "full",
+     "rm": "RM12,000 a month",
+     "facts": "Plus your ad spend. Meta, Google, TikTok and LinkedIn, 6 months or more",
+     "msg": "Full Performance Marketing, RM12,000 a month plus ad spend",
+     "form": "../#contact",
+     "check": [
+      "Full Performance Marketing",
+      "12,000",
+      "/mo + ad spend",
+      "min. 6 months"
+     ]
+    }
+   ],
+   "links": [],
+   "h2": "What do ads cost?",
+   "text": [
+    "Ads are RM1,900 a month plus your ad spend, for 1 platform and 3 months or more.",
+    "All 4 platforms together, Meta, Google, TikTok and LinkedIn, are RM12,000 a month plus your ad spend. We put no markup on what you spend, you pay the platforms what they charge. Already running ads? We check them for RM1,900 in about 1 week, and that comes off if you continue with us. We show a few pictures at the same time, see which one people stay with, and move the money there."
+   ]
+  },
+  "funding": {
+   "word": "Funding",
+   "title": "Funding",
+   "hash": "funding",
+   "ink": "#2536F5",
+   "thing": "funding",
+   "maker": "",
+   "field": {
+    "kind": "have",
+    "label": "I have",
+    "of": [
+     "Audit and research",
+     "Strategy",
+     "Full prototype",
+     "Presentation deck"
+    ]
+   },
+   "short": [
+    "audit and research",
+    "a strategy",
+    "a prototype",
+    "a deck"
+   ],
+   "lines": {
+    "ask": "What do you have already?",
+    "rest": "The rest we make with you, free. The funder decides.",
+    "all": "You have all 4. We go through them with you, free. The funder decides."
+   },
+   "free": {
+    "rm": "Free.",
+    "facts": "We find the grants, loans and investors that fit, and introduce you."
+   },
+   "prices": [],
+   "form": "../#funding",
+   "links": [],
+   "h2": "Can you help us get funding?",
+   "text": [
+    "Yes, free: the audit, the strategy, the prototype and the deck. The funder decides.",
+    "We find the grants, loans and investors that fit your company, and introduce you. Then we look at what you have already and make the rest with you: research a funder can check, a plan they can follow, a version they can press, and the deck you stand in front of. We never promise that a grant is approved, because that is not ours to give. What we can do is make sure that nothing is missing when you hand it in."
+   ]
+  }
+ }
+}

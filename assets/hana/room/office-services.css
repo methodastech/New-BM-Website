@@ -1,0 +1,39 @@
+/* What we do: the card beside the thing on the long table (office-services.js, 23 Dec 2026). The base is .bwq in office.css, the 1 button of the room is at the end of office-places.css
+   (--bu-e = distance to the screen edges, --bu-s = the shadow). The thing itself stays in sight, so the room is hardly dimmed. --c = the colour of the service, only on its 1 line */
+.bwo .bwsv{--e:var(--bu-e,clamp(16px,2.4vw,32px));justify-content:flex-end;align-items:center;padding:var(--e);background:linear-gradient(270deg,rgba(22,27,58,.16),rgba(22,27,58,0) 62%);cursor:pointer}
+.bwo .bwsv .bwq-in{width:min(480px,100%);max-height:100%;padding:20px 28px 24px;border-radius:8px;cursor:auto;overflow:auto;overscroll-behavior:contain}
+.bwo .bwsv .bwq-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -10px 22px 0;padding:0;background:none}
+/* office-panels.js brings these 2 rules too, but only once the hours or the profile were opened */
+.bwo.is-panel :is(.bwo-in,.bwo-who,.bwo-do,.bha-snd,.bha-vox){visibility:hidden}
+.bwo .bwsv{-webkit-backdrop-filter:none;backdrop-filter:none}
+.bwo .bwsv .bwq-back{min-height:48px;padding:0 20px 0 14px;border-radius:4px;background:#F3F4F8;box-shadow:none}
+.bwo .bwsv .bwq-back:hover{color:#2536F5}
+.bwo .bwsv .bwq-x{width:48px;height:48px;border-radius:4px}
+.bwo .bwsv h2{font:400 clamp(32px,2.6vw,38px)/1.1 Fraunces,Georgia,serif;letter-spacing:-.02em}
+.bwsv p{margin:0}
+.bwsv .bwsv-does{margin-top:8px;font-size:19px;line-height:1.35;font-weight:600;color:var(--c,#2536F5)}
+.bwsv .bwsv-get{margin-top:14px;font-size:17px;line-height:1.55;color:#33384f;text-wrap:pretty}
+.bwsv-f{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 18px;margin:24px 0 0}
+.bwsv-f dt{font:400 25px/1.1 Fraunces,Georgia,serif;letter-spacing:-.015em;white-space:nowrap;color:#0b0d1a;font-variant-numeric:lining-nums}
+.bwsv-f dd{margin:7px 0 0;font-size:15px;line-height:1.38;color:#5a6079}
+.bwsv-go{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.bwo .bwsv :is(.bwsv-go a,.bwsv-go button){box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:4px;background:#F3F4F8;color:#0b0d1a;font:600 16px/1 var(--bml-body,Inter,system-ui,sans-serif);text-decoration:none;white-space:nowrap;cursor:pointer;transition:color .2s,background-color .2s;-webkit-tap-highlight-color:transparent}
+.bwo .bwsv :is(.bwsv-go a,.bwsv-go button):hover{color:#2536F5}
+.bwo .bwsv .bwsv-go a:first-child{background:#2536F5;color:#fff}
+.bwo .bwsv .bwsv-go a:first-child:hover{background:#1626d8;color:#fff}
+.bwo .bwsv :is(a,button):focus-visible{outline:2px solid #2536F5;outline-offset:3px;border-radius:4px}
+@media (max-width:759px){
+  .bwo .bwsv{align-items:flex-end;background:linear-gradient(0deg,rgba(22,27,58,.18),rgba(22,27,58,0) 70%)}
+  .bwo .bwsv .bwq-in{width:100%;height:auto;max-height:68%;padding:14px 18px 18px;border-radius:8px}
+  .bwo .bwsv .bwq-bar{margin:0 -8px 14px 0}
+  .bwo .bwsv h2{font-size:29px}
+  .bwsv .bwsv-does{margin-top:4px;font-size:18px}
+  .bwsv .bwsv-get{margin-top:10px;font-size:16px;line-height:1.5}
+  .bwsv-f{grid-template-columns:minmax(0,1fr);gap:9px;margin-top:16px}
+  .bwsv-f div{display:grid;grid-template-columns:104px minmax(0,1fr);gap:0 12px;align-items:baseline}
+  .bwsv-f dt{font-size:21px}
+  .bwsv-f dd{margin:0}
+  .bwsv-go{gap:8px;margin-top:18px}
+  .bwo .bwsv .bwsv-go :is(a,button){flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){.bwo .bwsv,.bwo .bwsv .bwq-in{transition:none}}

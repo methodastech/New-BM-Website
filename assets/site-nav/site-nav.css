@@ -5,7 +5,7 @@
 .bm-body{font-family:var(--font-body);color:var(--white);line-height:1.5;-webkit-font-smoothing:antialiased;text-rendering:optimizelegibility;}
 a{color: inherit; text-decoration: none;}
 img{display: block; max-width: 100%;}
-.nav{position: fixed; top: 16px; left: 50%; transform: translateX(-50%); width: min(1320px, 100% - 56px); z-index: 80; display: flex; align-items: center;}
+.nav{position: fixed; top: var(--bmx-bar,0px); left: 0px; right: 0px; width: 100%; z-index: 80; display: flex; align-items: center;}
 .nav-bg{position: absolute; inset: 0px; z-index: 0; background: rgba(9, 11, 20, 0.72); backdrop-filter: saturate(170%) blur(20px); border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: rgba(255, 255, 255, 0.09) 0px 1px 0px inset; transition: background 0.3s, box-shadow 0.3s; pointer-events: none;}
 .nav-inner{position: relative; z-index: 1;}
 .nav.scrolled .nav-bg{background: rgba(255, 255, 255, 0.86); box-shadow: rgba(20, 28, 80, 0.1) 0px 10px 34px, rgba(20, 28, 80, 0.05) 0px 0px 0px 1px inset;}
@@ -28,7 +28,7 @@ img{display: block; max-width: 100%;}
 .nav-links a:hover::after{width: 100%;}
 .nav-cta{font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; padding: 9px 22px; background: rgb(255, 255, 255); color: rgb(15, 15, 15); cursor: pointer; transition: background 0.25s, transform 0.2s;}
 .nav-cta:hover{background: rgb(15, 15, 15); color: rgb(255, 255, 255); transform: translateY(-1px);}
-.burger{display: none; width: 46px; height: 46px; border: 0px; background: transparent; color: rgb(91, 140, 255); cursor: pointer; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; transition: transform .4s var(--ease),color .3s;}
+.burger{display: none; width: 46px; height: 46px; border: 0px; background: none; color: rgb(91, 140, 255); cursor: pointer; align-items: center; justify-content: center; -webkit-tap-highlight-color: transparent; transition: transform .4s var(--ease),color .3s;}
 .burger svg{width: 38px; height: 38px; overflow: visible; filter: drop-shadow(rgba(139, 147, 255, 0.5) 0px 0px 6px); transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);}
 .burger:hover{color: rgb(157, 184, 255);}
 .burger:hover svg{transform: rotate(90deg) scale(1.08);}
@@ -56,7 +56,7 @@ img{display: block; max-width: 100%;}
 .m-sub a:last-child{border-bottom: 0px !important; color: var(--accent) !important; font-weight: 600 !important;}
 .m-sub a:hover{color: var(--off-white) !important;}
 .nav{transition: top .5s var(--ease),width .5s var(--ease),transform .45s var(--ease),opacity .35s ease;}
-.nav.scrolled{top: 9px; width: min(1380px, 100% - 30px);}
+.nav.scrolled{top: var(--bmx-bar,0px);}
 .nav-bg{transition: background .4s var(--ease),box-shadow .4s var(--ease),border-color .4s var(--ease),clip-path .4s var(--ease);}
 .nav.scrolled .nav-bg{background: rgba(255, 255, 255, 0.84); backdrop-filter: saturate(180%) blur(22px); border: 1px solid rgba(22, 24, 60, 0.09); box-shadow: rgba(22, 24, 60, 0.13) 0px 16px 44px, rgba(255, 255, 255, 0.75) 0px 1px 0px inset;}
 .nav-logo img{transition: filter .4s var(--ease);}
@@ -129,11 +129,12 @@ img{display: block; max-width: 100%;}
 :host .bm-body .nav-links .bmx-navdd-panel .bmdd-list{grid-template-columns: 1fr 1fr; gap: 6px 20px; width: 100%; align-content: center; display: grid !important;}
 :host .bm-body .nav-links .bmx-navdd-panel .bmx-ddrow{grid-template-columns: 28px minmax(0px, 1fr) !important; column-gap: 14px !important; padding: 9px 12px !important;}
 :host .bm-body .bmdd-ds{text-wrap: pretty;}
-:host .bm-body .nav-dd-panel .bmdd-card-eyebrow{display: none !important;}
-:host .bm-body .nav-dd-panel .bmdd-card-link .bmdd-amp{display: contents !important;}
-:host .bm-body:not(#bm-i1) .bmdd-shell :is(.bmdd-ic, .bmx-ddic),:host .bm-body:not(#bm-i1) .bmdd-shell :is(.bmdd-row--dark, .bmdd-row--light):is(*, :hover) .bmdd-ic,:host .bm-body:not(#bm-i1) .nav-dd .bmx-dd2 .bmdd-row:is(*, :hover) .bmdd-ic{width: 28px !important; height: 28px !important; min-width: 0px !important; flex: 0 0 28px !important; padding: 0px !important; border: 0px !important; border-radius: 0px !important; background: none !important; box-shadow: none !important; display: grid !important; place-items: center !important; color: var(--c,#1a26de) !important; transform: none !important;}
+:host .bm-body .nav-dd:is(:hover, :focus-within, .open) .nav-dd-panel{transform: translateX(-50%) translateY(0px) !important;}
+:host .bm-body:not(#bm-i1) .bmdd-shell :is(.bmdd-ic, .bmx-ddic),:host .bm-body:not(#bm-i1) .bmdd-shell .bmdd-row:is(:hover, :focus-visible) :is(.bmdd-ic, .bmx-ddic),:host .bm-body:not(#bm-i1) .bmdd-shell :is(.bmdd-row--dark, .bmdd-row--light):is(*, :hover) .bmdd-ic,:host .bm-body:not(#bm-i1) .nav-dd .bmx-dd2 .bmdd-row:is(*, :hover) .bmdd-ic{width: 28px !important; height: 28px !important; min-width: 0px !important; flex: 0 0 28px !important; padding: 0px !important; border: 0px !important; border-radius: 0px !important; background: none !important; box-shadow: none !important; display: grid !important; place-items: center !important; color: var(--c,#1a26de) !important; transform: none !important;}
 :host .bm-body:not(#bm-i1) .bmdd-shell :is(.bmdd-ic, .bmx-ddic) svg.bm-mi{transition: transform 0.25s cubic-bezier(0.2, 0.7, 0.2, 1); width: 26px !important; height: 26px !important;}
+:host .bm-body:not(#bm-i1) .bmdd-shell .bmdd-row:is(:hover, :focus-visible) svg.bm-mi{transform: translateY(-1px) scale(1.06);}
 :host .bm-body:not(#bm-i1):not(#bm-i2) .bmdd-shell:not(.bmx-navdd-panel):not(.bmx-dd2) .bmdd-row:is(*, :hover, :focus-visible) .bmdd-ic{width: 42px !important; height: 42px !important; flex: 0 0 42px !important; background: color-mix(in srgb,var(--c,#1a26de) 10%,#fff) !important; border-radius: 0px !important; transition: background 0.25s, color 0.25s !important;}
+:host .bm-body:not(#bm-i1):not(#bm-i2) .bmdd-shell:not(.bmx-navdd-panel):not(.bmx-dd2) .bmdd-row:is(:hover, :focus-visible) .bmdd-ic{background: var(--c,#1a26de) !important; color: rgb(255, 255, 255) !important;}
 :host .bm-body:not(#bm-i1):not(#bm-i2) .bmdd-shell:not(.bmx-navdd-panel):not(.bmx-dd2) .bmdd-ic svg.bm-mi{width: 25px !important; height: 25px !important;}
 :host .bm-body:not(#bm-i1) .nav-mobile .m-sub a{align-items: center; gap: 12px; display: flex !important;}
 :host .bm-body:not(#bm-i1) .nav-mobile .m-sub a::before{display: none !important;}
@@ -166,17 +167,17 @@ img{display: block; max-width: 100%;}
 }
 @media (min-width: 981px) and (max-width: 1279px){:host(.ss-in) .bm-body #nav .nav-links .nav-dd.bmx-navdd:not(.bmx-navdd--sp) .nav-dd-panel{left: 240px;}
 }
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]){isolation: isolate; grid-column: 1 / -1 !important; position: relative !important; overflow: hidden !important; background: linear-gradient(120deg, rgb(37, 54, 245) 0%, rgb(29, 42, 216) 55%, rgb(20, 29, 156) 100%) !important; border-radius: 8px !important; padding: 16px 64px 16px 16px !important; margin: 0px 0px 10px !important; box-shadow: rgba(37, 54, 245, 0.7) 0px 16px 32px -16px !important; transition: box-shadow 0.3s, transform 0.3s !important;}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]):hover,#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]):focus-visible{box-shadow: rgba(37, 54, 245, 0.85) 0px 22px 40px -14px !important; transform: translateY(-1px);}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"])::before{transform: translateX(-110%); animation: 5.5s ease-in-out 0s infinite normal none running bmPrSheen; pointer-events: none; content: "" !important; position: absolute !important; inset: 0px !important; width: auto !important; height: auto !important; border-radius: 0px !important; opacity: 1 !important; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.2) 47%, rgba(255, 255, 255, 0.06) 55%, transparent 68%) !important; z-index: -1 !important;}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"])::after{transform: none; content: "" !important; position: absolute !important; inset: 50% 24px auto auto !important; width: 22px !important; height: 22px !important; margin-top: -11px !important; border-radius: 0px !important; opacity: 1 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center center / 22px auto no-repeat !important; transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) !important;}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]):hover::after,#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]):focus-visible::after{transform: translateX(5px);}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]) .bmdd-ic{background: rgb(255, 255, 255) !important; color: rgb(37, 54, 245) !important; box-shadow: none !important;}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]) .bmdd-ic svg{color: rgb(37, 54, 245) !important;}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]) .bmdd-nm{color: rgb(255, 255, 255) !important; font-size: 17px !important;}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]) .bmdd-nm .bmdd-amp{color: rgba(255, 255, 255, 0.72) !important;}
-#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"]) .bmdd-ds{color: rgba(255, 255, 255, 0.86) !important;}
-@media (prefers-reduced-motion: reduce){#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-page="pricing"], [data-go="pricing"])::before{animation: auto ease 0s 1 normal none running none !important; opacity: 0 !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]){isolation: isolate; grid-column: 1 / -1 !important; position: relative !important; overflow: hidden !important; background: linear-gradient(120deg, rgb(37, 54, 245) 0%, rgb(29, 42, 216) 55%, rgb(20, 29, 156) 100%) !important; border-radius: 8px !important; padding: 16px 64px 16px 16px !important; margin: 0px 0px 10px !important; box-shadow: rgba(37, 54, 245, 0.7) 0px 16px 32px -16px !important; transition: box-shadow 0.3s, transform 0.3s !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]):hover,#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]):focus-visible{box-shadow: rgba(37, 54, 245, 0.85) 0px 22px 40px -14px !important; transform: translateY(-1px);}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"])::before{transform: translateX(-110%); animation: 5.5s ease-in-out 0s infinite normal none running bmPrSheen; pointer-events: none; content: "" !important; position: absolute !important; inset: 0px !important; width: auto !important; height: auto !important; border-radius: 0px !important; opacity: 1 !important; background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.2) 47%, rgba(255, 255, 255, 0.06) 55%, transparent 68%) !important; z-index: -1 !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"])::after{transform: none; content: "" !important; position: absolute !important; inset: 50% 24px auto auto !important; width: 22px !important; height: 22px !important; margin-top: -11px !important; border-radius: 0px !important; opacity: 1 !important; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center center / 22px auto no-repeat !important; transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]):hover::after,#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]):focus-visible::after{transform: translateX(5px);}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-ic{background: rgb(255, 255, 255) !important; color: rgb(37, 54, 245) !important; box-shadow: none !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-ic svg{color: rgb(37, 54, 245) !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-nm{color: rgb(255, 255, 255) !important; font-size: 17px !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-nm .bmdd-amp{color: rgba(255, 255, 255, 0.72) !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-ds{color: rgba(255, 255, 255, 0.86) !important;}
+@media (prefers-reduced-motion: reduce){#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"])::before{animation: auto ease 0s 1 normal none running none !important; opacity: 0 !important;}
 }
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp){position: static !important;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel{width: min(920px, -48px + 100vw) !important; padding: 20px !important; left: 50% !important; right: auto !important; top: 100% !important; transform: translateX(-50%) !important;}
@@ -184,30 +185,221 @@ img{display: block; max-width: 100%;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-eyebrow,#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmx-ddic{display: none !important;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row{overflow: hidden; text-decoration: none; transition: background-color 0.25s; display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 0px !important; padding: 0px !important; border-radius: 6px !important; background: rgb(255, 255, 255) !important;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row::before{aspect-ratio: 16 / 11; border-radius: 6px; background: center center / cover no-repeat rgb(238, 241, 248); transform: scale(1); transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s; box-shadow: rgba(15, 18, 40, 0.06) 0px 0px 0px 1px; content: "" !important; display: block !important; position: relative !important; inset: auto !important; width: auto !important; height: auto !important; opacity: 1 !important;}
-#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-page="work"], [data-go="work"])::before{background-image: url("/Image/nav/work-branding.webp");}
-#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-page="tech-portfolio"], [data-go="tech-portfolio"])::before{background-image: url("/Image/nav/work-tech.webp");}
-#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-page="logo-gallery"], [data-go="logo-gallery"])::before{background-image: url("/Image/nav/work-logos.webp");}
-#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-page="mascot-gallery"], [data-go="mascot-gallery"])::before{background-image: url("/Image/nav/work-mascot.webp");}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-go="work"], [data-go="work"])::before{background-image: url("../../assets/nav/work-branding.webp");}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-go="tech-portfolio"], [data-go="tech-portfolio"])::before{background-image: url("../../assets/nav/work-tech.webp");}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-go="logo-gallery"], [data-go="logo-gallery"])::before{background-image: url("../../assets/nav/work-logos.webp");}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-go="mascot-gallery"], [data-go="mascot-gallery"])::before{background-image: url("../../assets/nav/work-mascot.webp");}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:hover::before,#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:focus-visible::before{transform: scale(1.025); box-shadow: rgba(15, 18, 40, 0.35) 0px 10px 24px -12px, rgba(37, 54, 245, 0.25) 0px 0px 0px 1px;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-meta{display: flex !important; flex-direction: column !important; gap: 4px !important; padding: 12px 4px 4px !important;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-nm{font-family: var(--font-body) !important; font-size: 16px !important; font-weight: 600 !important; letter-spacing: 0px !important; text-transform: none !important; color: rgb(15, 18, 40) !important; line-height: 1.3 !important;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-ds{font-family: var(--font-body) !important; font-size: 14px !important; font-weight: 400 !important; letter-spacing: 0px !important; text-transform: none !important; color: rgb(91, 97, 120) !important; line-height: 1.45 !important;}
 #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:hover .bmdd-nm,#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row.active .bmdd-nm{color: var(--accent,#2536F5) !important;}
-@media (max-width: 600px){:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.academy-form > button.btn-primary, .bmdd-card-body > span.bmdd-card-eyebrow, .bmdd-card-body > span.bmdd-card-link, .bmdd-card-link > span.bmdd-amp, .bmdd-ds > span.bm-nw, .bmdd-list > span.bmdd-eyebrow, .bmdd-meta > span.bmdd-ds, .bml-domopt > span, .bml-opt > span, .bml-prog > .on > span, .bml-prog > span.bml-sr, .bml-prog span, .bmx-controls-l > a.bmx-pane-link, .bmx-cul-wa > span, .bmx-freetags > b, .bmx-freetags > span, .bmx-lm-meta > span, .bmx-proto-form > button.btn-primary, .bmx-pt > span.bmx-pc, .bmx-role-cols h4, .bmx-role-sum > span.bmx-role-dept, .bmx-role-sum > span.bmx-role-exp, .bmx-role-sum > span.bmx-role-go, .bmx-search-bar > button.bmx-search-esc, .bmx-search-foot > span, .bmx-search-foot > span.bmx-search-web, .bmx-search-foot b, .bmx-seek > span.bmx-seek-time, .bmx-std > i.bmx-wn, .bmx-tcard > div.wkcat, .bmx-tl-big > span.bmx-tl-unit, .bmx-tl-copy > .bmx-tl-br > span, .bmx-tl-count > b, .bmx-tl-dot > span, .bmx-tl-nav > span.bmx-tl-count, .bstat > div.d, .bstat > div.l, .btn-primary > span, .contact-actions > a.btn-ghost, .contact-actions > a.btn-primary, .contact-where-actions > a.btn-ghost, .contact-where-actions > a.btn-primary, .contact-where-row > dt, .d > span.amp, .footer-bottom-links > a.js-legal, .footer-col > h4, .footer-col span.amp, .form-group > label, .form-success > div.form-success-mark, .founder-sign > div.tmname, .founder-sign > div.tmrole, .gcard-corner > span.gc-n, .gcard-corner > span.gc-s, .gcard-face > div.gcard-tag, .gcard-face > span.gcard-hint, .gcard-plaque > span.gcard-back-tag, .gr-step > span.gr-n, .hero-actions > a.link-ul, .hsvc-col > div.hsvc-lab, .hsvc-inc span, .hsvc-tag > span.bm-nw, .hsvc-tags > span.hsvc-tag, .lbody > div.lrole, .lbody > div.lsub, .lrole > span.amp, .lsub > span.amp, .nav-dd > a.nav-dd-trigger, .nav-links > a, .nav-links > a.active, .nav-right > .nav-cta > span, .nav-ss > span.nav-ss-t, .ph-eyebrow > span.s, .rtc-author-txt > span.rtc-co, .rtc-author-txt > span.rtc-name, .rvid-meta > div.rvid-sub, .section-inner > div.ph-eyebrow, .section-inner > span.bmx-count, .section-tag > span.s, .shift-node > span.shift-stage, .signup-form > button, .ss-card > div.ss-foot, .ss-foot > a, .svc-acc-banner > span.svc-acc-num, .svc-acc-links > a.svc-acc-cta, .svc-acc-name > span.svc-acc-tag, .svx-col-b > div.svx-hl, .svx-col-h > span.svx-col-tags, .svx-col-h > span.svx-col-time, .svx-col-h > span.svx-col-walk, .svx-col-head > span, .svx-disc-cols span.svx-disc-lab, .svx-disc-links > a.svx-btn, .svx-disc-ph > i, .svx-disc-phase > i, .svx-disc-pk span, .svx-disc-tt > span.svx-disc-tag, .svx-grp > div.svx-grp-t, .svx-li strong, .svx-ovhero-actions > a.svx-btn, .svx-ovhero-actions > a.svx-ovhero-link, .svx-ovhero-copy > div.ph-eyebrow, .svx-tmap-col > span.svx-tmap-sub, .svx-tmap-item > span, .svx-tmap-phases i, .svx-trig-b > span.svx-trig-k, .tcar-count > span.tcar-sep, .ti > span.ti-label, .ti-label > span.amp, .ti-label > span.bm-nw, .wi-index-head > span.wi-hint, .wk-chip > span.wk6-fl, .wk-chip > span.wk6-fn, .wk6-facts dt, .wk6-facts-scope > dt, .wk6-more-a > span.wk6-more-c, .wk6-next-t > span.wk6-next-go, .wk6-next-t > span.wk6-next-k, .wk6-sw > i, .wk6-tags > span, .wkcat > span.amp, .wkthumb > span.bmx-cta, .wkthumb > span.bmx-live, .wkx-tags > span.wktag){font-size: 14px !important;}
-:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.ap-fb > p.ap-pk, .bmb-page > figcaption.bmb-tab, .bmc-who-t > p.bmc-sub, .bmdd-card-body > p.bmdd-card-text, .bml-dom > p.bml-small, .bml-foot-bottom > p, .bml-lpane > p.bml-small, .bml-pack > .bml-list > li, .bml-pack-cost > p.bml-price-then, .bml-pane > p.bml-small, .bml-panel > p.bml-small, .bml-rec > p.bml-k, .bml-recc > .bml-list > li, .bml-wrap > p.bml-small, .bmx-pt > p.bmx-pd, .bmx-role-cols li, .bmx-role-cols p, .bmx-sig-res > li.hint, .bmx-steps4 p, .bmx-tl-head > p.bmx-tl-lead, .contact-form-heading > p, .fbody > p, .flow3-body > p.jrn-desc, .footer-bottom > p, .footer-col > p, .gcard-face > p.gcard-desc, .gcard-plaque > p.gcard-back-text, .gr-head > p.gr-lead, .gr-step > p.gr-d, .hsvc-proc > li, .pflow2-head > p.pflow2-sub, .rtc-body > p.rtc-quote, .shift-node > p.shift-d, .ss-card > p.ss-desc, .svx-col > p.svx-col-head, .svx-disc-cols li, .svx-disc-cols p.svx-disc-desc, .svx-disc-pk > li, .svx-li > li, .svx-sub > li, .svx-trig-b > p.svx-trig-d, .wk6-fig > figcaption){font-size: 15px !important;}
+:host .bm-body .nav-dd .bmx-dd2--sp .bmdd-row:is([href$="quickhook-website/"], [href$="brand-identity-package/"]) .bmdd-nm::after{content: ""; display: inline-block; width: 12px; height: 12px; margin-left: 7px; vertical-align: 0px; background: var(--c,#2536F5); mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM8.5 6.3a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM15.5 13.3a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM15.7 6.9l1.4 1.4-8.8 8.8-1.4-1.4z'/%3E%3C/svg%3E") center center / contain no-repeat; animation: 5.2s ease-in-out 0s infinite normal none running bmPremStar;}
+@media (prefers-reduced-motion: reduce){:host .bm-body .nav-dd .bmx-dd2--sp .bmdd-row .bmdd-nm::after{animation: auto ease 0s 1 normal none running none !important;}
 }
-@media (min-width: 601px) and (max-width: 1100px){:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.academy-form > button.btn-primary, .bmdd-card-body > span.bmdd-card-eyebrow, .bmdd-card-body > span.bmdd-card-link, .bmdd-card-link > span.bmdd-amp, .bmdd-ds > span.bm-nw, .bmdd-list > span.bmdd-eyebrow, .bmdd-meta > span.bmdd-ds, .bmx-controls-l > a.bmx-pane-link, .bmx-cul-wa > span, .bmx-freetags > b, .bmx-freetags > span, .bmx-lm-meta > span, .bmx-proto-form > button.btn-primary, .bmx-pt > span.bmx-pc, .bmx-role-cols h4, .bmx-role-sum > span.bmx-role-dept, .bmx-role-sum > span.bmx-role-exp, .bmx-role-sum > span.bmx-role-go, .bmx-search-bar > button.bmx-search-esc, .bmx-search-foot > span, .bmx-search-foot > span.bmx-search-web, .bmx-search-foot b, .bmx-seek > span.bmx-seek-time, .bmx-tcard > div.wkcat, .bmx-tl-big > span.bmx-tl-unit, .bmx-tl-copy > .bmx-tl-br > span, .bmx-tl-count > b, .bmx-tl-dot > span, .bmx-tl-nav > span.bmx-tl-count, .bstat > div.d, .bstat > div.l, .btn-primary > span, .contact-actions > a.btn-ghost, .contact-actions > a.btn-primary, .contact-where-actions > a.btn-ghost, .contact-where-actions > a.btn-primary, .contact-where-row > dt, .d > span.amp, .footer-bottom-links > a.js-legal, .footer-col > h4, .footer-col span.amp, .form-group > label, .form-success > div.form-success-mark, .founder-sign > div.tmname, .founder-sign > div.tmrole, .gcard-corner > span.gc-n, .gcard-corner > span.gc-s, .gcard-face > div.gcard-tag, .gcard-face > span.gcard-hint, .gcard-plaque > span.gcard-back-tag, .gr-step > span.gr-n, .hero-actions > a.link-ul, .hsvc-col > div.hsvc-lab, .hsvc-inc span, .hsvc-tag > span.bm-nw, .hsvc-tags > span.hsvc-tag, .lbody > div.lrole, .lbody > div.lsub, .lrole > span.amp, .lsub > span.amp, .nav-dd > a.nav-dd-trigger, .nav-links > a, .nav-links > a.active, .nav-right > .nav-cta > span, .nav-ss > span.nav-ss-t, .ph-eyebrow > span.s, .rtc-author-txt > span.rtc-co, .rtc-author-txt > span.rtc-name, .rvid-meta > div.rvid-sub, .section-inner > div.ph-eyebrow, .section-inner > span.bmx-count, .section-tag > span.s, .shift-node > span.shift-stage, .signup-form > button, .ss-card > div.ss-foot, .ss-foot > a, .svc-acc-banner > span.svc-acc-num, .svc-acc-links > a.svc-acc-cta, .svc-acc-name > span.svc-acc-tag, .svx-col-b > div.svx-hl, .svx-col-h > span.svx-col-tags, .svx-col-h > span.svx-col-time, .svx-col-h > span.svx-col-walk, .svx-col-head > span, .svx-disc-cols span.svx-disc-lab, .svx-disc-links > a.svx-btn, .svx-disc-ph > i, .svx-disc-phase > i, .svx-disc-pk span, .svx-disc-tt > span.svx-disc-tag, .svx-grp > div.svx-grp-t, .svx-li strong, .svx-ovhero-actions > a.svx-btn, .svx-ovhero-actions > a.svx-ovhero-link, .svx-ovhero-copy > div.ph-eyebrow, .svx-tmap-col > span.svx-tmap-sub, .svx-tmap-item > span, .svx-tmap-phases i, .svx-trig-b > span.svx-trig-k, .tcar-count > span.tcar-sep, .ti > span.ti-label, .ti-label > span.amp, .ti-label > span.bm-nw, .wi-index-head > span.wi-hint, .wk-chip > span.wk6-fl, .wk-chip > span.wk6-fn, .wk6-facts dt, .wk6-facts-scope > dt, .wk6-more-a > span.wk6-more-c, .wk6-next-t > span.wk6-next-go, .wk6-next-t > span.wk6-next-k, .wk6-sw > i, .wk6-tags > span, .wkcat > span.amp, .wkthumb > span.bmx-cta, .wkthumb > span.bmx-live, .wkx-tags > span.wktag){font-size: 14px !important;}
-:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.ap-fb > p.ap-pk, .bmb-page > figcaption.bmb-tab, .bmc-who-t > p.bmc-sub, .bmdd-card-body > p.bmdd-card-text, .bml-dom > p.bml-small, .bml-foot-bottom > p, .bml-lpane > p.bml-small, .bml-pane > p.bml-small, .bml-panel > p.bml-small, .bml-rec > p.bml-k, .bml-wrap > p.bml-small, .bmx-pt > p.bmx-pd, .bmx-role-cols li, .bmx-role-cols p, .bmx-sig-res > li.hint, .bmx-steps4 p, .bmx-tl-head > p.bmx-tl-lead, .contact-form-heading > p, .fbody > p, .flow3-body > p.jrn-desc, .footer-bottom > p, .footer-col > p, .gcard-plaque > p.gcard-back-text, .gr-step > p.gr-d, .hsvc-proc > li, .rtc-body > p.rtc-quote, .shift-node > p.shift-d, .ss-card > p.ss-desc, .svx-col > p.svx-col-head, .svx-disc-cols li, .svx-disc-cols p.svx-disc-desc, .svx-disc-pk > li, .svx-li > li, .svx-sub > li, .svx-trig-b > p.svx-trig-d, .wk6-fig > figcaption){font-size: 15px !important;}
+:host .bm-body .nav .nav-dd-panel{text-shadow: none !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]){background: rgb(243, 244, 248) !important; box-shadow: none !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]):hover,#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]):focus-visible{background: rgb(236, 238, 245) !important; box-shadow: none !important; transform: none !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"])::before{opacity: 0 !important; animation: auto ease 0s 1 normal none running none !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"])::after{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a26de' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center center / 22px auto no-repeat !important;}
+:host .bm-body #nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-ic{background: rgb(228, 232, 255) !important; color: rgb(37, 54, 245) !important; opacity: 1 !important; filter: none !important;}
+:host .bm-body #nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-ic svg{color: rgb(37, 54, 245) !important; stroke: rgb(37, 54, 245) !important; opacity: 1 !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-nm{color: rgb(11, 13, 26) !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-nm .bmdd-amp{color: rgb(37, 54, 245) !important;}
+#nav .nav-dd:not(.bmx-navdd) .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-ds{color: rgb(74, 80, 104) !important;}
+:host .bm-body .p6-chip{float: right; margin-left: 4px; padding: 4px 7px; letter-spacing: 0px; border-radius: 999px; font: 500 14px / 1 Inter, sans-serif; background: rgb(245, 245, 247); color: rgb(91, 96, 114); white-space: nowrap; vertical-align: middle;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel{width: min(1160px, -48px + 100vw) !important;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-list{grid-template-columns: repeat(5, minmax(0px, 1fr)) !important;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row{display: grid !important; grid-template-columns: 24px minmax(0px, 1fr) !important; column-gap: 9px !important; align-content: start !important;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row::before{grid-column: 1 / -1 !important;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmx-ddic{display: block !important; width: 24px !important; height: 24px !important; margin: 10px 0px 0px 2px !important; padding: 0px !important; background: none !important; border: 0px !important; box-shadow: none !important; color: var(--accent,#2536F5) !important;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmx-ddic svg{fill: none; display: block !important; width: 24px !important; height: 24px !important; stroke: currentcolor !important;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-meta{padding: 12px 0px 4px !important;}
+#nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row:is([data-go="immersive-3d"], [data-go="immersive-3d"])::before{background-image: url("../../assets/nav/work-3d.webp");}
+#navMobile .m-sub a:last-child{font-weight: 500 !important;}
+@media (max-width: 1000px){:host .bm-body #bmxSearchBtn{position: relative;}
+:host .bm-body #bmxSearchBtn::after{content: ""; position: absolute; inset: -6px;}
+:host .bm-body #navMobile a:not(.m-sub a){min-height: 44px;}
 }
-@media (min-width: 1101px){:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.academy-form > button.btn-primary, .bmdd-card-body > span.bmdd-card-eyebrow, .bmdd-card-body > span.bmdd-card-link, .bmdd-card-link > span.bmdd-amp, .bmdd-ds > span.bm-nw, .bmdd-list > span.bmdd-eyebrow, .bmdd-meta > span.bmdd-ds, .bmx-controls-l > a.bmx-pane-link, .bmx-cul-wa > span, .bmx-freetags > b, .bmx-freetags > span, .bmx-lm-meta > span, .bmx-proto-form > button.btn-primary, .bmx-pt > span.bmx-pc, .bmx-role-cols h4, .bmx-role-sum > span.bmx-role-dept, .bmx-role-sum > span.bmx-role-exp, .bmx-role-sum > span.bmx-role-go, .bmx-search-bar > button.bmx-search-esc, .bmx-search-foot > span, .bmx-search-foot > span.bmx-search-web, .bmx-search-foot b, .bmx-seek > span.bmx-seek-time, .bmx-tcard > div.wkcat, .bmx-tl-big > span.bmx-tl-unit, .bmx-tl-copy > .bmx-tl-br > span, .bmx-tl-count > b, .bmx-tl-dot > span, .bmx-tl-nav > span.bmx-tl-count, .bstat > div.d, .bstat > div.l, .btn-primary > span, .contact-actions > a.btn-ghost, .contact-actions > a.btn-primary, .contact-where-actions > a.btn-ghost, .contact-where-actions > a.btn-primary, .contact-where-row > dt, .d > span.amp, .footer-bottom-links > a.js-legal, .footer-col > h4, .footer-col span.amp, .form-group > label, .form-success > div.form-success-mark, .founder-sign > div.tmname, .founder-sign > div.tmrole, .gcard-corner > span.gc-n, .gcard-corner > span.gc-s, .gcard-face > div.gcard-tag, .gcard-face > span.gcard-hint, .gcard-plaque > span.gcard-back-tag, .gr-step > span.gr-n, .hero-actions > a.link-ul, .hsvc-col > div.hsvc-lab, .hsvc-inc span, .hsvc-tag > span.bm-nw, .hsvc-tags > span.hsvc-tag, .lbody > div.lrole, .lbody > div.lsub, .lrole > span.amp, .lsub > span.amp, .nav-dd > a.nav-dd-trigger, .nav-links > a, .nav-links > a.active, .nav-right > .nav-cta > span, .nav-ss > span.nav-ss-t, .ph-eyebrow > span.s, .rtc-author-txt > span.rtc-co, .rtc-author-txt > span.rtc-name, .rvid-meta > div.rvid-sub, .section-inner > div.ph-eyebrow, .section-inner > span.bmx-count, .section-tag > span.s, .shift-node > span.shift-stage, .signup-form > button, .ss-card > div.ss-foot, .ss-foot > a, .svc-acc-banner > span.svc-acc-num, .svc-acc-links > a.svc-acc-cta, .svc-acc-name > span.svc-acc-tag, .svx-col-b > div.svx-hl, .svx-col-h > span.svx-col-tags, .svx-col-h > span.svx-col-time, .svx-col-h > span.svx-col-walk, .svx-col-head > span, .svx-disc-cols span.svx-disc-lab, .svx-disc-links > a.svx-btn, .svx-disc-ph > i, .svx-disc-phase > i, .svx-disc-pk span, .svx-disc-tt > span.svx-disc-tag, .svx-grp > div.svx-grp-t, .svx-li strong, .svx-ovhero-actions > a.svx-btn, .svx-ovhero-actions > a.svx-ovhero-link, .svx-ovhero-copy > div.ph-eyebrow, .svx-tmap-col > span.svx-tmap-sub, .svx-tmap-item > span, .svx-tmap-phases i, .svx-trig-b > span.svx-trig-k, .tcar-count > span.tcar-sep, .ti > span.ti-label, .ti-label > span.amp, .ti-label > span.bm-nw, .wi-index-head > span.wi-hint, .wk-chip > span.wk6-fl, .wk-chip > span.wk6-fn, .wk6-facts dt, .wk6-facts-scope > dt, .wk6-more-a > span.wk6-more-c, .wk6-next-t > span.wk6-next-go, .wk6-next-t > span.wk6-next-k, .wk6-sw > i, .wk6-tags > span, .wkcat > span.amp, .wkthumb > span.bmx-cta, .wkthumb > span.bmx-live, .wkx-tags > span.wktag){font-size: 14px !important;}
-:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.ap-fb > p.ap-pk, .bmb-page > figcaption.bmb-tab, .bmc-who-t > p.bmc-sub, .bmdd-card-body > p.bmdd-card-text, .bml-dom > p.bml-small, .bml-foot-bottom > p, .bml-lpane > p.bml-small, .bml-pane > p.bml-small, .bml-panel > p.bml-small, .bml-rec > p.bml-k, .bml-wrap > p.bml-small, .bmx-pt > p.bmx-pd, .bmx-role-cols li, .bmx-role-cols p, .bmx-sig-res > li.hint, .bmx-steps4 p, .contact-form-heading > p, .fbody > p, .footer-bottom > p, .footer-col > p, .gcard-plaque > p.gcard-back-text, .gr-step > p.gr-d, .hsvc-proc > li, .rtc-body > p.rtc-quote, .shift-node > p.shift-d, .ss-card > p.ss-desc, .svx-col > p.svx-col-head, .svx-disc-cols li, .svx-disc-cols p.svx-disc-desc, .svx-disc-pk > li, .svx-li > li, .svx-sub > li, .svx-trig-b > p.svx-trig-d, .wk6-fig > figcaption){font-size: 15px !important;}
+:host(:root){--air:1.3;--air-house:clamp(60px,11.1vw,160px);}
+:host(:root){--ph1:#3B82F6;--ph1t:#2563EB;--ph1-i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2210.5%22 cy=%2210.5%22 r=%226.5%22/%3E%3Cpath d=%22m20 20-4.6-4.6%22/%3E%3C/svg%3E");--ph2:#8B5CF6;--ph2t:#7C3AED;--ph2-i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.6%22/%3E%3Cellipse cx=%2212%22 cy=%2212%22 rx=%2210%22 ry=%224.3%22 transform=%22rotate%28-28 12 12%29%22/%3E%3C/svg%3E");--ph3:#EC4899;--ph3t:#DB2777;--ph3-i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M6 3h12l4 6-10 12L2 9z%22/%3E%3Cpath d=%22M2 9h20%22/%3E%3Cpath d=%22m12 21-4-12 4-6 4 6z%22/%3E%3C/svg%3E");--ph4:#14B8A6;--ph4t:#0F766E;--ph4-i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z%22/%3E%3Cpath d=%22M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z%22/%3E%3C/svg%3E");--ph5:#F59E0B;--ph5t:#B45309;--ph5-i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M3 12a9 9 0 0 1 15.7-6L21 8%22/%3E%3Cpath d=%22M21 3v5h-5%22/%3E%3Cpath d=%22M21 12a9 9 0 0 1-15.7 6L3 16%22/%3E%3Cpath d=%22M3 21v-5h5%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%222.2%22/%3E%3C/svg%3E");--ph6:#6366F1;--ph6t:#4F46E5;--ph6-i:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%221.7%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%229%22/%3E%3Ccircle cx=%2212%22 cy=%2212%22 r=%224.6%22/%3E%3Cpath d=%22M12 12 18.4 5.6%22/%3E%3C/svg%3E");--svc-ink:#0b0d17;}
+:host .bm-body .bmdd-row[data-go^="svc-"]:not(#_):not(#__):not(#___){--c: var(--svc-ink) !important;}
+:host .bm-body .bmdd-row[data-go="svc-brand"]{--pa: var(--ph1); --ia: var(--ph1-i); --pb: var(--ph4); --ib: var(--ph4-i);}
+:host .bm-body .bmdd-row[data-go="svc-system"]{--pa: var(--ph4); --ia: var(--ph4-i); --pb: var(--ph4); --ib: var(--ph4-i);}
+:host .bm-body .bmdd-row[data-go="svc-web"]{--pa: var(--ph5); --ia: var(--ph5-i); --pb: var(--ph5); --ib: var(--ph5-i);}
+:host .bm-body .bmdd-row[data-go="svc-content"]{--pa: var(--ph5); --ia: var(--ph5-i); --pb: var(--ph6); --ib: var(--ph6-i);}
+:host .bm-body .bmdd-row[data-go="svc-marketing"]{--pa: var(--ph6); --ia: var(--ph6-i); --pb: var(--ph6); --ib: var(--ph6-i);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row[data-go^="svc-"] .bmdd-ic{position: relative !important; width: 46px !important; height: 42px !important; flex: 0 0 46px !important; background: color-mix(in srgb,var(--pa) 15%,#fff) !important; box-shadow: none !important; transform: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row[data-go^="svc-"] .bmdd-ic > svg{display: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row[data-go^="svc-"] .bmdd-ic::before,:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row:is([data-go="svc-brand"], [data-go="svc-content"]) .bmdd-ic::after{content: ""; position: absolute; inset: 0px; background: var(--pa); mask: var(--ia) center/24px 24px no-repeat; transition: background 0.25s;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row:is([data-go="svc-brand"], [data-go="svc-content"]) .bmdd-ic{background: linear-gradient(90deg,color-mix(in srgb,var(--pa) 15%,#fff) 0 50%,color-mix(in srgb,var(--pb) 15%,#fff) 50% 100%) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row:is([data-go="svc-brand"], [data-go="svc-content"]) .bmdd-ic::before{right: 50%; mask-size: 18px 18px;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row:is([data-go="svc-brand"], [data-go="svc-content"]) .bmdd-ic::after{left: 50%; background: var(--pb); mask-image: var(--ib); mask-size: 18px 18px;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row[data-go^="svc-"]:is(:hover, :focus-visible) .bmdd-ic{background: var(--pa) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row:is([data-go="svc-brand"], [data-go="svc-content"]):is(:hover, :focus-visible) .bmdd-ic{background: linear-gradient(90deg,var(--pa) 0 50%,var(--pb) 50% 100%) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row[data-go^="svc-"]:is(:hover, :focus-visible) .bmdd-ic::before,:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row:is([data-go="svc-brand"], [data-go="svc-content"]):is(:hover, :focus-visible) .bmdd-ic::after{background: rgb(255, 255, 255);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____) .bmdd-shell .bmdd-row[data-go^="svc-"]{gap: 9px !important;}
+:host .bm-body:not(#_):not(#__):not(#___) .nav-mobile a[data-go^="svc-"] > svg.bm-mi{--c: #8f9bff !important;}
+:host .bm-body:not(#_):not(#__):not(#___) .nav-mobile a[data-go="svc-brand"]::after{content: ""; flex: 0 0 45px; width: 45px; height: 9px; margin-left: auto; background: linear-gradient(90deg,var(--ph1) 0px 9px,#0000 9px 12px,var(--ph2) 12px 21px,#0000 21px 24px,var(--ph3) 24px 33px,#0000 33px 36px,var(--ph4) 36px 45px);}
+:host .bm-body:not(#_):not(#__):not(#___) .nav-mobile a[data-go="svc-system"]::after{content: ""; flex: 0 0 9px; width: 9px; height: 9px; margin-left: auto; background: linear-gradient(90deg,var(--ph4) 0px 9px);}
+:host .bm-body:not(#_):not(#__):not(#___) .nav-mobile a[data-go="svc-web"]::after{content: ""; flex: 0 0 9px; width: 9px; height: 9px; margin-left: auto; background: linear-gradient(90deg,var(--ph5) 0px 9px);}
+:host .bm-body:not(#_):not(#__):not(#___) .nav-mobile a[data-go="svc-content"]::after{content: ""; flex: 0 0 21px; width: 21px; height: 9px; margin-left: auto; background: linear-gradient(90deg,var(--ph5) 0px 9px,#0000 9px 12px,var(--ph6) 12px 21px);}
+:host .bm-body:not(#_):not(#__):not(#___) .nav-mobile a[data-go="svc-marketing"]::after{content: ""; flex: 0 0 9px; width: 9px; height: 9px; margin-left: auto; background: linear-gradient(90deg,var(--ph6) 0px 9px);}
+:host(:has(:is(#pg-svc-brand,) #pg-svc-system, #pg-svc-web, #pg-svc-content, #pg-svc-marketing).on) #nav .nav-logo{background: none !important; mask-image: none !important;}
+:host(:has(:is(#pg-svc-brand,) #pg-svc-system, #pg-svc-web, #pg-svc-content, #pg-svc-marketing).on) #nav .nav-logo img{visibility: visible !important;}
+:host .bm-body .nav-dd .bmr-dd{min-width: 680px !important; display: flex !important; gap: 0px !important; padding: 0px !important; background: rgb(255, 255, 255) !important;}
+:host .bm-body .nav-dd .bmr-dd .bmdd-list{flex: 1 1 0px !important; justify-content: center !important; padding: 18px !important; gap: 4px !important;}
+:host .bm-body .nav-dd .bmr-dd .bmdd-row{padding: 14px !important; gap: 14px !important;}
+:host .bm-body .nav-dd .bmr-dd .bmdd-nm{font-size: 16px !important; line-height: 1.25 !important; letter-spacing: 0px !important; text-transform: none !important;}
+:host .bm-body .nav-dd .bmr-dd .bmdd-ds{font-size: 14px !important; line-height: 1.4 !important; color: rgb(90, 96, 121) !important; letter-spacing: 0px !important; text-transform: none !important;}
+:host .bm-body:not(#bm-i1):not(#bm-i2):not(#bm-i3) .nav-dd .bmr-dd .bmdd-row:is(*, :hover, :focus-visible) .bmdd-ic{width: 28px !important; height: 28px !important; flex: 0 0 28px !important; background: none !important; color: rgb(15, 18, 40) !important; transition: color 0.25s !important;}
+:host .bm-body:not(#bm-i1):not(#bm-i2):not(#bm-i3) .nav-dd .bmr-dd .bmdd-row:is(:hover, :focus-visible) .bmdd-ic{color: rgb(37, 54, 245) !important;}
+:host .bm-body:not(#bm-i1):not(#bm-i2):not(#bm-i3) .nav-dd .bmr-dd .bmdd-ic svg.bm-mi{width: 26px !important; height: 26px !important;}
+:host .bm-body .nav-dd .bmr-dd .bmr-card{position: relative; flex: 1.05 1 0px; min-width: 0px; min-height: 372px; display: block; overflow: hidden; background: rgb(255, 255, 255); text-decoration: none; color: rgb(11, 13, 26);}
+:host .bm-body .nav-dd .bmr-dd .bmr-face{position: absolute; inset: 0px; display: flex; flex-direction: column; opacity: 0; transition: opacity 0.35s;}
+:host .bm-body .nav-dd .bmr-dd .bmr-face--room{opacity: 1;}
+:host .bm-body .nav-dd .bmr-dd:has(.bmr-row[data-r="lib"]:is(:hover, :focus-visible)) .bmr-face--lib,:host .bm-body .nav-dd .bmr-dd:has(.bmr-row[data-r="fund"]:is(:hover, :focus-visible)) .bmr-face--fund{opacity: 1;}
+:host .bm-body .nav-dd .bmr-dd:has(.bmr-row:is([data-r="lib"], [data-r="fund"]):is(:hover, :focus-visible)) .bmr-face--room{opacity: 0;}
+:host .bm-body .nav-dd .bmr-dd .bmr-pic{flex: 1 1 0px; min-height: 0px; background: center center / cover no-repeat rgb(255, 255, 255);}
+:host .bm-body .nav-dd .bmr-dd :is(.bmr-face--lib, .bmr-face--fund){background: rgb(255, 255, 255);}
+:host .bm-body .nav-dd .bmr-dd :is(.bmr-face--lib, .bmr-face--fund) .bmr-pic{background-size: cover; background-position: center center;}
+:host .bm-body .nav-dd .bmr-dd .bmr-body{display: flex; flex-direction: column; gap: 6px; padding: 14px 22px 20px;}
+:host .bm-body .nav-dd .bmr-dd .bmr-t{font: 400 22px/1.15 var(--font-display,Fraunces,Georgia,serif); letter-spacing: -0.01em; color: rgb(11, 13, 26); text-transform: none;}
+:host .bm-body .nav-dd .bmr-dd .bmr-p{font: 400 14px/1.45 var(--font-body,Inter,system-ui,sans-serif); color: rgb(90, 96, 121); text-transform: none; letter-spacing: 0px;}
+:host .bm-body .nav-dd .bmr-dd .bmr-go{display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; font: 600 14px/1 var(--font-body,Inter,system-ui,sans-serif); color: rgb(37, 54, 245); text-transform: none; letter-spacing: 0px;}
+:host .bm-body .nav-dd .bmr-dd .bmr-go svg{width: 16px; height: 16px; transition: transform 0.25s;}
+:host .bm-body .nav-dd .bmr-dd .bmr-card:hover .bmr-go svg{transform: translateX(4px);}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-face--room .bmr-pic{background-image: url("../../assets/hana/room/office/loop.avif?v=145c3434"), url("../../assets/hana/room/office/loop.webp?v=a3b599a5");}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-face--lib .bmr-pic{background-image: url("../../assets/home/direction/glass-stack-b.webp?v=63110c4a");}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-face--fund .bmr-pic{background-image: url("../../assets/funding/hero.webp?v=9a9bba3c");}
+:host .bm-body .nav-dd.bmr-navdd .nav-dd-panel.bmdd-shell.bmr-dd.bmr-dd{width: 860px !important; min-width: 0px !important;}
+:host .bm-body .nav-dd .bmr-dd .bmdd-list{flex: 0 0 352px !important;}
+:host .bm-body .nav-dd .bmr-dd .bmr-card{flex: 1 1 0px; min-height: 480px;}
+:host .bm-body .nav-dd .bmr-dd .bmr-face{justify-content: flex-end;}
+:host .bm-body .nav-dd .bmr-dd .bmr-face .bmr-pic{position: absolute; inset: 0px 0px auto; flex: 0 0 auto; aspect-ratio: 960 / 712; mask-image: linear-gradient(rgb(0, 0, 0) 74%, transparent 98%);}
+:host .bm-body .nav-dd .bmr-dd .bmr-body{position: relative; padding: 0px 28px 26px;}
+:host .bm-body .nav-dd .bmr-dd .bmr-t{font-size: 26px;}
+:host .bm-body .nav-dd .bmr-dd .bmr-p{font-size: 15px;}
+:host .bm-body .nav-dd .bmr-dd .bmr-go{font-size: 15px;}
+@media (prefers-reduced-motion: no-preference){:host .bm-body .nav-dd .bmr-dd .bmr-pic{opacity: 0; transform: scale(1.05); transform-origin: 50% 60%; transition: opacity 0.3s, transform 0.3s;}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-pic{opacity: 1; transform: none; transition: opacity 0.9s 0.12s, transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) 0.06s;}
+:host .bm-body .nav-dd .bmr-dd .bmr-body > *{opacity: 0; translate: 0px 10px; transition: opacity 0.2s, translate 0.2s;}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-body > *{opacity: 1; translate: 0px; transition: opacity 0.5s 0.34s, translate 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) 0.34s;}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-body > :nth-child(2){transition-delay: 0.42s;}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-body > :nth-child(3){transition-delay: 0.5s;}
 }
+@media (prefers-reduced-motion: reduce){:host .bm-body .nav-dd .bmr-dd .bmr-face{transition: none;}
+:host .bm-body .nav-dd.bmr-navdd:is(:hover, :focus-within, .open) .bmr-face--room .bmr-pic{background-image: url("../../assets/hana/room/office/loop.webp?v=a3b599a5");}
+}
+svg[data-i22]{display: block; flex: 0 0 auto; overflow: visible; fill: none; stroke: currentcolor; stroke-width: var(--w,2); stroke-linecap: butt; stroke-linejoin: miter; stroke-miterlimit: 6;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd-panel,:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd-panel :is(.bmdd-list, .bmdd-row, .bmdd-card, .bmdd-ic, .bmx-ddic, .sv22-mc, .bmr-card, .bmr-face, .bmr-pic),:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd-panel .bmdd-row::before{border-radius: 0px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd-panel :is(.dv-scr, .dv-pscr, .dv-ph){border-radius: 4px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd-panel .dv-base{border-radius: 0px 0px 4px 4px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) .nav-mobile a{border-radius: 0px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-shell .bmdd-row:is(*, :hover, :focus-visible, .cur) :is(.bmdd-ic, .bmx-ddic){display: block !important; width: 32px !important; height: 32px !important; flex: 0 0 32px !important; margin: 0px !important; padding: 0px !important; background: none !important; border: 0px !important; box-shadow: none !important; overflow: visible !important; transform: none !important; color: rgb(37, 54, 245) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-shell .bmdd-row[data-go^="svc-"]:is(*, :hover, :focus-visible, .cur) .bmdd-ic{color: var(--sv22-c,#2536F5) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-shell .bmdd-row :is(.bmdd-ic, .bmx-ddic)::before,:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-shell .bmdd-row :is(.bmdd-ic, .bmx-ddic)::after{content: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-shell .bmdd-row:is(*, :hover, :focus-visible, .cur) svg[data-i22]{display: block !important; width: 32px !important; height: 32px !important; transform: none !important; transition: none !important; color: inherit !important; stroke: currentcolor !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row{grid-template-columns: 32px minmax(0px, 1fr) !important; column-gap: 12px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd.bmx-navdd:not(.bmx-navdd--sp) > .nav-dd-panel .bmdd-row .bmx-ddic{margin: 14px 0px 0px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd:not(.bmx-navdd) .bmdd-shell:has(.sv22-mc) .bmdd-row{gap: 18px !important; padding: 10px 16px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd:not(.bmx-navdd) .bmdd-shell:has(.sv22-mc) .bmdd-row[data-go="pricing"]{background: rgb(238, 241, 255) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .nav-dd:not(.bmx-navdd) .bmdd-shell:has(.sv22-mc) .bmdd-row[data-go="pricing"]:is(:hover, :focus-visible, .cur){background: rgb(227, 232, 255) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-shell .bmdd-row[data-go^="svc-"] .p6-chip{position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; overflow: hidden !important; clip-path: inset(50%) !important; white-space: nowrap !important; border-radius: 0px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-shell .bmdd-row[data-go^="svc-"] .p6-chip::after{content: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .p22{align-items: center; width: max-content; margin: 7px 0px 1px; font: 500 14px / 22px Inter, sans-serif; letter-spacing: 0px; text-transform: none; color: rgb(58, 64, 86); white-space: nowrap; display: flex !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .p22 b{display: block; width: 24px; height: 22px; background: var(--sv22-c); color: rgb(255, 255, 255); font-style: normal; font-variant: tabular-nums; font-size-adjust: none; font-language-override: normal; font-kerning: auto; font-optical-sizing: auto; font-feature-settings: normal; font-variation-settings: normal; font-weight: 600; font-stretch: normal; font-size: 14px; line-height: 22px; font-family: Inter, sans-serif; text-align: center;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .p22 span{margin-left: 10px;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .p22 i{font-style: normal; width: 58px;}
+@media (prefers-reduced-motion: no-preference){:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) #nav .bmdd-row:is(:hover, :focus-visible) .p22 b{animation: i22-step .5s cubic-bezier(.22,.61,.36,1) calc(var(--i)*80ms) both;}
+}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) .nav-mobile .m-sub a > svg.bm-mi[data-i22]{width: 32px !important; height: 32px !important; flex: 0 0 32px !important; color: rgb(169, 177, 255) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) .nav-mobile .m-sub a[data-go^="svc-"] > svg.bm-mi[data-i22]{color: var(--c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) .nav-mobile a[data-go^="svc-"]::after{content: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22):not(#m22) .nav-mobile .m-sub a:has(> svg[data-i22]){gap: 14px !important; padding-top: 7px !important; padding-bottom: 7px !important;}
+@media (max-width: 600px){:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.academy-form > button.btn-primary, .bmdd-card-body > span.bmdd-card-eyebrow, .bmdd-card-body > span.bmdd-card-link, .bmdd-card-link > span.bmdd-amp, .bmdd-ds > span.bm-nw, .bmdd-list > span.bmdd-eyebrow, .bmdd-meta > span.bmdd-ds, .bml-domopt > span, .bml-opt > span, .bml-prog > .on > span, .bml-prog > span.bml-sr, .bml-prog span, .bmx-controls-l > a.bmx-pane-link, .bmx-cul-wa > span, .bmx-freetags > b, .bmx-freetags > span, .bmx-lm-meta > span, .bmx-proto-form > button.btn-primary, .bmx-pt > span.bmx-pc, .bmx-role-cols h4, .bmx-role-sum > span.bmx-role-dept, .bmx-role-sum > span.bmx-role-exp, .bmx-role-sum > span.bmx-role-go, .bmx-search-bar > button.bmx-search-esc, .bmx-search-foot > span, .bmx-search-foot > span.bmx-search-web, .bmx-search-foot b, .bmx-seek > span.bmx-seek-time, .bmx-std > i.bmx-wn, .bmx-tcard > div.wkcat, .bmx-tl-big > span.bmx-tl-unit, .bmx-tl-copy > .bmx-tl-br > span, .bmx-tl-count > b, .bmx-tl-dot > span, .bmx-tl-nav > span.bmx-tl-count, .bstat > div.d, .bstat > div.l, .btn-ghost > span, .btn-primary > span, .contact-actions > a.btn-ghost, .contact-actions > a.btn-primary, .contact-where-actions > a.btn-primary, .contact-where-row > dt, .d > span.amp, .footer-bottom-links > a.js-legal, .footer-col > h4, .footer-col span.amp, .form-group > label, .form-success > div.form-success-mark, .founder-sign > div.tmname, .founder-sign > div.tmrole, .gcard-corner > span.gc-n, .gcard-corner > span.gc-s, .gcard-face > div.gcard-tag, .gcard-face > span.gcard-hint, .gcard-plaque > span.gcard-back-tag, .gr-step > span.gr-n, .hero-actions > a.link-ul, .hsvc-col > div.hsvc-lab, .hsvc-inc span, .hsvc-tag > span.bm-nw, .hsvc-tags > span.hsvc-tag, .lbody > div.lrole, .lbody > div.lsub, .lrole > span.amp, .lsub > span.amp, .nav-dd > a.nav-dd-trigger, .nav-links > a, .nav-links > a.active, .nav-ss > span.nav-ss-t, .ph-eyebrow > span.s, .rtc-author-txt > span.rtc-co, .rtc-author-txt > span.rtc-name, .rvid-meta > div.rvid-sub, .section-inner > div.ph-eyebrow, .section-inner > span.bmx-count, .section-tag > span.s, .shift-node > span.shift-stage, .signup-form > button, .ss-card > div.ss-foot, .ss-foot > a, .svc-acc-banner > span.svc-acc-num, .svc-acc-links > a.svc-acc-cta, .svc-acc-name > span.svc-acc-tag, .svx-col-b > div.svx-hl, .svx-col-h > span.svx-col-tags, .svx-col-h > span.svx-col-time, .svx-col-h > span.svx-col-walk, .svx-col-head > span, .svx-disc-cols span.svx-disc-lab, .svx-disc-links > a.svx-btn, .svx-disc-ph > i, .svx-disc-phase > i, .svx-disc-pk span, .svx-disc-tt > span.svx-disc-tag, .svx-grp > div.svx-grp-t, .svx-li strong, .svx-ovhero-actions > a.svx-btn, .svx-ovhero-actions > a.svx-ovhero-link, .svx-ovhero-copy > div.ph-eyebrow, .svx-tmap-col > span.svx-tmap-sub, .svx-tmap-item > span, .svx-tmap-phases i, .svx-trig-b > span.svx-trig-k, .ti > span.ti-label, .ti-label > span.amp, .ti-label > span.bm-nw, .wi-index-head > span.wi-hint, .wk-chip > span.wk6-fl, .wk-chip > span.wk6-fn, .wk6-facts dt, .wk6-facts-scope > dt, .wk6-next-t > span.wk6-next-go, .wk6-next-t > span.wk6-next-k, .wk6-sw > i, .wk6-tags > span, .wkcat > span.amp, .wkthumb > span.bmx-cta, .wkthumb > span.bmx-live, .wkx-tags > span.wktag){font-size: 14px !important;}
+:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.ap-fb > p.ap-pk, .bmc-who-t > p.bmc-sub, .bmdd-card-body > p.bmdd-card-text, .bml-dom > p.bml-small, .bml-foot-bottom > p, .bml-lpane > p.bml-small, .bml-pack > .bml-list > li, .bml-pack-cost > p.bml-price-then, .bml-pane > p.bml-small, .bml-panel > p.bml-small, .bml-rec > p.bml-k, .bml-recc > .bml-list > li, .bmx-pt > p.bmx-pd, .bmx-role-cols li, .bmx-role-cols p, .bmx-steps4 p, .fbody > p, .flow3-body > p.jrn-desc, .footer-bottom > p, .footer-col > p, .gcard-face > p.gcard-desc, .gcard-plaque > p.gcard-back-text, .gr-step > p.gr-d, .hsvc-proc > li, .rtc-body > p.rtc-quote, .shift-node > p.shift-d, .ss-card > p.ss-desc, .svx-col > p.svx-col-head, .svx-disc-cols li, .svx-disc-cols p.svx-disc-desc, .svx-disc-pk > li, .svx-li > li, .svx-sub > li, .svx-trig-b > p.svx-trig-d, .wk6-fig > figcaption){font-size: 15px !important;}
+}
+@media (min-width: 601px) and (max-width: 1100px){:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.academy-form > button.btn-primary, .bmdd-card-body > span.bmdd-card-eyebrow, .bmdd-card-body > span.bmdd-card-link, .bmdd-card-link > span.bmdd-amp, .bmdd-ds > span.bm-nw, .bmdd-list > span.bmdd-eyebrow, .bmdd-meta > span.bmdd-ds, .bmx-controls-l > a.bmx-pane-link, .bmx-cul-wa > span, .bmx-freetags > b, .bmx-freetags > span, .bmx-lm-meta > span, .bmx-proto-form > button.btn-primary, .bmx-pt > span.bmx-pc, .bmx-role-cols h4, .bmx-role-sum > span.bmx-role-dept, .bmx-role-sum > span.bmx-role-exp, .bmx-role-sum > span.bmx-role-go, .bmx-search-bar > button.bmx-search-esc, .bmx-search-foot > span, .bmx-search-foot > span.bmx-search-web, .bmx-search-foot b, .bmx-seek > span.bmx-seek-time, .bmx-tcard > div.wkcat, .bmx-tl-big > span.bmx-tl-unit, .bmx-tl-copy > .bmx-tl-br > span, .bmx-tl-count > b, .bmx-tl-dot > span, .bmx-tl-nav > span.bmx-tl-count, .bstat > div.d, .bstat > div.l, .btn-ghost > span, .btn-primary > span, .contact-actions > a.btn-ghost, .contact-actions > a.btn-primary, .contact-where-actions > a.btn-primary, .contact-where-row > dt, .d > span.amp, .footer-bottom-links > a.js-legal, .footer-col > h4, .footer-col span.amp, .form-group > label, .form-success > div.form-success-mark, .founder-sign > div.tmname, .founder-sign > div.tmrole, .gcard-corner > span.gc-n, .gcard-corner > span.gc-s, .gcard-face > div.gcard-tag, .gcard-face > span.gcard-hint, .gcard-plaque > span.gcard-back-tag, .gr-step > span.gr-n, .hero-actions > a.link-ul, .hsvc-col > div.hsvc-lab, .hsvc-inc span, .hsvc-tag > span.bm-nw, .hsvc-tags > span.hsvc-tag, .lbody > div.lrole, .lbody > div.lsub, .lrole > span.amp, .lsub > span.amp, .nav-dd > a.nav-dd-trigger, .nav-links > a, .nav-links > a.active, .nav-ss > span.nav-ss-t, .ph-eyebrow > span.s, .rtc-author-txt > span.rtc-co, .rtc-author-txt > span.rtc-name, .rvid-meta > div.rvid-sub, .section-inner > div.ph-eyebrow, .section-inner > span.bmx-count, .section-tag > span.s, .shift-node > span.shift-stage, .signup-form > button, .ss-card > div.ss-foot, .ss-foot > a, .svc-acc-banner > span.svc-acc-num, .svc-acc-links > a.svc-acc-cta, .svc-acc-name > span.svc-acc-tag, .svx-col-b > div.svx-hl, .svx-col-h > span.svx-col-tags, .svx-col-h > span.svx-col-time, .svx-col-h > span.svx-col-walk, .svx-col-head > span, .svx-disc-cols span.svx-disc-lab, .svx-disc-links > a.svx-btn, .svx-disc-ph > i, .svx-disc-phase > i, .svx-disc-pk span, .svx-disc-tt > span.svx-disc-tag, .svx-grp > div.svx-grp-t, .svx-li strong, .svx-ovhero-actions > a.svx-btn, .svx-ovhero-actions > a.svx-ovhero-link, .svx-ovhero-copy > div.ph-eyebrow, .svx-tmap-col > span.svx-tmap-sub, .svx-tmap-item > span, .svx-tmap-phases i, .svx-trig-b > span.svx-trig-k, .ti > span.ti-label, .ti-label > span.amp, .ti-label > span.bm-nw, .wi-index-head > span.wi-hint, .wk-chip > span.wk6-fl, .wk-chip > span.wk6-fn, .wk6-facts dt, .wk6-facts-scope > dt, .wk6-next-t > span.wk6-next-go, .wk6-next-t > span.wk6-next-k, .wk6-sw > i, .wk6-tags > span, .wkcat > span.amp, .wkthumb > span.bmx-cta, .wkthumb > span.bmx-live, .wkx-tags > span.wktag){font-size: 14px !important;}
+:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.ap-fb > p.ap-pk, .bmc-who-t > p.bmc-sub, .bmdd-card-body > p.bmdd-card-text, .bml-dom > p.bml-small, .bml-foot-bottom > p, .bml-lpane > p.bml-small, .bml-pane > p.bml-small, .bml-panel > p.bml-small, .bml-rec > p.bml-k, .bmx-pt > p.bmx-pd, .bmx-role-cols li, .bmx-role-cols p, .bmx-steps4 p, .fbody > p, .flow3-body > p.jrn-desc, .footer-bottom > p, .footer-col > p, .gcard-plaque > p.gcard-back-text, .gr-step > p.gr-d, .hsvc-proc > li, .rtc-body > p.rtc-quote, .shift-node > p.shift-d, .ss-card > p.ss-desc, .svx-col > p.svx-col-head, .svx-disc-cols li, .svx-disc-cols p.svx-disc-desc, .svx-disc-pk > li, .svx-li > li, .svx-sub > li, .svx-trig-b > p.svx-trig-d, .wk6-fig > figcaption){font-size: 15px !important;}
+}
+@media (min-width: 1101px){:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.academy-form > button.btn-primary, .bmdd-card-body > span.bmdd-card-eyebrow, .bmdd-card-body > span.bmdd-card-link, .bmdd-card-link > span.bmdd-amp, .bmdd-ds > span.bm-nw, .bmdd-list > span.bmdd-eyebrow, .bmdd-meta > span.bmdd-ds, .bml-pack-for > span, .bmx-controls-l > a.bmx-pane-link, .bmx-cul-wa > span, .bmx-freetags > b, .bmx-freetags > span, .bmx-lm-meta > span, .bmx-proto-form > button.btn-primary, .bmx-pt > span.bmx-pc, .bmx-role-cols h4, .bmx-role-sum > span.bmx-role-dept, .bmx-role-sum > span.bmx-role-exp, .bmx-role-sum > span.bmx-role-go, .bmx-search-bar > button.bmx-search-esc, .bmx-search-foot > span, .bmx-search-foot > span.bmx-search-web, .bmx-search-foot b, .bmx-seek > span.bmx-seek-time, .bmx-tcard > div.wkcat, .bmx-tl-big > span.bmx-tl-unit, .bmx-tl-copy > .bmx-tl-br > span, .bmx-tl-count > b, .bmx-tl-dot > span, .bmx-tl-nav > span.bmx-tl-count, .bstat > div.d, .bstat > div.l, .btn-ghost > span, .btn-primary > span, .contact-actions > a.btn-ghost, .contact-actions > a.btn-primary, .contact-where-actions > a.btn-primary, .contact-where-row > dt, .d > span.amp, .footer-bottom-links > a.js-legal, .footer-col > h4, .footer-col span.amp, .form-group > label, .form-success > div.form-success-mark, .founder-sign > div.tmname, .founder-sign > div.tmrole, .gcard-corner > span.gc-n, .gcard-corner > span.gc-s, .gcard-face > div.gcard-tag, .gcard-face > span.gcard-hint, .gcard-plaque > span.gcard-back-tag, .gr-step > span.gr-n, .hero-actions > a.link-ul, .hsvc-col > div.hsvc-lab, .hsvc-inc span, .hsvc-tag > span.bm-nw, .hsvc-tags > span.hsvc-tag, .lbody > div.lrole, .lbody > div.lsub, .lrole > span.amp, .lsub > span.amp, .nav-dd > a.nav-dd-trigger, .nav-links > a, .nav-links > a.active, .nav-ss > span.nav-ss-t, .ph-eyebrow > span.s, .rtc-author-txt > span.rtc-co, .rtc-author-txt > span.rtc-name, .rvid-meta > div.rvid-sub, .section-inner > div.ph-eyebrow, .section-inner > span.bmx-count, .section-tag > span.s, .shift-node > span.shift-stage, .signup-form > button, .ss-card > div.ss-foot, .ss-foot > a, .svc-acc-banner > span.svc-acc-num, .svc-acc-links > a.svc-acc-cta, .svc-acc-name > span.svc-acc-tag, .svx-col-b > div.svx-hl, .svx-col-h > span.svx-col-tags, .svx-col-h > span.svx-col-time, .svx-col-h > span.svx-col-walk, .svx-col-head > span, .svx-disc-cols span.svx-disc-lab, .svx-disc-links > a.svx-btn, .svx-disc-ph > i, .svx-disc-phase > i, .svx-disc-pk span, .svx-disc-tt > span.svx-disc-tag, .svx-grp > div.svx-grp-t, .svx-li strong, .svx-ovhero-actions > a.svx-btn, .svx-ovhero-actions > a.svx-ovhero-link, .svx-ovhero-copy > div.ph-eyebrow, .svx-tmap-col > span.svx-tmap-sub, .svx-tmap-item > span, .svx-tmap-phases i, .svx-trig-b > span.svx-trig-k, .ti > span.ti-label, .ti-label > span.amp, .ti-label > span.bm-nw, .wi-index-head > span.wi-hint, .wk-chip > span.wk6-fl, .wk-chip > span.wk6-fn, .wk6-facts dt, .wk6-facts-scope > dt, .wk6-next-t > span.wk6-next-go, .wk6-next-t > span.wk6-next-k, .wk6-sw > i, .wk6-tags > span, .wkcat > span.amp, .wkthumb > span.bmx-cta, .wkthumb > span.bmx-live, .wkx-tags > span.wktag){font-size: 14px !important;}
+:host .bm-body:not(.bm-nofloor):not(#bm-f1):not(#bm-f2) :is(.ap-fb > p.ap-pk, .bmc-who-t > p.bmc-sub, .bmdd-card-body > p.bmdd-card-text, .bml-dom > p.bml-small, .bml-foot-bottom > p, .bml-lpane > p.bml-small, .bml-pane > p.bml-small, .bml-panel > p.bml-small, .bml-rec > p.bml-k, .bmx-pt > p.bmx-pd, .bmx-role-cols li, .bmx-role-cols p, .bmx-steps4 p, .fbody > p, .footer-bottom > p, .footer-col > p, .gcard-plaque > p.gcard-back-text, .gr-step > p.gr-d, .hsvc-proc > li, .rtc-body > p.rtc-quote, .shift-node > p.shift-d, .ss-card > p.ss-desc, .svx-col > p.svx-col-head, .svx-disc-cols li, .svx-disc-cols p.svx-disc-desc, .svx-disc-pk > li, .svx-li > li, .svx-sub > li, .svx-trig-b > p.svx-trig-d, .wk6-fig > figcaption){font-size: 15px !important;}
+}
+.sv22-vh{position: absolute !important; width: 1px !important; height: 1px !important; margin: -1px !important; padding: 0px !important; overflow: hidden !important; clip: rect(0px, 0px, 0px, 0px) !important; clip-path: inset(50%) !important; white-space: nowrap !important; border: 0px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-brand"]{--sv22-c: #CC1414; --m1: var(--sv22-c); --m2: var(--sv22-c); --m3: var(--sv22-c); --m4: var(--sv22-c);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-system"]{--sv22-c: #0D6287; --m4: var(--sv22-c);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-web"]{--sv22-c: #137627; --m5: var(--sv22-c);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-content"]{--sv22-c: #9D2088; --m5: var(--sv22-c); --m6: var(--sv22-c);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-marketing"]{--sv22-c: #6E3A1C; --m6: var(--sv22-c);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"] .bmdd-ic{width: 42px !important; height: 42px !important; flex: 0 0 42px !important; background: none !important; color: var(--sv22-c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"] .bmdd-ic > svg{display: block !important; width: 32px !important; height: 32px !important; color: var(--sv22-c) !important; stroke: currentcolor !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"] .bmdd-ic::before,:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"] .bmdd-ic::after{content: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"]:is(:hover, :focus-visible) .bmdd-ic{background: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"]:is(:hover, :focus-visible) .bmdd-ic > svg{color: var(--sv22-c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row:is([data-go="pricing"], [data-go="pricing"]):is(*, :hover, :focus-visible) .bmdd-ic{background: none !important; color: rgb(37, 54, 245) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row:is([data-go="pricing"], [data-go="pricing"]) .bmdd-ic > svg{width: 32px !important; height: 32px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"] .p6-chip{display: flex !important; width: max-content !important; align-items: center !important; gap: 8px !important; margin: 5px 0px 3px !important; float: none !important; position: static !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"] .p6-chip::after{content: ""; flex: 0 0 auto; display: inline-block; width: 99px; height: 5px; --u: rgba(11,13,23,.13); background: linear-gradient(90deg,var(--m1,var(--u)) 0 14px,#0000 14px 17px,var(--m2,var(--u)) 17px 31px,#0000 31px 34px,var(--m3,var(--u)) 34px 48px,#0000 48px 51px,var(--m4,var(--u)) 51px 65px,#0000 65px 68px,var(--m5,var(--u)) 68px 82px,#0000 82px 85px,var(--m6,var(--u)) 85px 99px);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#sv22) .nav-mobile a[data-go="svc-brand"]{--m1: var(--c); --m2: var(--c); --m3: var(--c); --m4: var(--c); --c: #FF6952 !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#sv22) .nav-mobile a[data-go="svc-system"]{--m4: var(--c); --c: #7BE0F4 !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#sv22) .nav-mobile a[data-go="svc-web"]{--m5: var(--c); --c: #85E085 !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#sv22) .nav-mobile a[data-go="svc-content"]{--m5: var(--c); --m6: var(--c); --c: #F19DF1 !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#sv22) .nav-mobile a[data-go="svc-marketing"]{--m6: var(--c); --c: #DEC19C !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#sv22) .nav-mobile a[data-go^="svc-"] > svg.bm-mi{--c: inherit !important; color: var(--c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#sv22) .nav-mobile a[data-go^="svc-"]::after{content: none !important;}
+:host(:has(#pg-svc-brand.on)){--accent:#CC1414 !important;--accent-light:#FF6952 !important;--accent-dark:#8F0E0E !important;}
+:host(:has(#pg-svc-system.on)){--accent:#0D6287 !important;--accent-light:#3FA9CF !important;--accent-dark:#08435D !important;}
+:host(:has(#pg-svc-web.on)){--accent:#137627 !important;--accent-light:#3DAE54 !important;--accent-dark:#0C4F1A !important;}
+:host(:has(#pg-svc-content.on)){--accent:#9D2088 !important;--accent-light:#D45CC0 !important;--accent-dark:#6B155D !important;}
+:host(:has(#pg-svc-marketing.on)){--accent:#6E3A1C !important;--accent-light:#B06F47 !important;--accent-dark:#472511 !important;}
+:host(:has(:is(#pg-svc-brand,) #pg-svc-system, #pg-svc-web, #pg-svc-content, #pg-svc-marketing).on):not(#_):not(#__) #nav .nav-logo{background: var(--accent) !important; mask: url("../../assets/site/services-1222/logo-mask.png") 0px 50% / contain no-repeat !important;}
+:host(:has(:is(#pg-svc-brand,) #pg-svc-system, #pg-svc-web, #pg-svc-content, #pg-svc-marketing).on):not(#_):not(#__) #nav .nav-logo img{visibility: hidden !important;}
+:host(:has(:is(#pg-svc-brand,) #pg-svc-system, #pg-svc-web, #pg-svc-content, #pg-svc-marketing).on):not(#_):not(#__) :is(#nav .nav-tag, .bmdd-amp, .bmr-go){color: var(--accent) !important;}
+:host(:has(:is(#pg-svc-brand,) #pg-svc-system, #pg-svc-web, #pg-svc-content, #pg-svc-marketing).on):not(#_):not(#__) :is(#nav .nav-cta, footer, .bmc-launch){background: var(--accent) !important;}
+:host(:has(:is(#pg-svc-brand,) #pg-svc-system, #pg-svc-web, #pg-svc-content, #pg-svc-marketing).on):not(#_):not(#__) ::selection{color:rgb(255, 255, 255);}
+:is(footer, #nav .nav-cta, #nav .nav-logo, .bmc-launch){transition: background-color 0.5s, transform 0.3s;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .nav-links .nav-dd-panel.bmdd-shell:has(.sv22-mc){width: 860px !important; min-width: 860px !important; max-width: 94vw !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-list{flex: 1 1 0px !important; padding: 14px !important; gap: 2px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-eyebrow,:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-ds{display: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-row{min-height: 72px !important; padding: 10px 14px !important; gap: 16px !important; align-items: center !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-row[data-go^="svc-"] .bmdd-ic{width: 52px !important; height: 52px !important; flex: 0 0 52px !important; overflow: visible !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-row[data-go="pricing"] .bmdd-ic{width: 52px !important; height: 52px !important; flex: 0 0 52px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .bmdd-row[data-go^="svc-"]{--m1: var(--sv22-off) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-brand"]{--m1: var(--sv22-c) !important; --m2: var(--sv22-c) !important; --m3: var(--sv22-c) !important; --m4: var(--sv22-c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-system"]{--m1: var(--u) !important; --m4: var(--sv22-c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-web"]{--m1: var(--u) !important; --m5: var(--sv22-c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-content"]{--m1: var(--u) !important; --m5: var(--sv22-c) !important; --m6: var(--sv22-c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .bmdd-row[data-go="svc-marketing"]{--m1: var(--u) !important; --m6: var(--sv22-c) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .sv22-mc{flex: 0 0 420px; position: relative; overflow: hidden; display: block; text-decoration: none; min-height: 480px; background: rgb(238, 241, 255); border-radius: 0px;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .sv22-mc .p{position: absolute; inset: 0px; opacity: 0; transition: opacity 0.45s; background: var(--g,#EEF1FF); pointer-events: none;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell .sv22-mc .p.on{opacity: 1;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .p[data-for="svc-brand"]{--g: #FBE9E9; --k: #CC1414;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .p[data-for="svc-system"]{--g: #E4EFF4; --k: #0D6287;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .p[data-for="svc-web"]{--g: #E4F1E6; --k: #137627;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .p[data-for="svc-content"]{--g: #F5E6F2; --k: #9D2088;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .p[data-for="svc-marketing"]{--g: #F2EAE5; --k: #6E3A1C;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .t{position: absolute; left: 30px; right: 30px; bottom: 28px; display: block; color: rgb(15, 18, 40); text-align: left;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .t b{display: block; font: 400 27px / 1.15 Fraunces, serif; color: var(--k,#2536F5); letter-spacing: -0.01em; text-wrap: balance;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .t small{display: block; margin-top: 8px; font: 450 15px / 1.45 Inter, sans-serif; color: rgb(58, 64, 86); text-wrap: pretty;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p{background: rgb(11, 13, 23);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p > img{position: absolute; inset: 0px; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; transform: scale(1.04); transition: transform 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p.on > img{transform: none;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .t b{color: rgb(255, 255, 255);}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .t small{color: rgba(255, 255, 255, 0.82);}
+@media (prefers-reduced-motion: reduce){:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc *{animation: auto ease 0s 1 normal none running none !important; transition: none !important;}
+}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .t :is(b, small){text-transform: none !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc .t small{letter-spacing: 0px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-row[data-go^="svc-"]:is(:hover, :focus-visible, .cur){background: color-mix(in srgb,var(--sv22-c) 7%,#fff) !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-row[data-go^="svc-"] .p6-chip{background: none !important; padding: 0px !important;}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .bmdd-shell:has(.sv22-mc) .bmdd-row[data-go^="svc-"] .bmdd-nm{font-size: 16px !important; letter-spacing: 0px !important;}
 .nav-cta{position: relative; overflow: hidden;}
 .nav-cta > span{position: relative; z-index: 1;}
 .nav-cta::before{content: ""; position: absolute; inset: 0px; background: rgb(15, 15, 15); transform: translateX(-101%); transition: transform .4s var(--ease); z-index: 0;}
 .nav-cta:hover::before{transform: translateX(0px);}
 .nav-cta:hover{background: rgb(15, 15, 15); color: rgb(255, 255, 255); transform: translateY(-2px);}
-.nav-ss{position: relative; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 9px 13px; margin-right: 10px; background: transparent; color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.34); cursor: pointer; overflow: hidden; transition: color 0.3s, border-color 0.3s, transform 0.2s;}
+.nav-ss{position: relative; display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; padding: 9px 13px; margin-right: 10px; background: none; color: rgb(255, 255, 255); border: 1px solid rgba(255, 255, 255, 0.34); cursor: pointer; overflow: hidden; transition: color 0.3s, border-color 0.3s, transform 0.2s;}
 .nav.scrolled .nav-ss{color: var(--white); border-color: var(--border-2);}
 .nav-ss::before{content: ""; position: absolute; inset: 0px; background: linear-gradient(120deg,#0b1020,var(--accent)); transform: translateX(-101%); transition: transform .42s var(--ease); z-index: 0;}
 .nav-ss:hover{color: rgb(255, 255, 255); border-color: transparent; transform: translateY(-1px);}
@@ -217,7 +409,7 @@ img{display: block; max-width: 100%;}
 .nav-ss:hover .nav-ss-dot{background: rgb(255, 255, 255); animation: auto ease 0s 1 normal none running none;}
 @media (max-width: 600px){.nav-ss{padding: 8px 11px; margin-right: 8px;}
 }
-.nav-ss{opacity: 0.5; letter-spacing: 0.26em; font-size: 10.5px; transition: opacity .35s var(--ease),color .35s var(--ease),transform .2s; border: 0px !important; background: transparent !important; padding: 6px !important; margin-right: 3px !important; overflow: visible !important;}
+.nav-ss{opacity: 0.5; letter-spacing: 0.26em; font-size: 10.5px; transition: opacity .35s var(--ease),color .35s var(--ease),transform .2s; border: 0px !important; background: none !important; padding: 6px !important; margin-right: 3px !important; overflow: visible !important;}
 .nav-ss::before{display: none !important;}
 .nav-ss:hover{opacity: 1; transform: none !important; border: 0px !important;}
 .nav-ss-dot{width: 5px; height: 5px; opacity: 0.85;}
@@ -238,7 +430,7 @@ img{display: block; max-width: 100%;}
 .nav.scrolled .nav-logo img{filter: none !important; opacity: 1 !important;}
 :host{--bg:#F7F7F7;--ghost-grey:#F6F6F5;}
 :host{--ghost-grey:#ffffff;--bg:#ffffff;}
-.nav{width: min(var(--max-w),calc(100% - 40px)) !important;}
+.nav{width: 100% !important;}
 .nav-inner{padding-left: clamp(20px, 4vw, 48px) !important; padding-right: clamp(20px, 4vw, 48px) !important;}
 .nav-logo img{height: 37px !important;}
 .nav-logo{transform-origin: left center; transition: opacity .3s var(--ease) !important; transform: none !important;}
@@ -288,42 +480,18 @@ img{display: block; max-width: 100%;}
 .bmdd-shell .bmdd-card{flex: 1 1 0px; min-width: 0px; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; text-decoration: none; cursor: pointer; background: linear-gradient(158deg, rgb(17, 22, 58) 0%, rgb(22, 29, 78) 52%, rgb(12, 16, 48) 100%); box-shadow: rgba(255, 255, 255, 0.05) 1px 0px 0px inset; transition: box-shadow 0.4s;}
 .bmdd-shell .bmdd-card:hover{box-shadow: rgba(255, 255, 255, 0.06) 1px 0px 0px inset, rgba(80, 110, 255, 0.12) 0px 0px 70px inset;}
 .bmdd-shell .bmdd-card-grid{position: absolute; inset: 0px; background-image: linear-gradient(rgba(255, 255, 255, 0.043) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.043) 1px, transparent 1px); background-size: 26px 26px; mask-image: radial-gradient(125% 85% at 82% 0%, rgb(0, 0, 0), transparent 72%); opacity: 0.7; pointer-events: none;}
-.bmdd-shell .bmdd-chart{position: absolute; top: 0px; left: 0px; right: 0px; width: 100%; height: 54%; pointer-events: none;}
-.bmdd-shell .bmdd-base{stroke: rgba(255, 255, 255, 0.14); stroke-width: 1;}
-.bmdd-shell .bmdd-bar{transform-box: fill-box; transform-origin: center bottom; transform: scaleY(0.08); opacity: 0;}
-.bmdd-shell .bmdd-b1{fill: rgba(214, 58, 126, 0.6);}
-.bmdd-shell .bmdd-b2{fill: rgba(58, 85, 232, 0.62);}
-.bmdd-shell .bmdd-b3{fill: rgba(200, 137, 13, 0.62);}
-.bmdd-shell .bmdd-b4{fill: rgba(122, 78, 232, 0.64);}
-.bmdd-shell .bmdd-b5{fill: rgba(110, 150, 255, 0.95);}
-.bmdd-shell .bmdd-trend{stroke: rgb(174, 185, 255); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(rgba(110, 150, 255, 0.5) 0px 0px 4px);}
-.bmdd-shell .bmdd-spark{fill: rgb(230, 235, 255); opacity: 0; transform-box: fill-box; transform-origin: center center; transform: scale(0.2); filter: drop-shadow(rgba(150, 175, 255, 0.85) 0px 0px 5px);}
-.nav-dd:hover .bmdd-bar,.nav-dd.open .bmdd-bar,.nav-dd:focus-within .bmdd-bar{animation: bmddRise .55s var(--ease) forwards;}
-.nav-dd:hover .bmdd-b1,.nav-dd.open .bmdd-b1{animation-delay: 0.05s;}
-.nav-dd:hover .bmdd-b2,.nav-dd.open .bmdd-b2{animation-delay: 0.12s;}
-.nav-dd:hover .bmdd-b3,.nav-dd.open .bmdd-b3{animation-delay: 0.19s;}
-.nav-dd:hover .bmdd-b4,.nav-dd.open .bmdd-b4{animation-delay: 0.26s;}
-.nav-dd:hover .bmdd-b5,.nav-dd.open .bmdd-b5{animation-delay: 0.33s;}
-.nav-dd:hover .bmdd-trend,.nav-dd.open .bmdd-trend,.nav-dd:focus-within .bmdd-trend{animation: bmddDraw .7s var(--ease) .42s forwards;}
-.nav-dd:hover .bmdd-spark,.nav-dd.open .bmdd-spark,.nav-dd:focus-within .bmdd-spark{animation: bmddPop .5s var(--ease) 1s both, bmddTwinkle 3.2s ease-in-out 1.6s infinite;}
 .bmdd-shell .bmdd-card-body{position: relative; z-index: 2; display: flex; flex-direction: column; padding: 22px;}
-.bmdd-shell .bmdd-card-eyebrow{font-family: var(--font-body); font-size: 9px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(174, 185, 255, 0.72); margin-bottom: 10px;}
 .bmdd-shell .bmdd-card-title{font-family: var(--font-display); font-weight: 400; font-size: 22px; line-height: 1.1; letter-spacing: -0.01em; color: rgb(255, 255, 255); margin-bottom: 9px;}
-.bmdd-shell .bmdd-card-title .bmdd-amp{color: rgb(174, 185, 255); opacity: 0.85; font-style: italic;}
 .bmdd-shell .bmdd-card-text{font-family: var(--font-body); font-size: 11.5px; color: rgba(214, 221, 255, 0.7); line-height: 1.5; margin: 0px 0px 16px;}
 .bmdd-shell .bmdd-card-link{display: inline-flex; align-items: center; gap: 7px; font-family: var(--font-body); font-size: 9.5px; font-weight: 700; letter-spacing: 0.13em; text-transform: uppercase; color: rgb(174, 185, 255);}
 .bmdd-shell .bmdd-card-link svg{width: 13px; height: 13px; transition: transform 0.25s;}
 .bmdd-shell .bmdd-card:hover .bmdd-card-link svg{transform: translateX(4px);}
 .bmdd-shell .bmdd-row,.bmdd-shell .bmdd-card,.bmdd-shell .bmdd-nm,.bmdd-shell .bmdd-ds,.bmdd-shell .bmdd-card-title,.bmdd-shell .bmdd-card-text{text-transform: none !important;}
-.bmdd-shell .bmdd-eyebrow,.bmdd-shell .bmdd-card-eyebrow,.bmdd-shell .bmdd-card-link{text-transform: uppercase !important;}
+.bmdd-shell .bmdd-eyebrow,.bmdd-shell .bmdd-card-link{text-transform: uppercase !important;}
 .bmdd-shell a::after{content: none !important; display: none !important;}
-.bmdd-shell .bmdd-row:hover{background: transparent !important;}
+.bmdd-shell .bmdd-row:hover{background: none !important;}
 .bmdd-shell .bmdd-row:hover .bmdd-nm{color: rgb(5, 7, 15) !important;}
 .bmdd-shell,.bmdd-shell .bmdd-ic,.bmdd-shell .bmdd-row{border-radius: 0px !important;}
-.bmdd-shell .bmdd-area{fill: url("#bmddArea"); opacity: 0;}
-.bmdd-shell .bmdd-trend{stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; filter: drop-shadow(rgba(140, 160, 255, 0.55) 0px 0px 5px); stroke: url("#bmddStroke") !important; stroke-width: 2.4 !important; fill: none !important;}
-.nav-dd:hover .bmdd-area,.nav-dd.open .bmdd-area,.nav-dd:focus-within .bmdd-area{animation: bmddAreaIn .85s var(--ease) .55s forwards;}
-.nav-dd:hover .bmdd-trend,.nav-dd.open .bmdd-trend,.nav-dd:focus-within .bmdd-trend{animation: bmddDraw .95s var(--ease) .38s forwards !important;}
 .bmdd-shell .bmdd-row{position: relative; overflow: hidden;}
 .bmdd-shell .bmdd-meta{transition: transform .26s var(--ease);}
 .bmdd-shell .bmdd-row::before{content: ""; position: absolute; left: 0px; top: 50%; height: 0px; width: 2.5px; background: var(--c,#1a26de); transform: translateY(-50%); transition: height .3s var(--ease);}
@@ -363,7 +531,7 @@ img{display: block; max-width: 100%;}
 .nav-mobile > a.active::before{content: ""; position: absolute; left: 0px; top: 50%; transform: translateY(-50%); width: 3px; height: 56%; background: rgb(91, 140, 255); box-shadow: rgba(91, 140, 255, 0.85) 0px 0px 9px;}
 .nav-mobile > a.active::after{opacity: 1 !important; transform: translateX(0px) !important; color: rgb(157, 184, 255) !important;}
 .nav-mobile > a:hover:not(.active){color: rgb(255, 255, 255) !important; padding-left: 8px !important;}
-.m-sub a[data-page="pricing"]::before{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239db8ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h8l8 8-8 8-8-8V4z'/%3E%3Ccircle cx='8' cy='8' r='1.5' fill='%239db8ff' stroke='none'/%3E%3C/svg%3E") center center / contain no-repeat !important; width: 14px !important; height: 14px !important; transform: none !important; border-radius: 0px !important;}
+.m-sub a[data-go="pricing"]::before{background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239db8ff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 4h8l8 8-8 8-8-8V4z'/%3E%3Ccircle cx='8' cy='8' r='1.5' fill='%239db8ff' stroke='none'/%3E%3C/svg%3E") center center / contain no-repeat !important; width: 14px !important; height: 14px !important; transform: none !important; border-radius: 0px !important;}
 @media (max-width: 980px){.nav:not(.scrolled) .nav-logo img{height: 36px !important; filter: brightness(0) saturate(100%) invert(55%) sepia(80%) saturate(900%) hue-rotate(202deg) brightness(101%) contrast(94%) !important;}
 }
 @media (max-width: 560px){.nav:not(.scrolled) .nav-logo img{height: 34px !important;}
@@ -374,15 +542,15 @@ img{display: block; max-width: 100%;}
 }
 @media (max-width: 380px){.nav:not(.scrolled) .nav-logo img{height: 30px !important;}
 }
-:host{--bmx-bar:62px;}
-@media (max-width: 1120px){:host{--bmx-bar:57px;}
+:host{--bmx-bar:0px;}
+@media (max-width: 1120px){:host{--bmx-bar:0px;}
 }
 .nav{top: calc(var(--bmx-bar,0px) + 16px) !important;}
 .nav.scrolled{top: calc(var(--bmx-bar,0px) + 9px) !important;}
 .nav-mobile{top: calc(var(--nav-h) + var(--bmx-bar,0px)) !important;}
 .nav{left: 0px !important; right: 0px !important; width: 100% !important; max-width: none !important; transform: none !important; top: var(--bmx-bar,0px) !important;}
 .nav.scrolled{top: var(--bmx-bar,0px) !important;}
-.nav-bg{transition: background .45s var(--ease),box-shadow .45s var(--ease),backdrop-filter .45s var(--ease); border: 0px !important; border-radius: 0px !important; background: transparent !important; backdrop-filter: none !important; box-shadow: none !important;}
+.nav-bg{transition: background .45s var(--ease),box-shadow .45s var(--ease),backdrop-filter .45s var(--ease); border: 0px !important; border-radius: 0px !important; background: none !important; backdrop-filter: none !important; box-shadow: none !important;}
 .nav.scrolled .nav-bg{background: rgba(255, 255, 255, 0.82) !important; backdrop-filter: saturate(180%) blur(18px) !important; box-shadow: rgba(20, 28, 80, 0.09) 0px -1px 0px inset !important;}
 .nav-inner{max-width: var(--max-w); height: clamp(60px, 5vw, 72px); padding-left: clamp(20px, 4vw, 48px) !important; padding-right: clamp(20px, 4vw, 48px) !important;}
 .nav:not(.scrolled) .nav-inner{text-shadow: rgba(4, 6, 16, 0.35) 0px 1px 12px;}
@@ -400,7 +568,7 @@ img{display: block; max-width: 100%;}
 .bmx-ddrow{align-items: center; border-bottom: 1px solid rgba(26, 38, 222, 0.08); display: grid !important; grid-template-columns: 52px 1fr !important; gap: 14px !important; padding: 12px 0px !important;}
 .bmx-ddrow:last-child{border-bottom: 0px;}
 .bmx-ddrow::before{content: none !important;}
-.bmx-sbtn{width: 34px; height: 34px; display: grid; place-items: center; border: 0px; background: transparent; color: currentcolor; opacity: 0.62; cursor: pointer; transition: opacity .3s var(--ease),color .3s var(--ease);}
+.bmx-sbtn{width: 34px; height: 34px; display: grid; place-items: center; border: 0px; background: none; color: currentcolor; opacity: 0.62; cursor: pointer; transition: opacity .3s var(--ease),color .3s var(--ease);}
 .bmx-sbtn:hover{opacity: 1; color: var(--accent);}
 .bmx-sbtn svg{width: 19px; height: 19px;}
 .bmx-ddrow{grid-template-columns: 22px 1fr !important; gap: 12px !important; padding: 9px 0px !important;}
@@ -454,9 +622,9 @@ img{display: block; max-width: 100%;}
 :host .bm-body .bmdd-row .bmdd-ic{background: color-mix(in srgb,var(--c,#1a26de) 12%,#fff) !important; color: var(--c,#1a26de) !important;}
 :host .bm-body .bmdd-row .bmdd-ic svg{width: 20px !important; height: 20px !important;}
 :host .bm-body .bmdd-row:hover .bmdd-ic{background: var(--c,#1a26de) !important; color: rgb(255, 255, 255) !important;}
-.bmdd-shell .bmdd-ic{background: transparent;}
+.bmdd-shell .bmdd-ic{background: none;}
 .bmdd-shell .bmdd-ic svg{width: 26px; height: 26px;}
-.bmdd-shell .bmdd-row:hover .bmdd-ic{background: transparent; color: var(--c,#1a26de);}
+.bmdd-shell .bmdd-row:hover .bmdd-ic{background: none; color: var(--c,#1a26de);}
 @keyframes bmxDev { 
   0% { opacity: 0; transform: scale(1.045); }
   3.75% { opacity: 1; }
@@ -468,28 +636,18 @@ img{display: block; max-width: 100%;}
   0%, 50% { transform: translateX(-110%); }
   85%, 100% { transform: translateX(110%); }
 }
+@keyframes bmPremStar { 
+  0%, 100% { opacity: 0.55; transform: scale(0.84); }
+  50% { opacity: 1; transform: scale(1); }
+}
+@keyframes i22-step { 
+  0%, 100% { transform: none; }
+  45% { transform: translateY(-3px); }
+}
 @keyframes ssPulse { 
   0% { box-shadow: rgba(26, 38, 222, 0.5) 0px 0px 0px 0px; }
   70% { box-shadow: rgba(26, 38, 222, 0) 0px 0px 0px 6px; }
   100% { box-shadow: rgba(26, 38, 222, 0) 0px 0px 0px 0px; }
-}
-@keyframes bmddRise { 
-  100% { transform: scaleY(1); opacity: 1; }
-}
-@keyframes bmddDraw { 
-  100% { stroke-dashoffset: 0; }
-}
-@keyframes bmddPop { 
-  0% { transform: scale(0.2); opacity: 0; }
-  60% { transform: scale(1.25); opacity: 1; }
-  100% { transform: scale(1); opacity: 1; }
-}
-@keyframes bmddTwinkle { 
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.4; }
-}
-@keyframes bmddAreaIn { 
-  100% { opacity: 1; }
 }
 @keyframes navMobIn { 
   0% { opacity: 0; transform: translateY(-12px); }
@@ -507,9 +665,199 @@ img{display: block; max-width: 100%;}
 :host{--bmx-bar:0px}
 /* a light banner under the bar (data-bm-nav="light" on the banner): dark type stays, the ground goes clear */
 .nav.scrolled.bm-clear .nav-bg{background:transparent!important;box-shadow:none!important;border-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-/* 14 Dec, owner on the Special Promo menu: "put star or something in the more premium ... very subtle"; later that day: "maybe mark
-   discount at the cheapest one instead and like the web and branding and make it subtle": a small percent mark after
-   the name on the cheapest website row and the cheapest branding row, in the row's own colour, breathing slowly. */
-.nav-dd .bmx-dd2--sp .bmdd-row:is([href$="quickhook-website/"],[href$="brand-identity-package/"]) .bmdd-nm::after{content:"";display:inline-block;width:12px;height:12px;margin-left:7px;vertical-align:0;background:var(--c,#2536F5);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM8.5 6.3a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM15.5 13.3a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM15.7 6.9l1.4 1.4-8.8 8.8-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 1a11 11 0 1 0 0 22a11 11 0 1 0 0-22zM8.5 6.3a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM15.5 13.3a2.2 2.2 0 1 0 0 4.4a2.2 2.2 0 1 0 0-4.4zM15.7 6.9l1.4 1.4-8.8 8.8-1.4-1.4z'/%3E%3C/svg%3E") center/contain no-repeat;animation:bmPremStar 5.2s ease-in-out infinite}
-@keyframes bmPremStar{0%,100%{opacity:.55;transform:scale(.84)}50%{opacity:1;transform:scale(1)}}
-@media (prefers-reduced-motion:reduce){.nav-dd .bmx-dd2--sp .bmdd-row .bmdd-nm::after{animation:none!important}}
+/* menu-1224: the menu pictures stand lower (tools/services-1222/menu-1224/down.py) */
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p>img,:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p>video{top:32px;bottom:auto;height:100%;-webkit-mask-image:linear-gradient(transparent,#000 22px);mask-image:linear-gradient(transparent,#000 22px)}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p[data-for="pricing"]{background:linear-gradient(90deg,#0e133a,#111540,#121846,#141a4a,#191e54,#151b4b,#121846,#111540,#0f143c)}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p[data-for="svc-brand"]{background:linear-gradient(90deg,#230808,#29090b,#2e0a0b,#320b0c,#340c0c,#350e0f,#310c0d,#29090b,#240808)}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p[data-for="svc-system"]{background:linear-gradient(90deg,#061f2b,#082431,#092837,#092b3b,#092c3d,#092b3b,#092838,#072330,#06202c)}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p[data-for="svc-web"]{background:linear-gradient(90deg,#07210f,#092611,#092b12,#0a2e13,#0b2f14,#0a2e13,#092b12,#092611,#07210f)}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p[data-for="svc-content"]{background:linear-gradient(90deg,#240920,#280a24,#2e0c29,#320d2c,#330e2d,#320d2c,#2e0c29,#290b24,#240920)}
+:host .bm-body:not(#_):not(#__):not(#___):not(#____):not(#_____):not(#sv22) .sv22-mc.dk .p[data-for="svc-marketing"]{background:linear-gradient(90deg,#271207,#2d1509,#34190a,#381b0c,#3b1c0c,#391c0c,#351a0a,#2f1609,#271207)}
+/* menu-1224 end */
+@media (prefers-reduced-motion:no-preference){
+/* i26-act: the line icons, third acting (tools/icons-1226/icons.py) */
+/* the menu opens: only the light and the fill, 40 ms from row to row */
+@keyframes i26o-run1{0%{stroke-dashoffset:-5.401}100%{stroke-dashoffset:-82.555}}
+@keyframes i26o-gap1{0%{stroke-dasharray:77.154 0}38%{stroke-dasharray:44.75 32.405}100%{stroke-dasharray:77.154 0}}
+@keyframes i26o-ghost1{0%{stroke:currentColor;stroke-dasharray:200 0;fill-opacity:1}22%,40%{stroke:currentColor;stroke-dasharray:200 0;fill-opacity:0;opacity:.32}100%{stroke:currentColor;stroke-dasharray:200 0;fill-opacity:1}}
+@keyframes i26o-line1{0%{stroke-dasharray:1 .42;stroke-dashoffset:0}100%{stroke-dasharray:1 .42;stroke-dashoffset:-1.42}}
+@keyframes i26o-run2{0%{stroke-dashoffset:-6.873}100%{stroke-dashoffset:-64.144}}
+@keyframes i26o-gap2{0%{stroke-dasharray:57.271 0}38%{stroke-dasharray:33.217 24.054}100%{stroke-dasharray:57.271 0}}
+@keyframes i26o-span1{0%{stroke-dasharray:12 0 66;animation-timing-function:cubic-bezier(.5,.05,.8,.7)}40%{stroke-dasharray:22 26 66;animation-timing-function:cubic-bezier(.15,.5,.2,1)}100%{stroke-dasharray:62 0 66}}
+@keyframes i26o-fill1{24%{opacity:.03}40%{opacity:.03}}
+@keyframes i26o-ghost2{0%{stroke:currentColor;stroke-dasharray:32 10 34 0;fill-opacity:1}22%,40%{stroke:currentColor;stroke-dasharray:32 10 34 0;fill-opacity:0;opacity:.32}100%{stroke:currentColor;stroke-dasharray:32 10 34 0;fill-opacity:1}}
+@keyframes i26o-run3{0%{stroke-dashoffset:-10.08}100%{stroke-dashoffset:-82.08}}
+@keyframes i26o-gap3{0%{stroke-dasharray:72 0}38%{stroke-dasharray:41.76 30.24}100%{stroke-dasharray:72 0}}
+@keyframes i26o-run4{0%{stroke-dashoffset:-5.174}100%{stroke-dashoffset:-79.09}}
+@keyframes i26o-gap4{0%{stroke-dasharray:73.915 0}38%{stroke-dasharray:42.871 31.045}100%{stroke-dasharray:73.915 0}}
+@keyframes i26o-run5{0%{stroke-dashoffset:-8.64}100%{stroke-dashoffset:-80.64}}
+@keyframes i26o-span2{0%{stroke-dasharray:2 0 96;animation-timing-function:cubic-bezier(.5,.05,.8,.7)}40%{stroke-dasharray:8 16 96;animation-timing-function:cubic-bezier(.15,.5,.2,1)}100%{stroke-dasharray:32 0 96}}
+@keyframes i26o-ghost3{0%{stroke:currentColor;stroke-dasharray:34 28 6 0;fill-opacity:1}22%,40%{stroke:currentColor;stroke-dasharray:34 28 6 0;fill-opacity:0;opacity:.32}100%{stroke:currentColor;stroke-dasharray:34 28 6 0;fill-opacity:1}}
+@keyframes i26o-run6{0%{stroke-dashoffset:-5.652}100%{stroke-dashoffset:-40.976}}
+@keyframes i26o-gap5{0%{stroke-dasharray:35.324 0}38%{stroke-dasharray:21.194 14.13}100%{stroke-dasharray:35.324 0}}
+@keyframes i26o-run7{0%{stroke-dashoffset:-3.142}100%{stroke-dashoffset:-34.558}}
+@keyframes i26o-gap6{0%{stroke-dasharray:31.416 0}38%{stroke-dasharray:18.85 12.566}100%{stroke-dasharray:31.416 0}}
+@keyframes i26o-run8{0%{stroke-dashoffset:-47.124}100%{stroke-dashoffset:-109.956}}
+@keyframes i26o-gap7{0%{stroke-dasharray:62.832 0}38%{stroke-dasharray:36.442 26.389}100%{stroke-dasharray:62.832 0}}
+@keyframes i26o-run9{0%{stroke-dashoffset:-3.87}100%{stroke-dashoffset:-36.119}}
+@keyframes i26o-gap8{0%{stroke-dasharray:32.249 0}38%{stroke-dasharray:19.349 12.9}100%{stroke-dasharray:32.249 0}}
+@keyframes i26o-run10{0%{stroke-dashoffset:-15.833}100%{stroke-dashoffset:-68.608}}
+@keyframes i26o-gap9{0%{stroke-dasharray:52.776 0}38%{stroke-dasharray:30.61 22.166}100%{stroke-dasharray:52.776 0}}
+@keyframes i26o-run11{0%{stroke-dashoffset:-7.349}100%{stroke-dashoffset:-63.877}}
+@keyframes i26o-gap10{0%{stroke-dasharray:56.529 0}38%{stroke-dasharray:32.787 23.742}100%{stroke-dasharray:56.529 0}}
+@keyframes i26o-run12{0%{stroke-dashoffset:-7.865}100%{stroke-dashoffset:-73.406}}
+@keyframes i26o-gap11{0%{stroke-dasharray:65.541 0}38%{stroke-dasharray:38.014 27.527}100%{stroke-dasharray:65.541 0}}
+@keyframes i26o-run13{0%{stroke-dashoffset:-15.522}100%{stroke-dashoffset:-67.26}}
+@keyframes i26o-gap12{0%{stroke-dasharray:51.738 0}38%{stroke-dasharray:30.008 21.73}100%{stroke-dasharray:51.738 0}}
+@keyframes i26o-run14{0%{stroke-dashoffset:-19.2}100%{stroke-dashoffset:-83.2}}
+@keyframes i26o-gap13{0%{stroke-dasharray:64 0}38%{stroke-dasharray:37.12 26.88}100%{stroke-dasharray:64 0}}
+@keyframes i26o-run15{0%{stroke-dashoffset:-61.261}100%{stroke-dashoffset:-142.942}}
+@keyframes i26o-gap14{0%{stroke-dasharray:81.681 0}38%{stroke-dasharray:47.375 34.306}100%{stroke-dasharray:81.681 0}}
+@keyframes i26o-run16{0%{stroke-dashoffset:-7.523}100%{stroke-dashoffset:-82.754}}
+@keyframes i26o-gap15{0%{stroke-dasharray:75.231 0}38%{stroke-dasharray:43.634 31.597}100%{stroke-dasharray:75.231 0}}
+@keyframes i26o-run17{0%{stroke-dashoffset:-8.8}100%{stroke-dashoffset:-96.8}}
+@keyframes i26o-gap16{0%{stroke-dasharray:88 0}38%{stroke-dasharray:51.04 36.96}100%{stroke-dasharray:88 0}}
+:host .bm-body .nav-dd.open .bmdd-row svg:is([data-i22=web],[data-i22=mascot],[data-i22=cube],[data-i22=library],[data-i22=funding],[data-i22=launch],[data-i22=premium],[data-i22=identity]) .t{animation:i26o-fill1 .95s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=price] .a>path:nth-of-type(2){animation:i26o-run1 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap1 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg:is([data-i22=price],[data-i22=brand],[data-i22=system],[data-i22=content],[data-i22=marketing],[data-i22=work],[data-i22=marks],[data-i22=room],[data-i22=strategy],[data-i22=gem],[data-i22=app]) .t,:host .bm-body .nav-dd.open .bmdd-row svg:is([data-i22=mascot],[data-i22=identity])>.t,:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=cube] .b>.t,:host .bm-body .nav-dd.open .bmdd-row svg:is([data-i22=library],[data-i22=funding],[data-i22=launch]) .a>.t{animation:i26o-ghost1 .95s ease-in-out calc(.02s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=brand] .a>.d:not(.b){animation:i26o-line1 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=system] .a>path:nth-of-type(2){animation:i26o-run2 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap2 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=web]>path:not([class]){animation:i26o-span1 .95s linear calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=web]>.t{animation:i26o-ghost2 .95s ease-in-out calc(.02s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=content]>path:nth-of-type(2){animation:i26o-run3 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap3 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=marketing] .a>path:nth-of-type(3){animation:i26o-run4 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap4 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=work]>path:nth-of-type(2){animation:i26o-run5 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap3 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=code]>path:nth-of-type(2){animation:i26o-span2 .95s linear calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=code] .t{animation:i26o-ghost3 .95s ease-in-out calc(.02s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=marks] .a>path:nth-of-type(2){animation:i26o-run6 .8s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap5 .8s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=marks] .b>circle{animation:i26o-run7 .8s cubic-bezier(.5,.05,.15,1) calc(.12s + var(--g,0s) + var(--o26,.12s)),i26o-gap6 .8s ease-in-out calc(.12s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=mascot]>circle:nth-of-type(2){animation:i26o-run8 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap7 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=cube] .b>path:nth-of-type(2){animation:i26o-run9 .9s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s) + var(--o26,.12s)),i26o-gap8 .9s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=library] .a>path:nth-of-type(2){animation:i26o-run10 .95s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s) + var(--o26,.12s)),i26o-gap9 .95s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=funding] .a>path:nth-of-type(2){animation:i26o-run11 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap10 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=room] .a>path:nth-of-type(2){animation:i26o-run12 .95s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s) + var(--o26,.12s)),i26o-gap11 .95s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=launch] .a>path:nth-of-type(2){animation:i26o-run13 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap12 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=identity]>path:nth-of-type(2){animation:i26o-run14 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap13 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=strategy]>circle:nth-of-type(2){animation:i26o-run15 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap14 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=gem]>path:nth-of-type(3){animation:i26o-run16 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap15 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .nav-dd.open .bmdd-row svg[data-i22=app]>path:nth-of-type(2){animation:i26o-run17 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap16 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s))}
+:host .bm-body .bmdd-row:nth-of-type(2){--o26:.16s}:host .bm-body .bmdd-row:nth-of-type(3){--o26:.2s}:host .bm-body .bmdd-row:nth-of-type(4){--o26:.24s}:host .bm-body .bmdd-row:nth-of-type(5){--o26:.28s}:host .bm-body .bmdd-row:nth-of-type(6){--o26:.32s}
+/* a row under the pointer or the keyboard: the whole move, 1 time. The run of the opening stays named in front of it, so it does not start again when the pointer leaves */
+@keyframes i26-run1{0%{stroke-dashoffset:-5.401}100%{stroke-dashoffset:-82.555}}
+@keyframes i26-gap1{0%{stroke-dasharray:77.154 0}38%{stroke-dasharray:44.75 32.405}100%{stroke-dasharray:77.154 0}}
+@keyframes i26-draw1{0%{stroke-dasharray:1 1.1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.3,0,.7,1)}26%{stroke-dasharray:1 1.1;stroke-dashoffset:-1.05;animation-timing-function:step-end}26.1%{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;animation-timing-function:cubic-bezier(.22,.8,.2,1)}100%{stroke-dasharray:1 1.1;stroke-dashoffset:0}}
+@keyframes i26-ghost1{0%{stroke:currentColor;stroke-dasharray:200 0;fill-opacity:1}22%,40%{stroke:currentColor;stroke-dasharray:200 0;fill-opacity:0;opacity:.32}100%{stroke:currentColor;stroke-dasharray:200 0;fill-opacity:1}}
+@keyframes i26-own1{30%{transform:translate(1.8px,1.8px);animation-timing-function:cubic-bezier(.5,0,.2,1)}56%{transform:none}}
+@keyframes i26-own2{0%{stroke-dasharray:1 1.1;stroke-dashoffset:0;animation-timing-function:cubic-bezier(.3,0,.7,1)}18%{stroke-dasharray:1 1.1;stroke-dashoffset:-1.05;animation-timing-function:step-end}18.1%{stroke-dasharray:1 1.1;stroke-dashoffset:1.05}52%{stroke-dasharray:1 1.1;stroke-dashoffset:1.05;animation-timing-function:cubic-bezier(.22,.8,.2,1)}100%{stroke-dasharray:1 1.1;stroke-dashoffset:0}}
+@keyframes i26-line1{0%{stroke-dasharray:1 .42;stroke-dashoffset:0}100%{stroke-dasharray:1 .42;stroke-dashoffset:-1.42}}
+@keyframes i26-part1{42%{transform:translate(0px,-2px);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-part2{42%{transform:translate(0px,2px);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-run2{0%{stroke-dashoffset:-6.873}100%{stroke-dashoffset:-64.144}}
+@keyframes i26-gap2{0%{stroke-dasharray:57.271 0}38%{stroke-dasharray:33.217 24.054}100%{stroke-dasharray:57.271 0}}
+@keyframes i26-settle1{26%{opacity:0;transform:none;animation-timing-function:step-end}26.1%{opacity:0;transform:scale(.4);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-settle2{26%{opacity:0;transform:none;animation-timing-function:step-end}26.1%{opacity:0;transform:translate(-4px,0px);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-own3{0%{opacity:0}24%,30%{opacity:1}48%,100%{opacity:0}}
+@keyframes i26-span1{0%{stroke-dasharray:12 0 66;animation-timing-function:cubic-bezier(.5,.05,.8,.7)}40%{stroke-dasharray:22 26 66;animation-timing-function:cubic-bezier(.15,.5,.2,1)}100%{stroke-dasharray:62 0 66}}
+@keyframes i26-fill1{24%{opacity:.03}40%{opacity:.03}}
+@keyframes i26-ghost2{0%{stroke:currentColor;stroke-dasharray:32 10 34 0;fill-opacity:1}22%,40%{stroke:currentColor;stroke-dasharray:32 10 34 0;fill-opacity:0;opacity:.32}100%{stroke:currentColor;stroke-dasharray:32 10 34 0;fill-opacity:1}}
+@keyframes i26-run3{0%{stroke-dashoffset:-10.08}100%{stroke-dashoffset:-82.08}}
+@keyframes i26-gap3{0%{stroke-dasharray:72 0}38%{stroke-dasharray:41.76 30.24}100%{stroke-dasharray:72 0}}
+@keyframes i26-settle3{30%{opacity:0;transform:none;animation-timing-function:step-end}30.1%{opacity:0;transform:scale(.2);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-run4{0%{stroke-dashoffset:-5.174}100%{stroke-dashoffset:-79.09}}
+@keyframes i26-gap4{0%{stroke-dasharray:73.915 0}38%{stroke-dasharray:42.871 31.045}100%{stroke-dasharray:73.915 0}}
+@keyframes i26-own4{34%{opacity:0;transform:translate(3.5px,0px);animation-timing-function:step-end}34.1%{opacity:0;transform:translate(-3px,0px);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-run5{0%{stroke-dashoffset:-8.64}100%{stroke-dashoffset:-80.64}}
+@keyframes i26-settle4{26%{opacity:0;transform:none;animation-timing-function:step-end}26.1%{opacity:0;transform:scale(.3);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-span2{0%{stroke-dasharray:2 0 96;animation-timing-function:cubic-bezier(.5,.05,.8,.7)}40%{stroke-dasharray:8 16 96;animation-timing-function:cubic-bezier(.15,.5,.2,1)}100%{stroke-dasharray:32 0 96}}
+@keyframes i26-ghost3{0%{stroke:currentColor;stroke-dasharray:34 28 6 0;fill-opacity:1}22%,40%{stroke:currentColor;stroke-dasharray:34 28 6 0;fill-opacity:0;opacity:.32}100%{stroke:currentColor;stroke-dasharray:34 28 6 0;fill-opacity:1}}
+@keyframes i26-run6{0%{stroke-dashoffset:-5.652}100%{stroke-dashoffset:-40.976}}
+@keyframes i26-gap5{0%{stroke-dasharray:35.324 0}38%{stroke-dasharray:21.194 14.13}100%{stroke-dasharray:35.324 0}}
+@keyframes i26-run7{0%{stroke-dashoffset:-3.142}100%{stroke-dashoffset:-34.558}}
+@keyframes i26-gap6{0%{stroke-dasharray:31.416 0}38%{stroke-dasharray:18.85 12.566}100%{stroke-dasharray:31.416 0}}
+@keyframes i26-settle5{26%{opacity:0;transform:none;animation-timing-function:step-end}26.1%{opacity:0;transform:scale(.6);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-run8{0%{stroke-dashoffset:-47.124}100%{stroke-dashoffset:-109.956}}
+@keyframes i26-gap7{0%{stroke-dasharray:62.832 0}38%{stroke-dasharray:36.442 26.389}100%{stroke-dasharray:62.832 0}}
+@keyframes i26-own5{40%,48%{transform:scaleY(.1)}}
+@keyframes i26-settle6{26%{opacity:0;transform:none;animation-timing-function:step-end}26.1%{opacity:0;transform:scale(1.16);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-run9{0%{stroke-dashoffset:-3.87}100%{stroke-dashoffset:-36.119}}
+@keyframes i26-gap8{0%{stroke-dasharray:32.249 0}38%{stroke-dasharray:19.349 12.9}100%{stroke-dasharray:32.249 0}}
+@keyframes i26-part3{42%{transform:translate(-.6px,-2.4px);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-run10{0%{stroke-dashoffset:-15.833}100%{stroke-dashoffset:-68.608}}
+@keyframes i26-gap9{0%{stroke-dasharray:52.776 0}38%{stroke-dasharray:30.61 22.166}100%{stroke-dasharray:52.776 0}}
+@keyframes i26-run11{0%{stroke-dashoffset:-7.349}100%{stroke-dashoffset:-63.877}}
+@keyframes i26-gap10{0%{stroke-dasharray:56.529 0}38%{stroke-dasharray:32.787 23.742}100%{stroke-dasharray:56.529 0}}
+@keyframes i26-part4{42%{transform:translate(0px,-1.8px);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-part5{42%{transform:scaleX(.7);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-run12{0%{stroke-dashoffset:-7.865}100%{stroke-dashoffset:-73.406}}
+@keyframes i26-gap11{0%{stroke-dasharray:65.541 0}38%{stroke-dasharray:38.014 27.527}100%{stroke-dasharray:65.541 0}}
+@keyframes i26-part6{42%{transform:translate(1.5px,-1.5px);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-run13{0%{stroke-dashoffset:-15.522}100%{stroke-dashoffset:-67.26}}
+@keyframes i26-gap12{0%{stroke-dasharray:51.738 0}38%{stroke-dasharray:30.008 21.73}100%{stroke-dasharray:51.738 0}}
+@keyframes i26-settle7{26%{opacity:0;transform:none;animation-timing-function:step-end}26.1%{opacity:0;transform:translate(0px,-4px);animation-timing-function:cubic-bezier(.22,.8,.2,1)}}
+@keyframes i26-own6{0%{opacity:1;transform:scaleX(0);animation-timing-function:cubic-bezier(.22,.8,.2,1)}62%,72%{opacity:1;transform:none}100%{opacity:0}}
+@keyframes i26-run14{0%{stroke-dashoffset:-19.2}100%{stroke-dashoffset:-83.2}}
+@keyframes i26-gap13{0%{stroke-dasharray:64 0}38%{stroke-dasharray:37.12 26.88}100%{stroke-dasharray:64 0}}
+@keyframes i26-part7{42%{transform:rotate(-5deg);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-part8{42%{transform:rotate(-11deg);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-run15{0%{stroke-dashoffset:-61.261}100%{stroke-dashoffset:-142.942}}
+@keyframes i26-gap14{0%{stroke-dasharray:81.681 0}38%{stroke-dasharray:47.375 34.306}100%{stroke-dasharray:81.681 0}}
+@keyframes i26-part9{36%{transform:rotate(-34deg);animation-timing-function:cubic-bezier(.4,0,.1,1)}}
+@keyframes i26-run16{0%{stroke-dashoffset:-7.523}100%{stroke-dashoffset:-82.754}}
+@keyframes i26-gap15{0%{stroke-dasharray:75.231 0}38%{stroke-dasharray:43.634 31.597}100%{stroke-dasharray:75.231 0}}
+@keyframes i26-run17{0%{stroke-dashoffset:-8.8}100%{stroke-dashoffset:-96.8}}
+@keyframes i26-gap16{0%{stroke-dasharray:88 0}38%{stroke-dasharray:51.04 36.96}100%{stroke-dasharray:88 0}}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg:is([data-i22=web],[data-i22=mascot],[data-i22=cube],[data-i22=library],[data-i22=funding],[data-i22=launch],[data-i22=premium],[data-i22=identity]) .t{animation:i26o-fill1 .95s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s)),i26-fill1 .95s ease-in-out .05s}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=price] .a>path:nth-of-type(2){animation:i26o-run1 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap1 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run1 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap1 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=price] .b,:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=code] .c{animation:i26-draw1 .7s linear calc(.3s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg:is([data-i22=price],[data-i22=brand],[data-i22=system],[data-i22=content],[data-i22=marketing],[data-i22=work],[data-i22=marks],[data-i22=room],[data-i22=strategy],[data-i22=gem],[data-i22=app]) .t{animation:i26o-ghost1 .95s ease-in-out calc(.02s + var(--g,0s) + var(--o26,.12s)),i26-ghost1 .95s ease-in-out .02s}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=brand] .a{animation:i26-own1 1s cubic-bezier(.4,0,.3,1) calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=brand] .b{animation:i26-own2 1.05s linear calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=brand] .a>.d:not(.b){animation:i26o-line1 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26-line1 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=system] .a{animation:i26-part1 1s cubic-bezier(.4,0,.3,1) calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=system] .c{animation:i26-part2 1s cubic-bezier(.4,0,.3,1) calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=system] .a>path:nth-of-type(2){animation:i26o-run2 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap2 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run2 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap2 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=system] .e{transform-box:fill-box;transform-origin:center;animation:i26-settle1 .75s cubic-bezier(.3,0,.7,1) calc(.3s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=web] .a{animation:i26-settle2 1s cubic-bezier(.3,0,.7,1) calc(.02s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=web] .m{animation:i26-own3 1s linear calc(.02s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=web]>path:not([class]){animation:i26o-span1 .95s linear calc(0s + var(--g,0s) + var(--o26,.12s)),i26-span1 .95s linear calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=web]>.t{animation:i26o-ghost2 .95s ease-in-out calc(.02s + var(--g,0s) + var(--o26,.12s)),i26-ghost2 .95s ease-in-out calc(.02s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=content]>path:nth-of-type(2){animation:i26o-run3 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap3 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run3 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap3 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=content] .b{transform-box:fill-box;transform-origin:center;animation:i26-settle3 .8s cubic-bezier(.3,0,.7,1) calc(.2s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=marketing] .a>path:nth-of-type(3){animation:i26o-run4 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap4 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run4 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap4 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=marketing] .b{animation:i26-own4 .85s cubic-bezier(.3,.3,.6,1) calc(.2s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=work]>path:nth-of-type(2){animation:i26o-run5 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap3 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run5 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap3 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=work] .b{transform-box:fill-box;transform-origin:center;animation:i26-settle4 .75s cubic-bezier(.3,0,.7,1) calc(.3s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=code]>path:nth-of-type(2){animation:i26o-span2 .95s linear calc(0s + var(--g,0s) + var(--o26,.12s)),i26-span2 .95s linear calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=code] .t{animation:i26o-ghost3 .95s ease-in-out calc(.02s + var(--g,0s) + var(--o26,.12s)),i26-ghost3 .95s ease-in-out .02s}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=marks] .a>path:nth-of-type(2){animation:i26o-run6 .8s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap5 .8s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run6 .8s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap5 .8s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=marks] .b>circle{animation:i26o-run7 .8s cubic-bezier(.5,.05,.15,1) calc(.12s + var(--g,0s) + var(--o26,.12s)),i26o-gap6 .8s ease-in-out calc(.12s + var(--g,0s) + var(--o26,.12s)),i26-run7 .8s cubic-bezier(.5,.05,.15,1) calc(.12s + var(--g,0s)),i26-gap6 .8s ease-in-out calc(.12s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=marks] .c{transform-origin:23px 23px;animation:i26-settle5 .75s cubic-bezier(.3,0,.7,1) calc(.3s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=mascot]>circle:nth-of-type(2){animation:i26o-run8 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap7 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run8 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap7 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=mascot] .c{transform-origin:16px 15.5px;animation:i26-own5 .5s ease-in-out calc(.45s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg:is([data-i22=mascot],[data-i22=identity])>.t,:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=cube] .b>.t,:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg:is([data-i22=library],[data-i22=funding],[data-i22=launch]) .a>.t{animation:i26o-ghost1 .95s ease-in-out calc(.02s + var(--g,0s) + var(--o26,.12s)),i26-ghost1 .95s ease-in-out calc(.02s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=cube] .a{transform-origin:16px 16px;animation:i26-settle6 .85s cubic-bezier(.3,0,.7,1) calc(.1s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=cube] .b>path:nth-of-type(2){animation:i26o-run9 .9s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s) + var(--o26,.12s)),i26o-gap8 .9s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s)),i26-run9 .9s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s)),i26-gap8 .9s ease-in-out calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=library] .a{animation:i26-part3 .95s cubic-bezier(.4,0,.3,1) calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=library] .a>path:nth-of-type(2){animation:i26o-run10 .95s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s) + var(--o26,.12s)),i26o-gap9 .95s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s)),i26-run10 .95s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s)),i26-gap9 .95s ease-in-out calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=funding] .a>path:nth-of-type(2){animation:i26o-run11 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap10 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run11 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap10 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=funding] .a{animation:i26-part4 1s cubic-bezier(.4,0,.3,1) calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=room] .a{transform-origin:24px 16px;animation:i26-part5 1s cubic-bezier(.4,0,.3,1) calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=room] .a>path:nth-of-type(2){animation:i26o-run12 .95s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s) + var(--o26,.12s)),i26o-gap11 .95s ease-in-out calc(.05s + var(--g,0s) + var(--o26,.12s)),i26-run12 .95s cubic-bezier(.5,.05,.15,1) calc(.05s + var(--g,0s)),i26-gap11 .95s ease-in-out calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=launch] .a{animation:i26-part6 1s cubic-bezier(.4,0,.3,1) calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=launch] .a>path:nth-of-type(2){animation:i26o-run13 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap12 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run13 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap12 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=launch] .b{transform-origin:11px 21px;animation:i26-settle4 .85s cubic-bezier(.3,0,.7,1) calc(.1s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=premium] .a{animation:i26-settle7 .8s cubic-bezier(.3,0,.7,1) calc(.2s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=premium] .x{transform-origin:6px 23px;animation:i26-own6 1s linear calc(.1s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=identity]>path:nth-of-type(2){animation:i26o-run14 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap13 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run14 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap13 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=identity] .b{transform-origin:8px 24px;animation:i26-part7 1s cubic-bezier(.4,0,.3,1) calc(.04s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=identity] .c{transform-origin:8px 24px;animation:i26-part8 1s cubic-bezier(.4,0,.3,1) calc(.04s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=strategy]>circle:nth-of-type(2){animation:i26o-run15 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap14 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run15 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap14 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=strategy] .a{transform-origin:16px 16px;animation:i26-part9 1.05s cubic-bezier(.4,0,.3,1) calc(.05s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=gem]>path:nth-of-type(3){animation:i26o-run16 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap15 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run16 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap15 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=gem] .a{animation:i26-draw1 .7s linear calc(.15s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=gem] .b{animation:i26-draw1 .75s linear calc(.3s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=app]>path:nth-of-type(2){animation:i26o-run17 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s) + var(--o26,.12s)),i26o-gap16 .95s ease-in-out calc(0s + var(--g,0s) + var(--o26,.12s)),i26-run17 .95s cubic-bezier(.5,.05,.15,1) calc(0s + var(--g,0s)),i26-gap16 .95s ease-in-out calc(0s + var(--g,0s))}
+:host .bm-body .nav-dd .bmdd-row:is(:hover,:focus-visible) svg[data-i22=app] .a{transform-box:fill-box;transform-origin:center;animation:i26-settle4 .6s cubic-bezier(.3,0,.7,1) calc(.15s + var(--g,0s))}
+:host .bm-body .bmdd-row svg[data-i22] .y{--g:.1s}:host .bm-body .bmdd-row svg[data-i22] .z{--g:.2s}:host .bm-body .bmdd-row svg[data-i22] .q{--g:.3s}
+/* i26-act end */
+}
