@@ -1,0 +1,35 @@
+/* 31 Dec 2026: Resources menu as in the Brand Method portal: Library, Funding and White room on the left,
+   a picture card on the right that follows the row under the pointer (White room by default).
+   The same rules are added to the nav of js/layout.js (contact, pricing, resources, blog). */
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd{position:static!important}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd>.nav-dd-panel.bmdd-shell.bmr-dd{width:min(860px,calc(100vw - 48px))!important;min-width:0!important;max-width:none!important;left:50%!important;right:auto!important;top:100%!important;display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:0!important;padding:0!important;overflow:hidden!important;background:#fff!important;border-radius:0!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-list{flex:0 0 352px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;padding:14px 18px!important;gap:2px!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-row{display:flex!important;flex-direction:row!important;align-items:center!important;padding:14px!important;gap:14px!important;background:transparent!important;border-radius:0!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-row::before{content:none!important;display:none!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-nm{font-family:var(--font-body,Inter,system-ui,sans-serif)!important;font-size:16px!important;font-weight:600!important;line-height:1.25!important;letter-spacing:0!important;text-transform:none!important;color:#0b0d1a!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-ds{font-family:var(--font-body,Inter,system-ui,sans-serif)!important;font-size:14px!important;line-height:1.4!important;color:#5a6079!important;letter-spacing:0!important;text-transform:none!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-ic{width:28px!important;height:28px!important;flex:0 0 28px!important;background:none!important;color:#0f1228!important;border-radius:0!important;transform:none!important;transition:color .25s!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-row:is(:hover,:focus-visible) .bmdd-ic,#nav:not(#x):not(#y) .bmr-dd .bmdd-row:is(:hover,:focus-visible) .bmdd-nm{color:#2536f5!important}
+#nav:not(#x):not(#y) .bmr-dd .bmdd-ic svg{width:26px!important;height:26px!important}
+#nav:not(#x):not(#y) .bmr-dd .bmr-card{position:relative;flex:1 1 0;min-width:0;min-height:330px;display:block;overflow:hidden;background:#fff;text-decoration:none;color:#0b0d1a;border-radius:0!important}
+#nav:not(#x):not(#y) .bmr-dd .bmr-face{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;opacity:0;border-radius:0!important}
+#nav:not(#x):not(#y) .bmr-dd .bmr-face--room{opacity:1}
+#nav:not(#x):not(#y) .bmr-dd:has(.bmr-row[data-r="lib"]:is(:hover,:focus-visible)) .bmr-face--lib,#nav:not(#x):not(#y) .bmr-dd:has(.bmr-row[data-r="fund"]:is(:hover,:focus-visible)) .bmr-face--fund{opacity:1}
+#nav:not(#x):not(#y) .bmr-dd:has(.bmr-row:is([data-r="lib"],[data-r="fund"]):is(:hover,:focus-visible)) .bmr-face--room{opacity:0}
+#nav:not(#x):not(#y) .bmr-dd .bmr-pic{position:absolute;inset:0 0 auto;height:calc(100% - 92px);background:#fff center 55%/cover no-repeat;-webkit-mask-image:linear-gradient(#000 74%,transparent 98%);mask-image:linear-gradient(#000 74%,transparent 98%);opacity:0;transform:scale(1.05);transform-origin:50% 60%;transition:opacity .3s,transform .3s;border-radius:0!important}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd:is(:hover,:focus-within,.open) .bmr-pic{opacity:1;transform:none;transition:opacity .9s .12s,transform 1.6s cubic-bezier(.2,.7,.2,1) .06s}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd:is(:hover,:focus-within,.open) .bmr-face--room .bmr-pic{background-image:url(/assets/hana/room/office/loop.webp?v=a3b599a5)}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd:is(:hover,:focus-within,.open) .bmr-face--lib .bmr-pic{background-image:url(/assets/home/direction/glass-stack-b.webp?v=63110c4a)}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd:is(:hover,:focus-within,.open) .bmr-face--fund .bmr-pic{background-image:url(/assets/funding/hero.webp?v=9a9bba3c)}
+#nav:not(#x):not(#y) .bmr-dd .bmr-body{position:relative;display:flex;flex-direction:column;gap:4px;padding:0 28px 20px}
+#nav:not(#x):not(#y) .bmr-dd .bmr-body>*{opacity:0;translate:0 10px;transition:opacity .2s,translate .2s}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd:is(:hover,:focus-within,.open) .bmr-body>*{opacity:1;translate:0;transition:opacity .5s .34s,translate .7s cubic-bezier(.2,.7,.2,1) .34s}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd:is(:hover,:focus-within,.open) .bmr-body>:nth-child(2){transition-delay:.42s}
+#nav:not(#x):not(#y) .nav-dd.bmr-navdd:is(:hover,:focus-within,.open) .bmr-body>:nth-child(3){transition-delay:.5s}
+#nav:not(#x):not(#y) .bmr-dd .bmr-t{font:400 24px/1.15 var(--font-display,Fraunces,Georgia,serif);letter-spacing:-.01em;color:#0b0d1a;text-transform:none}
+#nav:not(#x):not(#y) .bmr-dd .bmr-p{font:400 15px/1.45 var(--font-body,Inter,system-ui,sans-serif);color:#5a6079;text-transform:none;letter-spacing:0}
+#nav:not(#x):not(#y) .bmr-dd .bmr-go{display:inline-flex;align-items:center;gap:8px;margin-top:4px;font:600 15px/1 var(--font-body,Inter,system-ui,sans-serif);color:#2536f5;text-transform:none;letter-spacing:0}
+#nav:not(#x):not(#y) .bmr-dd .bmr-go svg{width:16px;height:16px;transition:transform .25s}
+#nav:not(#x):not(#y) .bmr-dd .bmr-card:hover .bmr-go svg{transform:translateX(4px)}
+#nav:not(#x):not(#y) .bmr-dd a::after{content:none!important;display:none!important}
+@media (prefers-reduced-motion:reduce){#nav:not(#x):not(#y) .bmr-dd :is(.bmr-pic,.bmr-body>*){transition:none!important;transform:none!important;translate:0!important}}

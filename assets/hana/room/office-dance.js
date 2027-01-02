@@ -1,1 +1,1 @@
-import*as T from"three";import{make}from"./office-dance-core.js?v=89f88e97";export const{DANCES:DANCES,PLAY:PLAY,unpack:unpack,load:load,reader:reader,dance:dance,faceKit:faceKit}=make(T);
+import*as T from"three";import{make}from"./office-dance-core.js?v=2a59a521";export const{DANCES:DANCES,PLAY:PLAY,unpack:unpack,load:load,reader:reader,dance:dance,faceKit:faceKit}=make(T);

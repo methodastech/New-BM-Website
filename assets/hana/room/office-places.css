@@ -60,7 +60,8 @@
 .bwe-b button:active{transform:scale(.98)}
 .bwe-b button:focus-visible{outline:2px solid #2536F5;outline-offset:3px}
 .bwe:not(.is-keys) button:focus-visible{outline:none}
-.bwe.is-picked .bwe-b{opacity:0;pointer-events:none}
+.bwe.is-picked :is(.bwe-b,.bwe-l){opacity:0;pointer-events:none}
+.bwe-l{display:flex;gap:4px;margin-top:-6px;transition:opacity .35s ease}.bwe-l button{min-height:44px;padding:0 14px;border:0;border-radius:4px;background:none;color:#5A6282;font:600 15px/1 var(--bml-body,Inter,system-ui,sans-serif);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:color .2s,background .2s}.bwe-l button:hover{color:#2536F5}.bwe-l button[aria-pressed="true"]{background:#E9EBFE;color:#2536F5;cursor:default}.bwe-l button:focus-visible{outline:2px solid #2536F5;outline-offset:2px}
 .bwl{position:absolute;z-index:12;left:50%;bottom:clamp(20px,3vw,34px);width:44px;margin-left:-22px;opacity:0;transform:translateY(8px);transition:opacity .3s,transform .3s;pointer-events:none}
 .bwl.is-on{opacity:1;transform:none}
 .bwo.is-enter .bwr-hint,.bwo.is-enter .bwn-b{visibility:hidden}

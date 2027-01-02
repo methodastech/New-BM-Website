@@ -72,12 +72,14 @@
 .bwo.is-live .bwr-talk .bha-chat,.bwo.is-live .bwr-back{position:absolute;z-index:9;visibility:hidden;opacity:0;pointer-events:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.3,1),visibility 0s .3s}
 .bwo.is-live.is-talk .bwr-talk .bha-chat,.bwo.is-live.is-talk .bwr-back{visibility:visible;opacity:1;pointer-events:auto;transform:none;transition:opacity .3s ease,transform .45s cubic-bezier(.2,.8,.3,1)}
 .bwo.is-live .bwr-talk .bha-chat{right:clamp(16px,2.4vw,32px);bottom:clamp(16px,2.4vw,32px);box-sizing:border-box;width:400px;max-height:calc(100% - 120px)!important;display:flex!important;flex-direction:column;gap:12px;margin:0!important;padding:14px!important;border-radius:12px;background:#fff;box-shadow:0 24px 70px rgba(20,28,90,.16),0 2px 10px rgba(20,28,90,.06);transform:translate3d(24px,0,0)}
-.bwo.is-live .bwr-talk .bha-log{order:1;flex:1 1 auto;min-height:0;max-height:none;padding:6px 4px;background:none}
+.bwo.is-live .bwr-talk .bha-log{order:1;flex:1 1 auto;min-height:0;max-height:none;padding:6px 12px 6px 4px;background:none}
 .bwo.is-live .bwr-talk .bha-log:empty{display:none}
 /* 22 Dec, 18:00: the soft fade under the answer was 12 px wider than the box, so a grey sideways bar showed; the box now fits its text and never scrolls sideways */
 .bwo.is-live .bwr-talk .bha-log{overflow-x:hidden}
 .bwo.is-live .bwr-talk .bha-m--her{margin-bottom:0!important}          /* ask.js pads the last answer to fill a box of fixed height; this box grows with its text, so the 2 chased each other and the chat jumped 12 px on every frame */
-.bwo.is-live .bwr-talk .bha-log::after{bottom:-6px;margin:-40px -4px 0}
+.bwo.is-live .bwr-talk .bha-log::after{bottom:-6px;margin:-40px -12px 0 -4px}
+/* no 3D (old device, or the graphics stopped): the switch of her voice stood half behind the field, and on a low screen the end of the newest answer lay under the edge */
+@media (min-width:760px){.bwo.bsl-flat:not(.is-live):not(.is-ph) .bwr-talk .bha-form{margin-top:18px}.bwo.bsl-flat:not(.is-live):not(.is-ph) .bwr-talk .bha-log{max-height:clamp(150px,calc(100vh - 624px),340px)}}
 .bwo.is-live .bwr-talk .bha-form{order:3;flex:none}
 .bwo.is-live .bwr-back{left:clamp(16px,2.4vw,32px);right:auto;top:clamp(16px,2.4vw,28px);background:#fff;box-shadow:0 8px 26px rgba(20,28,90,.12)}
 .bwo.is-live.is-talk .bwr-p{visibility:visible}

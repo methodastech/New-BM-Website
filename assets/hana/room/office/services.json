@@ -1,50 +1,244 @@
 {
-  "_note": "What we do, the long table in Team 1 (23 Dec 2026). Order = left to right on the table. Facts only from llms.txt, the 5 service pages, the funding page and the price list (BM SS Portal/docs/methodas-services.html). Change them there first. font = the thin Jost with the letters of the names, for example ./font/jost-200-signs.woff2 once it holds them (empty: Futura or the next font). big + small = 1 fact.",
-  "font": "./font/jost-300-table.woff2",
-  "title": "What we do",
-  "items": [
-    { "id": "branding", "name": "Branding", "press": "See branding", "ink": "#CC1414",
-      "does": "Look worth your price.",
-      "get": "We decide what you stand for, then draw the logo and everything around it. It ends in 1 playbook, so anyone on your team stays on brand.",
-      "facts": [["RM290", "logo design starts here"], ["112", "strategy decisions come first"], ["73", "deliverables in all"]],
-      "page": ["../#svc-brand", "See the full page"], "ask": "What do I get with branding?" },
-    { "id": "websites", "name": "Websites", "press": "See websites", "ink": "#137627",
-      "does": "Sell more, at any hour.",
-      "get": "A website planned, designed and built around what your buyer needs to know. You press through a working prototype before we build it.",
-      "facts": [["RM1,900", "websites start here"], ["52", "sections, in selling order"], ["30 days", "of aftercare once it is live"]],
-      "page": ["../#svc-web", "See the full page"], "ask": "How much is a website?" },
-    { "id": "apps", "name": "Apps", "press": "See apps", "ink": "#137627",
-      "does": "Be in your customer's pocket.",
-      "get": "1 build for iPhone and Android, with a dashboard you run yourself. Every feature is agreed first, so there are no surprise costs.",
-      "facts": [["RM14,000", "app builds start here"], ["3 weeks", "about how long it takes"], ["RM5,900", "to test the idea first"]],
-      "page": ["../#svc-web", "See the full page"], "ask": "How much is an app?" },
-    { "id": "automation", "name": "AI automation", "press": "See AI automation", "ink": "#0D6287",
-      "does": "Save hours, and what they cost.",
-      "get": "Quotes, follow ups, reports and onboarding run by themselves. We find every hour your team wastes before we build anything.",
-      "facts": [["3", "automations, live"], ["RM4,900", "for those 3, fixed price"], ["2 weeks", "about, with a full handover"]],
-      "page": ["../#svc-system", "See the full page"], "ask": "What can you automate for my company?" },
-    { "id": "algorithms", "name": "Algorithms", "press": "See algorithms", "ink": "#0D6287",
-      "does": "Decide faster, on real numbers.",
-      "get": "Custom systems that read your data and point at the next move. Scoring your leads, so the best one gets called first, is 1 example.",
-      "facts": [["Live", "dashboards of your numbers"], ["1 view", "of your tools and your CRM"], ["RM25,000", "custom systems start here"]],
-      "page": ["../#svc-system", "See the full page"], "ask": "Can you build a custom system for us?" },
-    { "id": "profit", "name": "Cost and profit", "press": "See cost and profit", "ink": "#0D6287",
-      "does": "Spend less, keep more.",
-      "get": "We look for the leaks: wasted hours, wrong prices, the wrong offer. You get the fixes in order of impact.",
-      "facts": [["RM4,900", "Strategy Sprint"], ["2 weeks", "for the whole sprint"], ["90 days", "of plan, ready to start"]],
-      "page": ["../#pricing", "See the price list"], "ask": "How can you help me cut costs?" },
-    { "id": "funding", "name": "Funding", "press": "See funding", "ink": "#2536F5",
-      "does": "Get funding ready.",
-      "get": "We find the grants, loans and investors that fit, then help you prepare and apply. The funder decides, so we never promise an approval.",
-      "facts": [["Strategy", "a plan funders can follow"], ["Prototype", "a version you can show"], ["Deck", "the one you pitch with"]],
-      "page": ["../#funding", "See the full page"], "ask": "Can you help me apply for funding?" },
-    { "id": "content", "name": "Content and ads", "press": "See content and ads", "ink": "#9D2088",
-      "does": "Stay seen by the people who buy.",
-      "get": "We plan, shoot, edit and post, then put ads behind what works. Every month you see what came back.",
-      "facts": [["RM3,900", "a month for social media, 3 months minimum"], ["RM1,900", "a month for ads, plus ad spend"], ["1 or 2", "sessions fill a content bank"]],
-      "page": ["../#svc-content", "Content page"], "more": ["../#svc-marketing", "Ads page"], "ask": "How do you run content and ads?" }
-  ],
-  "guide": [
-    { "id": "services", "en": "This is what we do, 8 things in all. Press the one you came for. The other 7 will understand.", "ms": "Ini kerja kami, 8 semuanya. Tekan yang awak cari. Yang 7 lagi faham.", "mood": "dry" }
-  ]
+ "_note": "What we do, the long table in Team 1 (23 Dec 2026). Order = left to right on the table. Facts only from llms.txt, the 5 service pages, the funding page and the price list (BM SS Portal/docs/methodas-services.html). Change them there first. font = the thin Jost with the letters of the names, for example ./font/jost-200-signs.woff2 once it holds them (empty: Futura or the next font). big + small = 1 fact.",
+ "font": "./font/jost-300-table.woff2",
+ "title": "What we do",
+ "items": [
+  {
+   "id": "branding",
+   "name": "Branding",
+   "press": "See branding",
+   "ink": "#CC1414",
+   "does": "Look worth your price.",
+   "get": "We decide what you stand for, then draw the logo and everything around it. It ends in 1 playbook, so anyone on your team stays on brand.",
+   "facts": [
+    [
+     "RM290",
+     "logo design starts here",
+     "US$70"
+    ],
+    [
+     "112",
+     "strategy decisions come first"
+    ],
+    [
+     "73",
+     "deliverables in all"
+    ]
+   ],
+   "page": [
+    "../#svc-brand",
+    "See the full page"
+   ],
+   "ask": "What do I get with branding?"
+  },
+  {
+   "id": "websites",
+   "name": "Websites",
+   "press": "See websites",
+   "ink": "#137627",
+   "does": "Sell more, at any hour.",
+   "get": "A website planned, designed and built around what your buyer needs to know. You press through a working prototype before we build it.",
+   "facts": [
+    [
+     "RM1,900",
+     "websites start here",
+     "US$465"
+    ],
+    [
+     "52",
+     "sections, in selling order"
+    ],
+    [
+     "30 days",
+     "of aftercare once it is live"
+    ]
+   ],
+   "page": [
+    "../#svc-web",
+    "See the full page"
+   ],
+   "ask": "How much is a website?"
+  },
+  {
+   "id": "apps",
+   "name": "Apps",
+   "press": "See apps",
+   "ink": "#137627",
+   "does": "Be in your customer's pocket.",
+   "get": "1 build for iPhone and Android, with a dashboard you run yourself. Every feature is agreed first, so there are no surprise costs.",
+   "facts": [
+    [
+     "RM14,000",
+     "app builds start here",
+     "US$3,430"
+    ],
+    [
+     "3 weeks",
+     "about how long it takes"
+    ],
+    [
+     "RM5,900",
+     "to test the idea first",
+     "US$1,450"
+    ]
+   ],
+   "page": [
+    "../#svc-web",
+    "See the full page"
+   ],
+   "ask": "How much is an app?"
+  },
+  {
+   "id": "automation",
+   "name": "AI automation",
+   "press": "See AI automation",
+   "ink": "#0D6287",
+   "does": "Save hours, and what they cost.",
+   "get": "Quotes, follow ups, reports and onboarding run by themselves. We find every hour your team wastes before we build anything.",
+   "facts": [
+    [
+     "3",
+     "automations, live"
+    ],
+    [
+     "RM4,900",
+     "for those 3, fixed price",
+     "US$1,200"
+    ],
+    [
+     "2 weeks",
+     "about, with a full handover"
+    ]
+   ],
+   "page": [
+    "../#svc-system",
+    "See the full page"
+   ],
+   "ask": "What can you automate for my company?"
+  },
+  {
+   "id": "algorithms",
+   "name": "Algorithms",
+   "press": "See algorithms",
+   "ink": "#0D6287",
+   "does": "Decide faster, on real numbers.",
+   "get": "Custom systems that read your data and point at the next move. Scoring your leads, so the best one gets called first, is 1 example.",
+   "facts": [
+    [
+     "Live",
+     "dashboards of your numbers"
+    ],
+    [
+     "1 view",
+     "of your tools and your CRM"
+    ],
+    [
+     "RM25,000",
+     "custom systems start here",
+     "US$6,130"
+    ]
+   ],
+   "page": [
+    "../#svc-system",
+    "See the full page"
+   ],
+   "ask": "Can you build a custom system for us?"
+  },
+  {
+   "id": "profit",
+   "name": "Cost and profit",
+   "press": "See cost and profit",
+   "ink": "#0D6287",
+   "does": "Spend less, keep more.",
+   "get": "We look for the leaks: wasted hours, wrong prices, the wrong offer. You get the fixes in order of impact.",
+   "facts": [
+    [
+     "RM4,900",
+     "Strategy Sprint",
+     "US$1,200"
+    ],
+    [
+     "2 weeks",
+     "for the whole sprint"
+    ],
+    [
+     "90 days",
+     "of plan, ready to start"
+    ]
+   ],
+   "page": [
+    "../#pricing",
+    "See the price list"
+   ],
+   "ask": "How can you help me cut costs?"
+  },
+  {
+   "id": "funding",
+   "name": "Funding",
+   "press": "See funding",
+   "ink": "#2536F5",
+   "does": "Get funding ready.",
+   "get": "We find the grants, loans and investors that fit, then help you prepare and apply. The funder decides, so we never promise an approval.",
+   "facts": [
+    [
+     "Strategy",
+     "a plan funders can follow"
+    ],
+    [
+     "Prototype",
+     "a version you can show"
+    ],
+    [
+     "Deck",
+     "the one you pitch with"
+    ]
+   ],
+   "page": [
+    "../#funding",
+    "See the full page"
+   ],
+   "ask": "Can you help me apply for funding?"
+  },
+  {
+   "id": "content",
+   "name": "Content and ads",
+   "press": "See content and ads",
+   "ink": "#9D2088",
+   "does": "Stay seen by the people who buy.",
+   "get": "We plan, shoot, edit and post, then put ads behind what works. Every month you see what came back.",
+   "facts": [
+    [
+     "RM3,900",
+     "a month for social media, 3 months minimum",
+     "US$955"
+    ],
+    [
+     "RM1,900",
+     "a month for ads, plus ad spend",
+     "US$465"
+    ],
+    [
+     "1 or 2",
+     "sessions fill a content bank"
+    ]
+   ],
+   "page": [
+    "../#svc-content",
+    "Content page"
+   ],
+   "more": [
+    "../#svc-marketing",
+    "Ads page"
+   ],
+   "ask": "How do you run content and ads?"
+  }
+ ],
+ "guide": [
+  {
+   "id": "services",
+   "en": "This is what we do, 8 things in all. Press the one you came for. The other 7 will understand.",
+   "ms": "Ini kerja kami, 8 semuanya. Tekan yang awak cari. Yang 7 lagi faham.",
+   "mood": "dry"
+  }
+ ]
 }

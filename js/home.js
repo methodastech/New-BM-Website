@@ -352,7 +352,7 @@ document.querySelectorAll('.bmx-hist').forEach(function (root) {
 });
 
 /* ---- the Work dropdown: the site's own script only wires the first .nav-dd ---- */
-document.querySelectorAll('.nav-dd.bmx-navdd').forEach(function (dd) {
+document.querySelectorAll('.nav-dd.bmx-navdd, .nav-dd.bmr-navdd').forEach(function (dd) {   /* 31 Dec 2026: Resources too */
   var trg = dd.querySelector('.nav-dd-trigger');
   var panel = dd.querySelector('.nav-dd-panel');
   if (!trg || !panel) return;

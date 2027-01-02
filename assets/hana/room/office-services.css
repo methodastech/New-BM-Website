@@ -37,3 +37,5 @@
   .bwo .bwsv .bwsv-go :is(a,button){flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){.bwo .bwsv,.bwo .bwsv .bwq-in{transition:none}}
+/* 30 Dec 2026, tools/hana/film-1100: the same price in US dollars */
+.bwsv-f dt i{display:block;margin-top:3px;font:400 15px/1.2 inherit;font-family:'Inter',system-ui,sans-serif;font-style:normal;letter-spacing:0;color:#5a6079}
